@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hydraulické a pneumatické systémy</title>
+<meta name="claude:search" content="Studijní stránka ke zkoušce z hydraulických a pneumatických systémů: čtrnáct okruhů od hydraulických kapalin přes hydrogenerátory, hydromotory, ventily, akumulátory a pneumatiku po regulaci pohonů a diagnostiku. Obsahuje interaktivní schéma hydraulického obvodu, model axiálního pístového čerpadla, přehled vzorců a schematických značek, řešené příklady, kalkulačky a kartičky na samotest. Žluté průmyslové záhlaví, výklad jako skripta nebo tahák.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111316);--pan:light-dark(#f3f3f0,#191c20);--card:light-dark(#ffffff,#0c0e11);--ink:light-dark(#141414,#ececea);--mut:light-dark(#575757,#a7abb0);--ln:light-dark(#d9d9d4,#30343a);--y:#f5c400;--r:light-dark(#c8201a,#ff6b5e);--b:light-dark(#1653c4,#6ea6ff);--oil:light-dark(#f2c21c,#c99f0e);--gas:light-dark(#dbe7f5,#2a3646)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,5.4vw,52px)}
+h2{font-size:clamp(30px,3.8vw,42px)}
+h3{font-size:19px;line-height:1.25;margin:1.5em 0 .45em}
+p{margin:.5em 0}
+ul,ol{padding-left:1.2em;margin:.4em 0}
+li{margin:.3em 0}
+sub,sup{font-size:.72em;line-height:0}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--pan)}
+.scroll,pre{overflow-x:auto}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.intro{max-width:66ch;margin-top:10px}
+
+/* hero */
+.hero{background:var(--y);color:#141414}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3.5vw,52px);align-items:start}
+.lead{font-size:19px;max-width:42ch;margin:14px 0 0}
+.plan{list-style:none;padding:0;margin:18px 0 0}
+.plan li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;margin:0;padding:9px 0;border-top:1.5px solid rgba(0,0,0,.22);font-size:16px;line-height:1.4}
+.plan .t{font:700 19px/1.2 "Barlow Condensed",sans-serif}
+.tip{font-size:16px;margin-top:14px;padding-top:10px;border-top:1.5px solid rgba(0,0,0,.22)}
+.rig{background:rgba(255,255,255,.5);border-radius:16px;padding:clamp(10px,2vw,18px)}
+.rig svg{display:block;width:100%;height:auto;font-family:Barlow,sans-serif}
+.rig h2{font-size:24px;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.seg button{min-height:44px;padding:8px 16px;border:2px solid #141414;border-radius:999px;background:transparent;color:#141414;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:#141414;color:#f5c400}
+#stav{min-height:4.7em;margin:10px 0 0;font-size:16px;line-height:1.45}
+.ln{fill:none;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;transition:stroke .3s}
+.ln.r{stroke:#c8201a}.ln.b{stroke:#1653c4}.ln.g{stroke:#8a8a8a}
+.ln.fl{stroke-dasharray:10 6;animation:fl .7s linear infinite}.ln.rv{animation-direction:reverse}
+@keyframes fl{to{stroke-dashoffset:-16}}
+#pist{transition:transform 1.6s ease-in-out}
+#val{transition:transform .35s ease}
+#rarr{transition:transform .3s}
+
+/* nav */
+.nav{background:var(--bg);border-bottom:1px solid var(--ln)}
+.nav .scroll{display:flex;gap:4px;padding:6px max(5vw,16px)}
+.nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 11px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.nav a:hover{background:var(--pan)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+
+/* topics */
+.th{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.no{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:12px;background:var(--y);color:#141414;font:700 32px/1 "Barlow Condensed",sans-serif}
+.dot{margin:5px 0 0;color:var(--mut);font-size:15px}
+.core{font-size:clamp(19px,2vw,21px);font-weight:500;line-height:1.45;max-width:64ch;margin:0 0 6px}
+.cols{display:grid;grid-template-columns:minmax(0,66ch) minmax(0,1fr);gap:clamp(20px,3.5vw,52px);align-items:start}
+.side{display:grid;gap:16px;padding-top:12px}
+.box{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px 18px}
+.box h3{margin-top:0}
+.os li{margin:.2em 0}
+.trap{margin-top:12px}
+.trap b{color:var(--r)}
+figure{margin:0}
+figure svg{display:block;width:100%;height:auto;font-family:Barlow,sans-serif}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.4}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.4}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--ln)}
+th{font-weight:700}
+.steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:10px 0}
+.steps li{margin:0;padding:7px 12px;border-radius:8px;background:var(--card);border:1px solid var(--ln);font-size:15px}
+.steps li:not(:last-child)::after{content:" →";color:var(--mut)}
+.bars{display:grid;gap:12px;margin-top:6px}
+.bars .lbl{font-size:15px;line-height:1.35;margin-bottom:4px}
+.trk{display:flex;height:20px;border-radius:6px;overflow:hidden;background:var(--ln)}
+.trk .u{background:var(--b)}.trk .z{background:var(--r)}.trk .o{background:var(--oil)}
+.tx{font-size:13px;fill:currentColor}
+.txs{font-size:12px;fill:var(--mut)}
+.sk{fill:none;stroke:currentColor;stroke-width:2}
+.sr{fill:none;stroke:var(--r);stroke-width:3}
+.sb{fill:none;stroke:var(--b);stroke-width:3}
+.sm{fill:none;stroke:var(--mut);stroke-width:1.2}
+.fi{fill:currentColor}.fo{fill:var(--oil)}.fg{fill:var(--gas)}.fp{fill:var(--pan)}.fc{fill:var(--card)}.frr{fill:var(--r)}
+.dash{stroke-dasharray:5 4}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.mini figure{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px}
+.mini b{display:block;font-size:15px;margin-bottom:2px}
+input[type=range]{width:100%;min-height:44px;accent-color:#c8201a}
+.out{font-size:16px;margin:4px 0 0;min-height:3em}
+
+/* formulas & symbols */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin-top:18px}
+.fcard{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px 16px}
+.fcard h3{margin:0 0 6px;font-size:17px}
+.f{display:grid;padding:7px 0;border-top:1px solid var(--ln)}
+.f b{font-weight:600;font-size:18px;line-height:1.35}
+.f span{font-size:14.5px;color:var(--mut);line-height:1.35}
+.fcard.hot{background:var(--y);color:#141414;border-color:var(--y)}
+.fcard.hot .f{border-color:rgba(0,0,0,.2)}.fcard.hot .f span{color:#3d3d3d}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px;margin-top:18px}
+.sym{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 8px;text-align:center}
+.sym svg{display:block;width:100%;max-width:112px;height:auto;margin:0 auto;fill:none;stroke:currentColor;stroke-width:2.2}
+.sym span{display:block;font-size:14px;line-height:1.3;margin-top:4px}
+
+/* examples */
+.exgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:18px;align-items:start}
+.ex{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px 18px}
+.ex h3{margin:0 0 6px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px}
+.ex h3 span{font-size:14px;font-weight:500;color:var(--mut)}
+.ex p{margin:0 0 8px}
+.ex summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--b)}
+.ex ol{margin:4px 0 0;padding-left:1.3em}
+.ex li{margin:.35em 0}
+
+/* calc */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:18px}
+.calc{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px}
+.calc h3{margin:0 0 8px}
+.calc label{display:grid;grid-template-columns:minmax(0,1fr) 7.2em;align-items:center;gap:10px;font-size:15px;margin:6px 0;line-height:1.25}
+.calc input{width:100%;min-height:44px;font-size:16px;padding:6px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)}
+.res{margin-top:10px;border-top:1px solid var(--ln);padding-top:6px}
+.res div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:3px 0;font-size:15px}
+.res b{font:700 22px/1.2 "Barlow Condensed",sans-serif;white-space:nowrap}
+
+/* test */
+.test{background:var(--y);color:#141414}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid #141414;background:transparent;color:#141414;cursor:pointer;font-weight:600}
+.btn.pri{background:#141414;color:#f5c400}
+.test select{min-height:44px;font-size:16px;padding:6px 10px;border-radius:10px;border:1.5px solid #141414;background:#fff;color:#141414}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600}
+.chk input{width:22px;height:22px;accent-color:#141414}
+.prog{display:flex;align-items:center;gap:12px;flex:1 1 220px;font-weight:600}
+.pbar{flex:1;height:12px;background:rgba(0,0,0,.15);border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:#141414;transition:width .3s}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.k{background:#fff;color:#141414;border:1px solid rgba(0,0,0,.12);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.k.ok{background:#fff8d4;border-color:#141414}
+.k .tag{font-size:13px;color:#5a5a5a}
+.k .q{font-weight:600;margin:0}
+.k .a{display:none;margin:0;padding-top:6px;border-top:1px solid rgba(0,0,0,.12)}
+.k.open .a{display:block}
+.k .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.k .row .btn{padding:6px 12px;font-size:15px}
+footer{font-size:14px;color:var(--mut)}
+
+@media(max-width:980px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.mini{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.ln.fl{animation:none}#pist,#val,#rarr,.pbar i{transition:none}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></marker></defs></svg>
+
+<header class="hero band">
+<div class="wrap">
+<div>
+<h1>Hydraulické a pneumatické systémy</h1>
+<p class="lead">Všech 14 zkouškových okruhů na jednom místě. U každého najdeš jednu větu jádra, výklad, osnovu odpovědi a typický chyták. K tomu vzorce, značky, řešené příklady, kalkulačka a kartičky na samotest.</p>
+<ol class="plan">
+<li><span class="t">20 min</span><span><b>Vzorce a jednotky.</b> Bar a MPa, l/min a m³/s, vzorce pro HG, HM a válec. Zkus si dva řešené příklady.</span></li>
+<li><span class="t">2 h</span><span><b>Velké okruhy (2/2).</b> Nejdřív 5 a 10, protože na ventily a obvody navazuje skoro všechno. Pak 2, 3, 4, 6, 12, 14, 8, 9.</span></li>
+<li><span class="t">45 min</span><span><b>Malé okruhy (1/1).</b> 1, 7, 11, 13.</span></li>
+<li><span class="t">30 min</span><span><b>Samotest.</b> Opakuj kartičky, dokud nebudou všechny „umím“.</span></li>
+<li><span class="t">ráno</span><span><b>15 minut.</b> Jen věty „jádro“, obrázky a chytáky.</span></li>
+</ol>
+<p class="tip"><b>Každou odpověď stav stejně:</b> definice → rozdělení → princip, značka nebo schéma → vzorec → výhody a nevýhody → použití v mobilní technice (traktor, kombajn, nakladač).</p>
+</div>
+
+<div class="rig">
+<h2>Základní hydraulický obvod</h2>
+<svg id="okruh" viewBox="0 0 560 340" role="img" aria-label="Hydraulický obvod: hydrogenerátor, pojistný ventil, rozváděč 4/3 a dvojčinný přímočarý hydromotor; přepínáním rozváděče se mění tlaková a odpadní větev">
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#141414"/></marker></defs>
+<g fill="none" stroke="#141414" stroke-width="2">
+<rect x="170" y="28" width="160" height="44" rx="3" fill="#fffbe8"/>
+<path d="M76 300V314H104V300M136 300V314H164V300M281 300V314H309V300"/>
+<circle cx="36" cy="262" r="15"/>
+<path d="M51 259.5H70M51 264.5H70"/>
+<circle cx="90" cy="262" r="20" fill="#fffbe8"/>
+<rect x="135" y="212" width="30" height="40" fill="#fffbe8"/>
+<path d="M165 232l3-6 4 12 4-12 4 12 3-6"/>
+<path d="M168 246L186 220" marker-end="url(#ak)"/>
+<path d="M150 206H124V232H135" stroke-dasharray="4 3"/>
+<g id="val">
+<rect x="190" y="110" width="60" height="50" fill="#fffbe8"/>
+<rect x="250" y="110" width="60" height="50" fill="#fffbe8"/>
+<rect x="310" y="110" width="60" height="50" fill="#fffbe8"/>
+<path d="M205 156V114" marker-end="url(#ak)"/><path d="M235 114V156" marker-end="url(#ak)"/>
+<path d="M265 160V142H295V160"/><path d="M265 110V120M259 120H271M295 110V120M289 120H301"/>
+<path d="M325 156L353 114" marker-end="url(#ak)"/><path d="M325 114L353 156" marker-end="url(#ak)"/>
+<path d="M190 135l-3-6-3 12-3-12-3 12-3-6"/><rect x="154" y="123" width="18" height="24"/><path d="M154 147L172 123"/>
+<path d="M370 135l3-6 3 12 3-12 3 12 3-6"/><rect x="388" y="123" width="18" height="24"/><path d="M388 147L406 123"/>
+</g>
+</g>
+<path id="lS" class="ln b fl" d="M90 282V308"/>
+<path id="lP" class="ln r fl" d="M90 242V200H265V160M150 200V212"/>
+<path id="lA" class="ln r fl" d="M265 110V95H185V72"/>
+<path id="lB" class="ln b fl rv" d="M295 110V85H315V72"/>
+<path id="lT" class="ln b fl" d="M295 160V308"/>
+<path id="lR" class="ln g" d="M150 252V308"/>
+<g id="rarr"><path d="M143 216V248" fill="none" stroke="#141414" stroke-width="2" marker-end="url(#ak)"/></g>
+<path d="M90 242L84 253H96Z" fill="#141414"/>
+<g id="pist">
+<rect x="176" y="30" width="10" height="40" fill="#141414"/>
+<rect x="186" y="45" width="200" height="10" fill="#4a4a4a"/>
+<rect x="386" y="32" width="34" height="36" rx="3" fill="#141414"/>
+<text x="403" y="56" fill="#f5c400" font-size="15" font-weight="700" text-anchor="middle">F</text>
+</g>
+<g fill="#141414" font-size="13">
+<text x="170" y="18">přímočarý hydromotor (válec)</text>
+<text x="270" y="106">A</text><text x="300" y="106">B</text>
+<text x="270" y="176">P</text><text x="300" y="176">T</text>
+<text x="318" y="190">rozváděč 4/3</text>
+<text x="192" y="238">pojistný ventil</text>
+<text x="90" y="332" text-anchor="middle">hydrogenerátor</text>
+<text x="36" y="292" text-anchor="middle">pohon</text>
+<text x="315" y="312">nádrž</text>
+</g>
+</svg>
+<div class="seg" role="group" aria-label="Poloha rozváděče">
+<button type="button" id="s-out" data-s="out" aria-pressed="true">Vysouvání</button>
+<button type="button" id="s-neutral" data-s="neutral" aria-pressed="false">Neutrál</button>
+<button type="button" id="s-in" data-s="in" aria-pressed="false">Zasouvání</button>
+<button type="button" id="s-over" data-s="over" aria-pressed="false">Píst na dorazu</button>
+</div>
+<p id="stav" aria-live="polite">Vysouvání (P→A, B→T). Červená větev je pod tlakem, který určuje zátěž: p = F/S. Modrá větev vrací olej do nádrže. Rychlost dává průtok: v = Q/S.</p>
+</div>
+</div>
+</header>
+
+<nav class="nav" aria-label="Okruhy"><div class="scroll">
+<a href="#vzorce">Vzorce</a><a href="#znacky">Značky</a>
+<a href="#t1">1 Kapaliny</a><a href="#t2">2 Axiální pístové</a><a href="#t3">3 Radiální pístové</a><a href="#t4">4 Ostatní HG a HM</a><a href="#t5">5 Ventily</a><a href="#t6">6 Proporcionální, zámky, akumulátory</a><a href="#t7">7 Těsnění, vedení, čističe</a><a href="#t8">8 Pneumatické převodníky</a><a href="#t9">9 Pneumatické řízení a obvody</a><a href="#t10">10 Hydrostatické pohony</a><a href="#t11">11 Regulace Q, p, P</a><a href="#t12">12 Hydraulika a mechanika</a><a href="#t13">13 Automatická regulace</a><a href="#t14">14 Hodnocení a diagnostika</a><a href="#priklady">Příklady</a><a href="#kalk">Kalkulačka</a><a href="#test">Samotest</a>
+</div></nav>
+
+<main>
+<section class="band alt" id="vzorce"><div class="wrap">
+<h2>Vzorce, které musíš umět</h2>
+<p class="intro">Do vzorců dosazuj základní jednotky SI (Pa, m³/s). Rychlejší jsou ale tvary v praktických jednotkách ve žluté kartě. Δp je rozdíl tlaků mezi výtlakem a sáním u HG, mezi vstupem a výstupem u HM.</p>
+<div class="fgrid">
+<div class="fcard hot"><h3>Do kapsy: praktické jednotky</h3>
+<div class="f"><b>Q [l/min] = V<sub>g</sub> [cm³] · n [min⁻¹] · η<sub>v</sub> / 1000</b><span>průtok hydrogenerátoru</span></div>
+<div class="f"><b>M [N·m] = V<sub>g</sub> [cm³] · Δp [bar] / 62,8</b><span>u HG ještě ÷ η<sub>hm</sub>, u HM × η<sub>hm</sub></span></div>
+<div class="f"><b>P [kW] = Q [l/min] · p [bar] / 600</b><span>hydraulický výkon</span></div>
+<div class="f"><b>F [kN] = p [bar] · S [cm²] / 100</b><span>síla válce</span></div>
+<div class="f"><b>v [m/s] = Q [l/min] / (6 · S [cm²])</b><span>rychlost pístu</span></div>
+<div class="f"><b>1 bar = 0,1 MPa = 10⁵ Pa · 1 l/min = 1/60 000 m³/s</b><span>1 mm²/s = 1 cSt = 10⁻⁶ m²/s</span></div>
+</div>
+<div class="fcard"><h3>Hydrogenerátor a hydromotor</h3>
+<div class="f"><b>Q = V<sub>g</sub> · n · η<sub>v</sub></b><span>HG: skutečný průtok</span></div>
+<div class="f"><b>M = V<sub>g</sub> · Δp / (2π · η<sub>hm</sub>)</b><span>HG: potřebný moment na hřídeli</span></div>
+<div class="f"><b>n = Q · η<sub>v</sub> / V<sub>g</sub></b><span>HM: otáčky</span></div>
+<div class="f"><b>M = V<sub>g</sub> · Δp · η<sub>hm</sub> / (2π)</b><span>HM: moment na hřídeli</span></div>
+<div class="f"><b>η = η<sub>v</sub> · η<sub>hm</sub> · P = Q · Δp</b><span>celková účinnost, hydraulický výkon</span></div>
+<div class="f"><b>i = n<sub>HG</sub>/n<sub>HM</sub> = V<sub>g,HM</sub> / (V<sub>g,HG</sub> · η<sub>v,HG</sub> · η<sub>v,HM</sub>)</b><span>převodový poměr hydrostatického převodu</span></div>
+</div>
+<div class="fcard"><h3>Přímočarý hydromotor (válec)</h3>
+<div class="f"><b>S<sub>1</sub> = πD²/4 · S<sub>2</sub> = π(D² − d²)/4</b><span>plocha pístu, plocha mezikruží (D píst, d pístnice)</span></div>
+<div class="f"><b>F<sub>1</sub> = p · S<sub>1</sub> · v<sub>1</sub> = Q / S<sub>1</sub></b><span>vysouvání</span></div>
+<div class="f"><b>F<sub>2</sub> = p · S<sub>2</sub> · v<sub>2</sub> = Q / S<sub>2</sub></b><span>zasouvání: menší síla, vyšší rychlost</span></div>
+<div class="f"><b>F = p · πd²/4 · v = Q / (πd²/4)</b><span>diferenciální zapojení (rychloposuv)</span></div>
+<div class="f"><b>c = K · S² / V</b><span>tuhost „kapalinové pružiny“ ve válci</span></div>
+</div>
+<div class="fcard"><h3>Kapalina a proudění</h3>
+<div class="f"><b>ν = η / ρ · Re = v · d / ν</b><span>kinematická viskozita; laminárně pod Re ≈ 2320</span></div>
+<div class="f"><b>Q = S · v</b><span>rovnice spojitosti</span></div>
+<div class="f"><b>Δp = λ · (l/d) · ρv²/2 · λ = 64/Re</b><span>ztráta třením v potrubí (laminárně); místní ztráta Δp = ξ · ρv²/2</span></div>
+<div class="f"><b>Q = μ · S · √(2Δp/ρ)</b><span>průtok škrticím otvorem (clonou)</span></div>
+<div class="f"><b>Q = b · h³ · Δp / (12 · η · l)</b><span>prosak štěrbinou: roste s h³, klesá s viskozitou</span></div>
+<div class="f"><b>ΔV = V · Δp / K · Δp = ρ · c · Δv</b><span>stlačitelnost (K ≈ 1 400–1 800 MPa) a hydraulický ráz</span></div>
+</div>
+<div class="fcard"><h3>Akumulátor</h3>
+<div class="f"><b>p<sub>0</sub>V<sub>0</sub> = p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub></b><span>izotermicky, pomalý děj, vždy absolutní tlaky</span></div>
+<div class="f"><b>p · V<sup>1,4</sup> = konst.</b><span>adiabaticky, rychlý děj (sekundy)</span></div>
+<div class="f"><b>ΔV = V<sub>0</sub> · p<sub>0</sub> · (1/p<sub>1</sub> − 1/p<sub>2</sub>)</b><span>užitečný objem kapaliny mezi p<sub>1</sub> a p<sub>2</sub></span></div>
+</div>
+<div class="fcard"><h3>Pneumatika</h3>
+<div class="f"><b>p · V = m · r · T</b><span>r = 287 J·kg⁻¹·K⁻¹, T v kelvinech</span></div>
+<div class="f"><b>V<sub>atm</sub> = V · (p + p<sub>a</sub>) / p<sub>a</sub></b><span>spotřeba volného vzduchu (p přetlak, p<sub>a</sub> ≈ 1 bar)</span></div>
+<div class="f"><b>F = p · S · η</b><span>síla válce, η ≈ 0,85–0,95 (tření); jednočinný minus pružina</span></div>
+<div class="f"><b>T<sub>2</sub> = T<sub>1</sub> · (p<sub>2</sub>/p<sub>1</sub>)<sup>(κ−1)/κ</sup></b><span>ohřev při adiabatické kompresi; 1 → 8 bar abs. z 20 °C na asi 260 °C</span></div>
+<div class="f"><b>W = p<sub>1</sub> · V<sub>1</sub> · ln(p<sub>2</sub>/p<sub>1</sub>)</b><span>izotermická práce komprese (minimum)</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="znacky"><div class="wrap">
+<h2>Schematické značky</h2>
+<p class="intro">U zkoušky se často kreslí. Tohle je zjednodušený výběr podle ČSN ISO 1219-1. Plný trojúhelník znamená hydrauliku, prázdný pneumatiku. Hrot ven je zdroj (HG), hrot dovnitř spotřebič (HM).</p>
+<div class="sgrid">
+<div class="sym"><svg viewBox="0 0 100 90" aria-hidden="true"><circle cx="50" cy="48" r="22"/><path class="fi" d="M50 26L43.5 37H56.5Z"/><path d="M50 26V6M50 70V86M28 46H8M28 50H8"/></svg><span>hydrogenerátor konstantní</span></div>
+<div class="sym"><svg viewBox="0 0 100 90" aria-hidden="true"><circle cx="50" cy="48" r="22"/><path class="fi" d="M50 26L43.5 37H56.5Z"/><path d="M50 26V6M50 70V86M28 46H8M28 50H8M26 74L68 28" marker-end="url(#ah)"/></svg><span>hydrogenerátor regulační</span></div>
+<div class="sym"><svg viewBox="0 0 100 90" aria-hidden="true"><circle cx="50" cy="48" r="22"/><path class="fi" d="M43.5 27H56.5L50 38Z"/><path d="M50 26V6M50 70V86M72 46H92M72 50H92"/></svg><span>hydromotor konstantní</span></div>
+<div class="sym"><svg viewBox="0 0 100 90" aria-hidden="true"><rect x="8" y="26" width="62" height="30"/><path d="M30 26V56M30 38.5H94V43.5H30M16 56V80M62 56V80"/></svg><span>válec dvojčinný s jednostrannou pístnicí</span></div>
+<div class="sym"><svg viewBox="0 0 100 90" aria-hidden="true"><rect x="14" y="30" width="24" height="24"/><rect x="38" y="30" width="24" height="24"/><rect x="62" y="30" width="24" height="24"/><path d="M20 52V34" marker-end="url(#ah)"/><path d="M32 34V52" marker-end="url(#ah)"/><path d="M68 52L80 34" marker-end="url(#ah)"/><path d="M68 34L80 52" marker-end="url(#ah)"/><path d="M44 54V48M41 48H47M56 54V48M53 48H59M44 30V36M41 36H47M56 30V36M53 36H59M44 54V76M56 54V76M44 30V10M56 30V10M14 42l-2-4-2 8-2-8-2 8-2-4M86 42l2-4 2 8 2-8 2 8 2-4"/></svg><span>rozváděč 4/3, uzavřený střed, centrovaný pružinami</span></div>
+<div class="sym"><svg viewBox="0 0 100 90" aria-hidden="true"><rect x="32" y="20" width="36" height="46"/><path d="M42 26V60" marker-start="url(#ah)"/><path d="M50 20V4M50 66V86M68 43l3-6 4 12 4-12 4 12 3-6"/><path d="M70 56L92 32" marker-end="url(#ah)"/><path d="M50 76H22V43H32" stroke-dasharray="4 3"/></svg><span>pojistný ventil (v klidu zavřený, řízen ze vstupu)</span></div>
+<div class="sym"><svg viewBox="0 0 100 90" aria-hidden="true"><rect x="32" y="20" width="36" height="46"/><path d="M50 62V24" marker-end="url(#ah)"/><path d="M50 20V4M50 66V86M68 43l3-6 4 12 4-12 4 12 3-6"/><path d="M50 12H22V43H32" stroke-dasharray="4 3"/></svg><span>redukční ventil (v klidu otevřený, řízen z výstupu)</span></div>
+<div class="sym"><svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 6V32M38 36L50 54L62 36M50 54V86"/><circle cx="50" cy="40" r="8"/></svg><span>zpětný ventil (volně zdola nahoru)</span></div>
+<div class="sym"><svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 6V32M38 36L50 54L62 36M50 54V86"/><circle cx="50" cy="40" r="8"/><path d="M8 46H42" stroke-dasharray="4 3"/></svg><span>hydraulický zámek (ovládaný zpětný ventil)</span></div>
+<div class="sym"><svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 6V28M50 62V86M40 28Q53 45 40 62M60 28Q47 45 60 62"/><path d="M28 72L70 22" marker-end="url(#ah)"/></svg><span>škrticí ventil nastavitelný</span></div>
+<div class="sym"><svg viewBox="0 0 100 90" aria-hidden="true"><rect x="36" y="12" width="28" height="58" rx="14"/><path d="M36 40H64M50 70V86"/><text x="50" y="32" font-size="11" text-anchor="middle" fill="currentColor" stroke="none">N₂</text></svg><span>hydropneumatický akumulátor</span></div>
+<div class="sym"><svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 22L72 46L50 70L28 46Z"/><path d="M28 46H72" stroke-dasharray="4 3"/><path d="M50 4V22M50 70V86"/></svg><span>filtr (čistič)</span></div>
+<div class="sym"><svg viewBox="0 0 100 90" aria-hidden="true"><path d="M28 40V66H72V40M50 8V58"/></svg><span>nádrž (otevřená)</span></div>
+<div class="sym"><svg viewBox="0 0 100 90" aria-hidden="true"><circle cx="50" cy="48" r="22"/><path d="M50 26L43.5 37H56.5ZM50 26V6M28 46H8M28 50H8"/></svg><span>kompresor (prázdný trojúhelník = vzduch)</span></div>
+</div>
+</div></section>
+
+<section class="band alt" id="t1"><div class="wrap">
+<div class="th"><span class="no">1</span><div><h2>Kapaliny v hydraulických mechanismech</h2><p class="dot">Provozní vlastnosti a vliv jejich změny na funkci · dotace 1/1</p></div></div>
+<p class="core">Kapalina přenáší energii tlakem a k tomu maže, chladí, těsní a odnáší nečistoty. Nejdůležitější je viskozita a to, jak se mění s teplotou: určuje prosaky, tlakové ztráty a tím i rychlost pohybů.</p>
+<div class="cols"><div>
+<h3>Úkoly kapaliny</h3>
+<ul>
+<li>Přenos energie (tlak × průtok) a signálu.</li>
+<li>Mazání třecích ploch, odvod tepla a odvod nečistot do filtru.</li>
+<li>Těsnění úzkých spár a ochrana proti korozi.</li>
+</ul>
+<h3>Druhy kapalin</h3>
+<ul>
+<li><b>Minerální oleje s přísadami</b> jsou nejběžnější. Třídy podle ISO 6743-4 (DIN 51524): HH bez přísad; HL s antioxidační a antikorozní přísadou; HM / HLP navíc s protioděrovou přísadou, nejrozšířenější; HV / HVLP navíc se zlepšovačem viskozitního indexu, pro stroje venku s velkým rozsahem teplot.</li>
+<li><b>Těžko zápalné (HF):</b> HFA (emulze oleje ve vodě, přes 80 % vody), HFB (emulze vody v oleji), HFC (vodný roztok glykolu), HFD (syntetické bezvodé, např. fosfátové estery). Používají se v dolech, hutích a slévárnách.</li>
+<li><b>Biologicky odbouratelné (ISO 15380):</b> HETG (rostlinné, řepkový olej), HEES (syntetické estery), HEPG (polyglykoly), HEPR (polyalfaolefiny). Pro lesní a zemědělské stroje a práci u vody. Pozor na snášenlivost s těsněními a rychlejší stárnutí.</li>
+<li><b>Traktory</b> mívají společnou náplň pro převodovku, mokré brzdy a hydrauliku: UTTO. Olej STOU slouží navíc i pro motor.</li>
+</ul>
+<h3>Provozní vlastnosti</h3>
+<ul>
+<li><b>Hustota</b> ρ ≈ 850–900 kg/m³ u minerálního oleje, u HFC asi 1 050–1 100 kg/m³.</li>
+<li><b>Viskozita</b> je dynamická η [Pa·s] a kinematická ν = η/ρ [mm²/s]. Třída <b>ISO VG</b> udává kinematickou viskozitu při 40 °C (VG 32, 46, 68). V provozu je optimum asi 16–36 mm²/s, krátkodobě minimálně asi 10 mm²/s, při studeném startu nejvýš asi 1 000 mm²/s. Přesné meze dává výrobce převodníku.</li>
+<li><b>Viskozitní index (VI)</b> říká, jak málo se viskozita mění s teplotou. Vyšší VI znamená plošší závislost: HM má asi 100, HV 140 a víc. S rostoucím tlakem viskozita roste, při asi 400 bar zhruba na dvojnásobek.</li>
+<li><b>Stlačitelnost:</b> modul objemové pružnosti K ≈ 1 400–1 800 MPa. Nerozpuštěný vzduch ho výrazně snižuje. Na K závisí tuhost pohonu (c = K·S²/V) a přesnost polohování.</li>
+<li><b>Teplotní roztažnost</b> β ≈ 0,7·10⁻³ K⁻¹. Když se uzavřený objem ohřeje, stoupne v něm tlak. Proto mají pojistné ventily i uzavřené větve.</li>
+<li><b>Vzduch v oleji:</b> rozpuštěný vzduch (asi 9 % objemu při atmosférickém tlaku) nevadí. Nerozpuštěný vzduch v bublinách způsobuje pěnění, hluk, „houbovitý“ pohyb, kavitaci a dieselový efekt, tedy vznícení bublin při rychlém stlačení.</li>
+<li><b>Další vlastnosti:</b> bod tuhnutí a vzplanutí, oxidační stálost, odlučivost vzduchu a vody, pěnivost, mazací schopnost, snášenlivost s těsněními, filtrovatelnost.</li>
+<li><b>Čistota podle ISO 4406</b> se zapisuje třemi čísly pro částice ≥ 4 / ≥ 6 / ≥ 14 µm v 1 ml, např. 18/16/13. Proporcionální ventily potřebují asi 17/15/12, servoventily asi 15/13/10. Nový olej ze sudu bývá špinavější, kolem 21/19/16.</li>
+</ul>
+<h3>Vliv změny vlastností na funkci</h3>
+<table class="stack"><thead><tr><th>Změna</th><th>Co se stane s mechanismem</th></tr></thead><tbody>
+<tr><td>Nízká viskozita (horký olej, ředění palivem, střihová degradace)</td><td>Rostou prosaky (průtok štěrbinou je úměrný h³/η), klesá objemová účinnost η<sub>v</sub> a hydromotory zpomalí. Mazání se zhorší a díly se víc opotřebují. Víc tepla olej dál ředí, je to začarovaný kruh.</td></tr>
+<tr><td>Vysoká viskozita (studený start, špatná třída)</td><td>Rostou tlakové ztráty ve vedení a klesá η<sub>hm</sub>. HG se špatně plní a kavituje. Ventily reagují pomalu a otevře se obtok filtru.</td></tr>
+<tr><td>Vzduch</td><td>Klesá tuhost a polohování je nepřesné. Objeví se hluk, kavitační eroze, rychlejší oxidace a pěna v nádrži.</td></tr>
+<tr><td>Voda</td><td>Způsobuje korozi, emulzi a rozklad přísad, zhoršuje mazání a v zimě zamrzá. Bioolej se navíc hydrolyzuje.</td></tr>
+<tr><td>Nečistoty</td><td>Způsobují abrazivní opotřebení, zasekávání šoupátek a zanášení škrticích spár. Stojí za zhruba 70–80 % poruch.</td></tr>
+<tr><td>Stárnutí (oxidace)</td><td>Roste viskozita i číslo kyselosti a na šoupátkách se usazují kaly a laky. Orientačně nad 60 °C platí, že každých +10 °C zkrátí životnost oleje asi na polovinu.</td></tr>
+</tbody></table>
+</div>
+<div class="side">
+<div class="box"><h3>Z tvého měření na cvičení</h3>
+<p class="small mut">Zubový HG, teoretický průtok 32,4 l/min, tlak asi 100 bar.</p>
+<div class="bars">
+<div><div class="lbl">Teoretický průtok: 32,4 l/min</div><div class="trk"><i class="o" style="width:100%"></i></div></div>
+<div><div class="lbl">Olej 39 °C: 29,8 l/min → η<sub>v</sub> ≈ 0,92</div><div class="trk"><i class="o" style="width:92%"></i></div></div>
+<div><div class="lbl">Olej 50 °C: 28,7 l/min → η<sub>v</sub> ≈ 0,89</div><div class="trk"><i class="o" style="width:88.6%"></i></div></div>
+</div>
+<p class="small">Teplejší olej má nižší viskozitu, a tak jsou prosaky větší a průtok menší. To je přesně „vliv změny vlastností kapaliny na funkci“.</p></div>
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>úkoly kapaliny</li><li>druhy: HM/HV, HF, bio, UTTO</li><li>viskozita, VI, ISO VG</li><li>stlačitelnost, vzduch, roztažnost</li><li>čistota ISO 4406</li><li>vliv změn podle tabulky</li></ol>
+<p class="trap"><b>Chyták:</b> Kinematická viskozita se udává v mm²/s, ne v Pa·s. A ISO VG 46 znamená 46 mm²/s při 40 °C, ne při provozní teplotě.</p></div>
+</div></div>
+</div></section>
+
+<section class="band" id="t2"><div class="wrap">
+<div class="th"><span class="no">2</span><div><h2>Hydrostatické převodníky, axiální pístové</h2><p class="dot">Použití pro pohon mobilních strojů · dotace 2/2</p></div></div>
+<p class="core">Hydrostatický převodník mění mechanickou energii na tlakovou energii kapaliny (hydrogenerátor) nebo zpět (hydromotor). Pracuje na objemovém principu: pracovní prostory se periodicky zvětšují a zmenšují. Axiální pístové převodníky mají písty rovnoběžně s hřídelí, snesou přes 400 bar a jejich objem jde snadno měnit. Proto pohánějí pojezdy a LS hydrauliku moderních strojů.</p>
+<div class="cols"><div>
+<h3>Hydrostatický, nebo hydrodynamický</h3>
+<ul>
+<li><b>Hydrostatický</b> využívá tlakovou energii a malé rychlosti kapaliny. Průtok je dán geometrickým objemem a otáčkami, skoro nezávisle na tlaku.</li>
+<li><b>Hydrodynamický</b> (hydrodynamická spojka, měnič momentu) využívá kinetickou energii proudu v lopatkových kolech.</li>
+</ul>
+<h3>Základní parametry</h3>
+<ul>
+<li><b>Geometrický objem V<sub>g</sub></b> [cm³] je objem dodaný za jednu otáčku bez ztrát. Může být konstantní, nebo proměnný (regulační převodník).</li>
+<li><b>Objemové ztráty</b> (prosaky štěrbinami, stlačitelnost) popisuje η<sub>v</sub>. <b>Hydraulicko-mechanické ztráty</b> (tření, tlakové ztráty uvnitř) popisuje η<sub>hm</sub>. Celková účinnost je η = η<sub>v</sub>·η<sub>hm</sub>.</li>
+<li><b>Q–p charakteristika</b> by měla být ideálně vodorovná. Ve skutečnosti průtok s tlakem mírně klesá, protože prosaky rostou úměrně Δp.</li>
+<li><b>Dělení HG a HM:</b> podle konstrukce (zubové, lamelové, pístové axiální a radiální, šroubové), podle V<sub>g</sub> (konstantní a regulační), podle směru (jednosměrné a reverzní) a podle obvodu (otevřený a uzavřený).</li>
+</ul>
+<h3>Konstrukce axiálních pístových převodníků</h3>
+<ul>
+<li><b>S nakloněnou deskou</b> (swashplate): blok válců se otáčí s hřídelí a písty se kluznými patkami opírají o nakloněnou desku, která stojí. Zdvih je <b>h = D·tan α</b> a <b>V<sub>g</sub> = z·(πd²/4)·D·tan α</b>. Objem se mění naklopením desky, nejvýš asi o 15–21°. Reverzní provedení se naklápí i přes nulu na druhou stranu. Hřídel může procházet skrz, takže za čerpadlo jde zapojit další (tandem). Kanály připojuje rozváděcí deska s ledvinovými drážkami pro sání a výtlak.</li>
+<li><b>S nakloněným blokem</b> (šikmá osa): blok válců je k hřídeli skloněný o úhel až 40–45°. Písty jsou kulovými klouby uchycené v přírubě hřídele. Zdvih je <b>h = D·sin α</b>. Velký úhel dává velký V<sub>g</sub> v malé zástavbě, vyšší účinnost a dobrý rozběhový moment, proto se tak dělají hlavně hydromotory pojezdů. Objem se mění výkyvem bloku. Průchozí hřídel nemá.</li>
+<li><b>S kývající deskou a ventilovým rozvodem:</b> písty jsou v nehybném bloku a deska se otáčí. Snese velmi vysoké tlaky, ale pracuje jen jako čerpadlo.</li>
+<li><b>Lichý počet pístů</b> (7, 9) zmenšuje pulzaci průtoku. Prosaky odvádí drenáž z tělesa (přípoj L) přímo do nádrže, skříň nesmí být pod tlakem.</li>
+<li><b>Parametry:</b> 250–450 bar, η<sub>v</sub> ≈ 0,95–0,98, celková η ≈ 0,90–0,93. Proti zubovým jsou dražší, hlučnější a citlivější na čistotu.</li>
+</ul>
+<h3>Použití v mobilních strojích</h3>
+<ul>
+<li><b>Hydrostatické pojezdy</b> v uzavřeném obvodu: regulační HG s deskou a doplňovacím čerpadlem, k tomu regulační nebo konstantní HM se šikmým blokem. Kombajny, řezačky, samojízdné postřikovače, kolové a teleskopické nakladače, lesní stroje.</li>
+<li><b>Pracovní hydraulika</b> traktorů a nakladačů: regulační HG s Load-Sensing regulátorem dodá jen potřebný průtok.</li>
+<li><b>Rypadla</b> mají dvojitá čerpadla s výkonovou regulací. Axiální převodníky dále pohánějí ventilátory chlazení a pojezdy pásových strojů (hydromotor s planetovým reduktorem).</li>
+<li><b>Plynulé převodovky traktorů</b> s dělením výkonu (okruh 12).</li>
+</ul>
+</div>
+<div class="side">
+<figure class="box">
+<h3>Axiální HG s nakloněnou deskou</h3>
+<svg id="swash" viewBox="0 0 520 250" role="img" aria-label="Řez axiálním pístovým hydrogenerátorem: naklopení desky mění zdvih pístů a tím geometrický objem">
+<rect x="40" y="112" width="472" height="16" rx="3" class="fp" stroke="currentColor" stroke-width="1.2"/>
+<g id="plate"><rect x="100" y="22" width="16" height="196" rx="3" class="fi" opacity=".8"/></g>
+<rect x="200" y="30" width="172" height="180" rx="8" class="fp" stroke="currentColor" stroke-width="1.5"/>
+<rect x="200" y="49" width="172" height="26" class="fc" stroke="currentColor" stroke-width="1"/>
+<rect x="200" y="165" width="172" height="26" class="fc" stroke="currentColor" stroke-width="1"/>
+<rect id="o1" x="260" y="50" width="110" height="24" class="fo"/>
+<rect id="o2" x="230" y="166" width="140" height="24" class="fo"/>
+<rect id="p1" x="120" y="51" width="122" height="22" rx="3" fill="currentColor" opacity=".55"/>
+<rect id="p2" x="110" y="167" width="122" height="22" rx="3" fill="currentColor" opacity=".55"/>
+<rect id="k1" x="112" y="47" width="8" height="30" rx="2" class="frr"/>
+<rect id="k2" x="102" y="163" width="8" height="30" rx="2" class="frr"/>
+<rect x="374" y="30" width="14" height="180" class="fi" opacity=".8"/>
+<text id="lt1" class="tx" x="396" y="60">píst zasunutý</text><text id="lt2" class="txs" x="396" y="76">konec výtlaku</text>
+<text id="lb1" class="tx" x="396" y="176">píst vysunutý</text><text id="lb2" class="txs" x="396" y="192">konec sání</text>
+<text class="tx" x="20" y="14">nakloněná deska (stojí)</text>
+<text class="tx" x="204" y="230">blok válců se otáčí s hřídelí</text>
+<text class="tx" x="364" y="246">rozváděcí deska</text>
+<text class="tx" x="44" y="146">hřídel</text>
+</svg>
+<label for="alfa" class="small"><b>Úhel desky α:</b> <span id="alfav">15°</span></label>
+<input type="range" id="alfa" min="-18" max="18" step="1" value="15">
+<p class="out" id="swout"></p>
+<figcaption>Při otáčení bloku se každý píst na jedné polovině otáčky zasouvá (výtlak) a na druhé vysouvá (sání). Rozváděcí deska k tomu připojuje výtlačný a sací kanál. Příklad: z = 9, d = 16 mm, D = 60 mm, n = 2 000 min⁻¹, bez ztrát.</figcaption>
+</figure>
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>definice a objemový princip</li><li>hydrostatický × hydrodynamický</li><li>V<sub>g</sub>, Q, M, P, účinnosti, Q–p charakteristika</li><li>deska × šikmý blok (nákres, vzorec zdvihu)</li><li>regulace V<sub>g</sub>, reverzace přes nulu</li><li>výhody a nevýhody, pojezdy, LS, rypadla</li></ol>
+<p class="trap"><b>Chyták:</b> U desky je zdvih h = D·tan α, u šikmého bloku h = D·sin α. Průchozí hřídel má jen provedení s deskou.</p></div>
+</div></div>
+</div></section>
+
+<section class="band alt" id="t3"><div class="wrap">
+<div class="th"><span class="no">3</span><div><h2>Radiální pístové hydrostatické převodníky</h2><p class="dot">Použití pro pohon mobilních strojů · dotace 2/2</p></div></div>
+<p class="core">Písty leží kolmo k ose hřídele, do hvězdy. Jako čerpadla dávají nejvyšší tlaky. Jako pomaloběžné vysokomomentové hydromotory pohánějí kola a bubny napřímo, bez převodovky.</p>
+<div class="cols"><div>
+<h3>Radiální pístové hydrogenerátory</h3>
+<ul>
+<li><b>S výstředníkem a ventilovým rozvodem:</b> válce stojí a výstředník na hřídeli posouvá písty. Každý válec má sací a výtlačný ventil. Tlak až asi 700 bar, malé průtoky, konstantní V<sub>g</sub>. Použití: upínání, lisy, hydraulické nářadí, zkušební zařízení.</li>
+<li><b>S rotujícím blokem a čepovým rozvodem:</b> písty v rotoru se opírají o statorový kroužek uložený výstředně o e. Zdvih je 2e a <b>V<sub>g</sub> = z·(πd²/4)·2e</b>. Posunutím statoru se mění výstřednost, takže čerpadlo může být regulační.</li>
+</ul>
+<h3>Radiální pístové hydromotory</h3>
+<ul>
+<li><b>Jednozdvihové (hvězdicové):</b> válce jsou do hvězdy kolem výstředníkové hřídele a každý píst udělá jeden zdvih za otáčku. V<sub>g</sub> stovky až tisíce cm³, některé jdou přepnout na dva objemy. Navijáky, jeřáby, míchačky, pohony bubnů.</li>
+<li><b>Vícezdvihové (vačkové), pomaloběžné vysokomomentové (LSHT):</b> písty s kladkami se odvalují po vačkovém prstenci s x vačkami. Každý píst tak udělá x zdvihů za otáčku a <b>V<sub>g</sub> = x·z·(πd²/4)·h</b>. Vychází obrovský V<sub>g</sub> v malé zástavbě, moment desítky kN·m a otáčky od nuly do asi 200–300 min⁻¹ s plynulým chodem.</li>
+<li><b>Provedení pro kola:</b> otáčí se skříň (náboj kola) nebo hřídel. Mívají vestavěnou parkovací brzdu a volnoběh, kdy se písty odtáhnou od vačky a stroj se dá táhnout bez odporu. Dva přepínatelné objemy dávají dvě rychlosti.</li>
+</ul>
+<h3>Použití v mobilních strojích</h3>
+<ul>
+<li><b>Hydromotory v kolech:</b> samojízdné postřikovače, sklízeče řepy a brambor, silniční válce (pohon běhounu), lesní vyvážecí soupravy, finišery.</li>
+<li><b>Přídavný hydrostatický pohon</b> přední nápravy nákladních aut a pohon náprav přívěsů.</li>
+<li>Navijáky, otoče, šnekové dopravníky s velkým momentem a bubny domíchávačů.</li>
+<li><b>Výhody:</b> velký moment bez převodovky, vysoký tlak, robustnost, dobrá účinnost a rovnoměrný chod i při velmi nízkých otáčkách. <b>Nevýhody:</b> hmotnost a průměr (hlavně jednozdvihové), cena, pulzace.</li>
+</ul>
+</div>
+<div class="side">
+<figure class="box">
+<h3>Vícezdvihový hydromotor</h3>
+<svg id="lsht" viewBox="-120 -120 240 240" role="img" aria-label="Vícezdvihový radiální hydromotor: osm pístů s kladkami se odvaluje po vačkovém prstenci se šesti vačkami">
+<circle r="114" fill="currentColor" opacity=".18"/>
+<path id="cam" class="fc" stroke="currentColor" stroke-width="1.5"/>
+<circle r="60" class="fp" stroke="currentColor" stroke-width="1.5"/>
+<g id="lp"></g>
+<circle r="18" fill="currentColor" opacity=".7"/>
+</svg>
+<figcaption>Vačkový prstenec stojí a blok s písty se otáčí. Prstenec má 6 vaček, takže každý z 8 pístů udělá za otáčku 6 zdvihů a motor má šestkrát větší V<sub>g</sub> než jednozdvihový stejné velikosti.</figcaption>
+</figure>
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>uspořádání pístů</li><li>HG s ventilovým rozvodem; HG s výstředným statorem a vzorec</li><li>HM jednozdvihový × vícezdvihový, vzorec V<sub>g</sub></li><li>vlastnosti LSHT: moment, otáčky, volnoběh, brzda</li><li>kola, navijáky, přídavné pohony</li></ol>
+<p class="trap"><b>Chyták:</b> Vícezdvihový motor nemá převodovku, a přesto má obrovský moment, protože každý píst pracuje x-krát za otáčku. V<sub>g</sub> je tedy x-krát větší.</p></div>
+</div></div>
+</div></section>
+
+<section class="band" id="t4"><div class="wrap">
+<div class="th"><span class="no">4</span><div><h2>Ostatní hydrogenerátory a motory</h2><p class="dot">Zubové, lamelové, šroubové, přímočaré a kyvné · dotace 2/2</p></div></div>
+<p class="core">Kromě pístových převodníků se v mobilní technice nejvíc používají zubové hydrogenerátory (levné a odolné), orbitální hydromotory (velký moment za málo peněz) a přímočaré hydromotory, tedy válce.</p>
+<div class="cols"><div>
+<h3>Zubové</h3>
+<ul>
+<li><b>S vnějším ozubením:</b> dvě kola přenášejí kapalinu v zubových mezerách po obvodu a záběr zubů ji vytlačuje. <b>V<sub>g</sub> ≈ 2π·m²·z·b</b>. Mají konstantní V<sub>g</sub>, tlak do 250–300 bar a η<sub>v</sub> 0,85–0,95. Tlakem přitlačená ložisková pouzdra (axiální kompenzace vůle) drží účinnost i při vyšším tlaku. Jsou levné a snesou nečistoty, ale jsou hlučnější a pulzují. Je to nejčastější HG v traktorech, nakladačích a přívěsných strojích. Jako zubový hydromotor pohánějí ventilátory a dopravníky.</li>
+<li><b>S vnitřním ozubením (se srpkem):</b> tiché, s malou pulzací a vysokým tlakem. Průmysl a stroje, kde vadí hluk.</li>
+<li><b>Gerotor (trochoidní):</b> vnitřní kolo má o zub méně než vnější. Slouží jako doplňovací čerpadlo hydrostatů a mazací čerpadlo.</li>
+<li><b>Orbitální hydromotory</b> (gerotor, geroler s válečky): vnitřní rotor obíhá ve statoru a rozváděč je přímo v motoru. Jsou pomaloběžné, mají velký moment v malé zástavbě a jsou levné. Pohánějí šneky, dopravníky, ventilátory secích strojů, mulčovače, shrnovače a obalovače balíků. Na stejném principu pracuje řídicí jednotka hydrostatického řízení (orbitrol).</li>
+</ul>
+<h3>Lamelové</h3>
+<ul>
+<li>Rotor s lamelami se otáčí ve statorovém prstenci a lamely přiléhají ke statoru odstředivou silou a tlakem.</li>
+<li><b>Jednočinné (nevyvážené):</b> jeden sací a jeden výtlačný prostor. Výstřednost jde měnit, takže čerpadlo může být regulační, často s tlakovým regulátorem.</li>
+<li><b>Dvojčinné (vyvážené):</b> dva zdvihy za otáčku, radiální síly se ruší, V<sub>g</sub> je konstantní.</li>
+<li>Jsou tiché a dávají rovnoměrný průtok. Tlak do asi 160–250 bar. Vadí jim nečistoty a nízká viskozita. Posilovače řízení, obráběcí stroje.</li>
+</ul>
+<h3>Šroubové</h3>
+<ul><li>Dva nebo tři šrouby v záběru vedou kapalinu axiálně. Skoro nepulzují a jsou velmi tiché. Výtahy, mazání, dopravní čerpadla.</li></ul>
+<h3>Přímočaré hydromotory (válce)</h3>
+<ul>
+<li><b>Jednočinné:</b> tlak působí jen na jednu stranu, zpět píst vrátí břemeno nebo pružina. Patří sem plunžrové a teleskopické válce (sklápění přívěsů) a zvedací válce tříbodového závěsu.</li>
+<li><b>Dvojčinné s jednostrannou pístnicí (diferenciální):</b> při vysouvání F<sub>1</sub> = p·S<sub>1</sub>, v<sub>1</sub> = Q/S<sub>1</sub>. Při zasouvání působí tlak jen na mezikruží: F<sub>2</sub> = p·S<sub>2</sub>, v<sub>2</sub> = Q/S<sub>2</sub>, takže píst jede rychleji a s menší silou. V <b>diferenciálním zapojení</b> jde olej z mezikruží do pístového prostoru a platí v = Q/(πd²/4), F = p·πd²/4. Tak se dělá rychloposuv.</li>
+<li><b>S oboustrannou pístnicí:</b> stejná rychlost i síla oběma směry. Například řízení přední nápravy traktoru.</li>
+<li>Dále teleskopické válce, válce s tlumením v koncových polohách a se snímačem polohy. Dlouhou pístnici je třeba zkontrolovat na vzpěr.</li>
+<li><b>Kyvné hydromotory</b> (úhel pod 360°): lamelové (s jednou lamelou až asi 270°, se dvěma asi do 90–100°) a pístové s ozubeným hřebenem a pastorkem. Otoče hydraulických ruk, rotátory lesních jeřábů, natáčení radlic.</li>
+</ul>
+</div>
+<div class="side">
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>zubové: princip, V<sub>g</sub>, vlastnosti, kde jsou</li><li>gerotor a orbitální motor</li><li>lamelové jednočinné a dvojčinné</li><li>šroubové</li><li>válce: druhy, síly a rychlosti, diferenciální zapojení</li><li>kyvné motory</li></ol>
+<p class="trap"><b>Chyták:</b> Diferenciální válec se zasouvá rychleji a menší silou. Při zasouvání z pístového prostoru odtéká víc oleje, než do mezikruží přitéká, a to v poměru S<sub>1</sub>/S<sub>2</sub>. S tím musí počítat odpadní vedení i filtr.</p></div>
+</div></div>
+</div></section>
+
+<section class="band alt" id="t5"><div class="wrap">
+<div class="th"><span class="no">5</span><div><h2>Řídicí prvky v hydraulických pohonech</h2><p class="dot">Prvky pro řízení směru, tlaku a průtoku · dotace 2/2</p></div></div>
+<p class="core">Rozváděče určují směr proudu, tlakové ventily omezují nebo udržují tlak a průtokové ventily nastavují průtok, a tím rychlost hydromotoru. Každý ventil je škrticí odpor a ztrácí na něm výkon P = Q·Δp. Řízení ventily je proto jednoduché, ale ztrátové.</p>
+<div class="cols"><div>
+<h3>Rozváděče (směr)</h3>
+<ul>
+<li>Označují se <b>počet cest / počet poloh</b>: 2/2, 3/2, 4/2, 4/3, 6/3. Přípoje: P (tlak), T (nádrž), A a B (spotřebiče), X a Y (řízení), L (prosak).</li>
+<li><b>Konstrukce:</b> šoupátkové jsou nejčastější a přestavují se malou silou, ale mají vnitřní prosak. Sedlové těsní a drží zátěž. Dále otočné.</li>
+<li><b>Střední polohy 4/3:</b> zavřený střed (pro systémy s regulačním HG a LS); otevřený střed (všechno propojené); tandem P→T s A a B zavřenými (odlehčí čerpadlo a drží válec, běžné u mobilních sekčních rozváděčů s konstantním HG); plovoucí poloha A, B→T (radlice nebo čelní nakladač kopíruje terén).</li>
+<li><b>Ovládání:</b> ruční (páka, aretace, automatický návrat), mechanické, hydraulické (ovládací tlak z joysticku), elektrické (elektromagnet), elektrohydraulické (malý elektricky ovládaný ventil řídí velké šoupátko) a proporcionální.</li>
+<li><b>V mobilních strojích</b> jsou sekční (monoblokové) rozváděče, kde každá sekce ovládá jeden spotřebič. Vnější okruhy traktoru mají polohu dvojčinnou, jednočinnou a plovoucí a dají se nastavit časově i průtokově.</li>
+</ul>
+<h3>Tlakové ventily</h3>
+<table class="stack"><thead><tr><th>Ventil</th><th>V klidu</th><th>Řízen tlakem</th><th>Úkol</th></tr></thead><tbody>
+<tr><td><b>Pojistný</b></td><td>zavřený</td><td>na vstupu</td><td>otevře při přetížení, chrání obvod a HG</td></tr>
+<tr><td><b>Přepouštěcí</b></td><td>zavřený, v provozu trvale přepouští</td><td>na vstupu</td><td>drží stálý tlak v obvodu s konstantním HG a škrcením</td></tr>
+<tr><td><b>Redukční</b></td><td>otevřený</td><td>na výstupu</td><td>drží za sebou stálý nižší tlak</td></tr>
+<tr><td><b>Připojovací (sekvenční)</b></td><td>zavřený</td><td>na vstupu</td><td>při dosažení tlaku připojí další větev a určí tak pořadí pohybů</td></tr>
+<tr><td><b>Odpojovací</b></td><td>zavřený</td><td>z jiného místa obvodu</td><td>přepojí HG na nádrž a odlehčí ho</td></tr>
+<tr><td><b>Brzdný</b></td><td>zavřený</td><td>od zátěže a ovládacím tlakem z přívodu</td><td>drží břemeno a nedovolí mu utéct</td></tr>
+</tbody></table>
+<ul>
+<li><b>Pojistný ventil přímo řízený:</b> kuželku nebo kuličku drží pružina a otevře, když p·S = F<sub>pružiny</sub>. Reaguje rychle, ale tlak s průtokem roste a ventil kmitá, proto má tlumicí pístek. <b>Nepřímo řízený:</b> hlavní stupeň ovládá malý řídicí ventil. Má plochou charakteristiku, zvládne velké průtoky a přes přípoj X jde ovládat na dálku i odlehčit.</li>
+<li><b>Redukční ventil</b> napájí ovládání joysticků a upínací obvody. Třícestný navíc odpouští přetlak ze sekundární větve.</li>
+<li><b>Připojovací ventil</b> potřebuje vnější odvod prosaku (upni, pak pracuj). <b>Odpojovací ventil</b> se hodí do obvodů s akumulátorem a do dvoučerpadlových obvodů. Štípačka například jede naprázdno s velkým průtokem a při tlaku zůstane jen malé čerpadlo.</li>
+<li><b>Brzdný ventil</b> patří k zápornému (táhnoucímu) zatížení: jeřáby, ramena nakladačů, navijáky, pojezd z kopce.</li>
+<li><b>Tlaková váha</b> drží stálý rozdíl tlaků na cloně. Je základem regulátorů průtoku a LS. <b>Tlakový spínač</b> dá elektrický signál při nastaveném tlaku.</li>
+</ul>
+<h3>Průtokové ventily</h3>
+<ul>
+<li><b>Škrticí ventil:</b> Q = μ·S·√(2Δp/ρ). Průtok tedy závisí na zatížení (Δp) a u dlouhé škrticí štěrbiny i na viskozitě. Clona s ostrou hranou na viskozitě (teplotě) skoro nezávisí.</li>
+<li><b>Jednosměrný škrticí ventil</b> je škrticí ventil se zpětným ventilem a škrtí jen jedním směrem.</li>
+<li><b>Regulátor průtoku</b> je škrticí ventil s tlakovou váhou, která drží na škrticí spáře stálé Δp. Průtok pak nezávisí na zatížení. <b>Dvoucestný</b> má váhu v sérii a přebytek odchází pojistným ventilem při plném tlaku, což jsou ztráty. <b>Třícestný</b> odpouští přebytek do nádrže při tlaku jen o málo vyšším, než je tlak zátěže. Je úspornější, ale jde jen na přívod a pro jeden spotřebič.</li>
+<li><b>Dělič průtoku</b> dělí průtok v daném poměru bez ohledu na zatížení větví, například pro souběh dvou válců nebo motorů. Je ventilový nebo zubový.</li>
+<li><b>Kde škrtit:</b> na přívodu (primárně); na odpadu (sekundárně), kde vznikne protitlak, což se hodí pro táhnoucí zatížení; nebo paralelně do obtoku, kde jsou nejmenší ztráty, ale nejmenší přesnost.</li>
+</ul>
+<h3>Zpětné ventily</h3>
+<ul><li>Kulička nebo kuželka v sedle, otevírací tlak daný pružinou (asi 0,05–5 bar). S předpětím slouží jako obtok filtru nebo chladiče. Hydraulicky ovládané zpětné ventily jsou v okruhu 6.</li></ul>
+</div>
+<div class="side">
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>rozdělení řídicích prvků</li><li>rozváděč: cesty a polohy, střední polohy, ovládání</li><li>tlakové ventily: u každého „v klidu“ a „odkud je řízen“</li><li>přímo × nepřímo řízený pojistný ventil</li><li>škrticí ventil × regulátor průtoku, tlaková váha</li><li>kam škrtit</li></ol>
+<p class="trap"><b>Chyták:</b> Pojistný ventil je v klidu zavřený a řídí ho tlak na vstupu. Redukční ventil je v klidu otevřený a řídí ho tlak na výstupu. Na tohle se ptají skoro vždy.</p></div>
+</div></div>
+</div></section>
+
+<section class="band" id="t6"><div class="wrap">
+<div class="th"><span class="no">6</span><div><h2>Proporcionální ventily, hydraulické zámky, akumulátory</h2><p class="dot">Prvky pro zásobu kapaliny · dotace 2/2</p></div></div>
+<p class="core">Proporcionální ventil plynule nastavuje průtok nebo tlak úměrně elektrickému signálu. Hydraulický zámek drží válec bez poklesu. Akumulátor ukládá tlakovou energii kapaliny ve stlačeném dusíku.</p>
+<div class="cols"><div>
+<h3>Proporcionální ventily</h3>
+<ul>
+<li><b>Proporcionální elektromagnet</b> dává v pracovním rozsahu sílu (nebo zdvih) úměrnou proudu. Ovládá ho elektronický zesilovač proudem s PWM a s chvěním (dither), které zmenšuje hysterezi.</li>
+<li><b>Druhy:</b> proporcionální rozváděče (řídí směr i průtok), tlakové (pojistné, redukční) a průtokové ventily. Jsou přímo řízené, nebo dvoustupňové, kde proporcionální redukční ventil řídí hlavní šoupátko.</li>
+<li><b>Vlastnosti:</b> kladné překrytí šoupátka dělá kolem nuly mrtvé pásmo, hystereze je asi 1–5 % a odezva desítky ms. Se snímačem polohy šoupátka (LVDT) a zpětnou vazbou jsou přesnější.</li>
+<li><b>Servoventil</b> pro srovnání: momentový motorek, tryska a klapka, nulové překrytí, vyšší dynamika a potřeba velmi čistého oleje. V mobilní technice je výjimkou.</li>
+<li><b>Mobilní stroje:</b> elektrohydraulické vnější okruhy traktorů, sekční LS rozváděče s elektrickým ovládáním, joystick čelního nakladače, ovládání nářadí přes ISOBUS, automatické řízení GNSS, elektrické řízení pojezdových čerpadel.</li>
+</ul>
+<h3>Hydraulické zámky</h3>
+<ul>
+<li><b>Hydraulicky ovládaný zpětný ventil</b> pustí kapalinu jedním směrem volně. Opačně těsně drží na sedle bez prosaku, dokud ho neotevře ovládací tlak v kanálu X. Ovládací píst má větší plochu než sedlo (třeba 4 : 1), takže k otevření stačí asi čtvrtina tlaku zátěže.</li>
+<li><b>Dvojitý zámek</b> má dva ventily v jednom tělese pro oba přípoje dvojčinného válce. Tlak v A otevře zámek v B a naopak, takže válec drží polohu oběma směry.</li>
+<li><b>Rozváděč musí mít ve střední poloze A a B propojené s T.</b> Ovládací tlak tak klesne na nulu a zámek dosedne. S uzavřeným středem v něm tlak zůstane uvězněný a válec pomalu klesá.</li>
+<li><b>Použití:</b> podpěry jeřábů a rypadel, ramena nakladačů, sklápění, zvedání ramen postřikovače, otáčení pluhu. Spolu s pojistkou proti prasknutí hadice jistí i proti utržené hadici.</li>
+<li><b>Rozdíl proti brzdnému ventilu:</b> zámek jen drží, rychlost spouštění neřídí. Při táhnoucím zatížení může pohyb kmitat (otevře, zavře, otevře), a tam proto patří brzdný ventil.</li>
+</ul>
+<h3>Akumulátory a zásoba kapaliny</h3>
+<ul>
+<li><b>Druhy:</b> závažové (stálý tlak, dnes vzácné), pružinové a plynové (hydropneumatické s dusíkem). Plynové jsou <b>vakové</b> (rychlá odezva, tlumení rázů, p<sub>2</sub>/p<sub>0</sub> do 4), <b>membránové</b> (malé objemy, p<sub>2</sub>/p<sub>0</sub> asi do 8) a <b>pístové</b> (velké objemy, větší poměr tlaků, ale tření).</li>
+<li>Plní se <b>dusíkem</b>, nikdy vzduchem nebo kyslíkem. S olejem pod tlakem by hrozil výbuch.</li>
+<li><b>Funkce:</b> zásoba energie pro špičky (stačí menší čerpadlo), nouzový zdroj pro brzdy a řízení, tlumení rázů a pulzací, vyrovnání teplotní roztažnosti a prosaků, udržování tlaku a odpružení. Patří sem hydropneumatické odpružení přední nápravy a kabiny, „ride control“ nakladače a odpružení ramen postřikovače.</li>
+<li><b>Výpočet (absolutní tlaky):</b> p<sub>0</sub>V<sub>0</sub> = p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub> a užitečný objem ΔV = V<sub>1</sub> − V<sub>2</sub>. Pomalý děj (minuty) se počítá izotermicky, rychlý (sekundy) adiabaticky. Plnicí tlak dusíku se volí p<sub>0</sub> ≈ 0,9·p<sub>1</sub>.</li>
+<li><b>Bezpečnost:</b> akumulátor je tlakové zařízení. Patří k němu pojistný a vypouštěcí ventil (bezpečnostní blok). Před údržbou se z něj musí vypustit tlak a plnicí tlak dusíku se pravidelně kontroluje.</li>
+<li><b>Nádrž</b> drží zásobu kapaliny, chladí ji, odvzdušňuje a nechá usadit nečistoty. Má přepážku mezi zpětným a sacím potrubím, zpětné potrubí ústí pod hladinu, dále má odvzdušňovací filtr, stavoznak a vypouštěcí zátku s magnetem. Objem bývá v průmyslu 3–5× minutový průtok HG, v mobilních strojích kvůli místu a hmotnosti asi 1–2×. Vyrovná to lepší filtrace a chlazení.</li>
+</ul>
+</div>
+<div class="side">
+<figure class="box">
+<h3>Vakový akumulátor ve třech stavech</h3>
+<svg viewBox="0 0 420 222" role="img" aria-label="Vakový akumulátor: při plnicím tlaku jen dusík, při minimálním pracovním tlaku trochu oleje, při maximálním tlaku nejvíc oleje">
+<g stroke="currentColor" stroke-width="2">
+<rect x="30" y="20" width="70" height="150" rx="30" class="fo"/>
+<rect x="34" y="24" width="62" height="142" rx="27" class="fg"/>
+<rect x="170" y="20" width="70" height="150" rx="30" class="fo"/>
+<rect x="174" y="24" width="62" height="104" rx="27" class="fg"/>
+<rect x="310" y="20" width="70" height="150" rx="30" class="fo"/>
+<rect x="314" y="24" width="62" height="56" rx="27" class="fg"/>
+</g>
+<g class="tx" text-anchor="middle">
+<text x="65" y="98">N₂</text><text x="205" y="80">N₂</text><text x="345" y="56">N₂</text>
+<text x="205" y="152">olej</text><text x="345" y="130">olej</text>
+<text x="65" y="192">p₀, V₀</text><text x="205" y="192">p₁, V₁</text><text x="345" y="192">p₂, V₂</text>
+</g>
+<g class="txs" text-anchor="middle"><text x="65" y="210">plnicí tlak</text><text x="205" y="210">min. pracovní</text><text x="345" y="210">max. pracovní</text></g>
+</svg>
+<figcaption>Mezi p<sub>1</sub> a p<sub>2</sub> akumulátor přijme nebo vydá ΔV = V<sub>1</sub> − V<sub>2</sub> = V<sub>0</sub>·p<sub>0</sub>·(1/p<sub>1</sub> − 1/p<sub>2</sub>). Žlutá je olej, modrá dusík ve vaku.</figcaption>
+</figure>
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>proporcionální elektromagnet a zesilovač</li><li>druhy a vlastnosti, srovnání se servoventilem, mobilní použití</li><li>zámek jednoduchý a dvojitý, podmínka střední polohy</li><li>akumulátory: druhy, dusík, funkce</li><li>Boyle–Mariotte, užitečný objem</li><li>bezpečnost a nádrž</li></ol>
+<p class="trap"><b>Chyták:</b> Do výpočtu akumulátoru patří absolutní tlaky (bar + 1). A zámek s rozváděčem se zavřeným středem nedrží spolehlivě.</p></div>
+</div></div>
+</div></section>
+
+<section class="band alt" id="t7"><div class="wrap">
+<div class="th"><span class="no">7</span><div><h2>Těsnění, vedení hydraulických kapalin a čističe</h2><p class="dot">dotace 1/1</p></div></div>
+<p class="core">Těsnění drží kapalinu uvnitř a nečistoty venku. Vedení ji dopraví s co nejmenší ztrátou. Čističe udržují čistotu, protože nečistoty způsobují většinu poruch.</p>
+<div class="cols"><div>
+<h3>Těsnění</h3>
+<ul>
+<li><b>Statická</b> těsní mezi díly, které se nehýbou: O-kroužky (při vysokém tlaku s opěrným kroužkem proti vytlačení do spáry), plochá těsnění, měděné a hliníkové podložky a podložky s navulkanizovaným těsněním (USIT, Dowty).</li>
+<li><b>Dynamická</b> těsní pohyblivé díly: pístnicové těsnění (často dvě za sebou), pístní těsnění a radiální těsnění hřídele (gufero) a čelní mechanické ucpávky. K nim patří stírací kroužek, který nepustí nečistoty z pístnice dovnitř, a vodicí pásy, které nesou boční síly, protože těsnění nesmí vést píst.</li>
+<li><b>Tvary:</b> U-manžety, střechovité (V) sady, kompaktní pístní těsnění a kluzné kroužky z PTFE přitlačované O-kroužkem. Ty mají malé tření a nedělají trhavý pohyb (stick-slip).</li>
+<li><b>Materiály:</b> NBR pro minerální oleje (asi −30 až +100 °C); FKM pro vysoké teploty a agresivní kapaliny; PU (polyuretan), který odolává oděru a je ve válcích mobilních strojů; PTFE s malým třením; EPDM jen pro glykoly a brzdovou kapalinu, v minerálním oleji nabobtná.</li>
+<li><b>Poškození:</b> vytlačení do spáry (extruze), otěr, přehřátí, chemická nesnášenlivost (bobtnání), dieselový efekt a špatná montáž přes ostré hrany.</li>
+</ul>
+<h3>Vedení</h3>
+<ul>
+<li><b>Ocelové bezešvé trubky</b> jsou přesné a tuhé a málo se roztahují. Spojují se šroubením s řezným kroužkem (ISO 8434-1) nebo přírubami SAE.</li>
+<li><b>Hadice</b> mají vnitřní duši, výztuž a vnější pryž. Výztuž je ocelový oplet (1SN, 2SN), pro vysoké tlaky a rázy spirála (4SP, 4SH). Koncovky jsou lisované. Hadice vydrží nejvýš 6 let včetně nejvýš 2 let skladování (DIN 20066). Musí se dodržet minimální poloměr ohybu, nesmí se zkroutit ani o nic odírat.</li>
+<li><b>Rychlospojky:</b> zemědělská podle ISO 7241-1 řady A (ISO 5675), ploché (flat-face, ISO 16028, méně úkapů a nečistot, nakladače) a multispojky. Spojují se bez tlaku.</li>
+<li><b>Dimenzování:</b> d = √(4Q/(π·v)). Doporučené rychlosti jsou v sání 0,5–1,5 m/s, ve výtlaku 3–6 m/s a v odpadu 2–4 m/s. Tlaková ztráta je Δp = λ·(l/d)·ρv²/2.</li>
+<li>Netěsnost se nikdy nehledá rukou. Kapalina pod tlakem pronikne kůží (injekční zranění).</li>
+</ul>
+<h3>Čističe (filtry)</h3>
+<ul>
+<li><b>Odkud se nečistoty berou:</b> z výroby a montáže, z okolí (odvzdušnění nádrže, pístnice, spojky), z opotřebení a s novým olejem.</li>
+<li><b>Princip:</b> povrchové vložky (síta) a hloubkové vložky (skleněná vlákna, celulóza). K tomu magnetické zátky a odlučovače.</li>
+<li><b>Jemnost</b> udává β-poměr: β<sub>x</sub> je počet částic ≥ x µm před filtrem děleno počtem za filtrem (ISO 16889). β = 200 znamená účinnost 99,5 %. Jemnost označená jako „absolutní“ odpovídá β ≥ 200.</li>
+<li><b>Kam filtr dát:</b>
+<ul>
+<li>sací: hrubý (60–150 µm), chrání HG; když se zanese, způsobí kavitaci;</li>
+<li>tlakový: jemný (3–10 µm) před citlivými ventily, v pevném pouzdře;</li>
+<li>zpětný (odpadní): 10–25 µm, s obtokovým ventilem; v mobilní technice nejčastější;</li>
+<li>dále odvzdušňovací (vzduchový) filtr nádrže, filtr doplňovacího okruhu hydrostatu a obtoková (vedlejší) filtrace.</li>
+</ul></li>
+<li><b>Indikátor zanesení</b> měří Δp na vložce. Obtokový ventil chrání vložku před roztržením, ale pak jde dál nefiltrovaný olej.</li>
+</ul>
+</div>
+<div class="side">
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>těsnění statická a dynamická, příklady, materiály, poškození</li><li>trubky, hadice, spojky</li><li>dimenzování a ztráty ve vedení</li><li>filtry: zdroje nečistot, β-poměr</li><li>umístění filtrů a indikace zanesení</li></ol>
+<p class="trap"><b>Chyták:</b> Stírací kroužek netěsní proti tlaku, jen nepouští špínu dovnitř. A EPDM do minerálního oleje nepatří.</p></div>
+</div></div>
+</div></section>
+
+<section class="band" id="t8"><div class="wrap">
+<div class="th"><span class="no">8</span><div><h2>Pneumatické převodníky</h2><p class="dot">Pneumatické generátory a motory · dotace 2/2</p></div></div>
+<p class="core">Pneumatický generátor (kompresor) stlačuje vzduch a pneumatický motor (válec, rotační motor) mění jeho energii zpět na pohyb. Vzduch je stlačitelný, a tak je pneumatika rychlá a bezpečná, ale slabá a v polohování nepřesná.</p>
+<div class="cols"><div>
+<h3>Stlačený vzduch</h3>
+<ul>
+<li><b>Stavová rovnice</b> p·V = m·r·T, r = 287 J·kg⁻¹·K⁻¹. Děj může být izotermický (p·V = konst.), adiabatický (p·V<sup>1,4</sup> = konst.) nebo polytropický.</li>
+<li><b>Tlak</b> v rozvodu bývá asi 6 bar (0,6 MPa), nejvýš asi 10 bar. Brzdové soustavy vozidel pracují s vyšším tlakem.</li>
+<li><b>Vlhkost:</b> když se vzduch stlačí a ochladí, kondenzuje z něj voda. Musí se proto odvodňovat a sušit. Rosný bod je teplota, při které voda začne kondenzovat.</li>
+<li><b>Dodávka</b> se udává jako objem volného (nasávaného) vzduchu v l/min při normálních podmínkách.</li>
+</ul>
+<h3>Pneumatické generátory (kompresory)</h3>
+<ul>
+<li><b>Podle poměru tlaků:</b> ventilátor (π &lt; 1,1), dmychadlo (1,1–3), kompresor (nad 3).</li>
+<li><b>Objemové:</b> pístové (jedno- nebo dvoustupňové s mezichlazením, mazané i bezolejové; kompresor brzdové soustavy vozidla poháněný od motoru), membránové (malé, bezolejové), lamelové, šroubové (nejčastější v průmyslu, plynulá dodávka, se vstřikem oleje i suché), Rootsova dmychadla, spirálové (scroll).</li>
+<li><b>Dynamické (turbokompresory):</b> radiální a axiální pro velké průtoky. V zemědělství jako ventilátory pneumatických secích strojů, postřikovačů s pomocným vzduchem a pneumatické dopravy zrna.</li>
+<li><b>Vícestupňová komprese s mezichlazením</b> drží nižší teplotu a potřebuje méně práce, protože se blíží izotermě. Jednostupňově se obvykle stlačuje asi do 8–10 bar.</li>
+<li><b>Regulace dodávky:</b> start–stop tlakovým spínačem, chod naprázdno (odlehčení sání), škrcení sání, změna otáček (frekvenční měnič).</li>
+</ul>
+<h3>Úprava vzduchu</h3>
+<ol class="steps"><li>sací filtr</li><li>kompresor</li><li>dochladič</li><li>odlučovač kondenzátu</li><li>vzdušník</li><li>sušička</li><li>filtry</li><li>rozvod (spád 1–2 %, odběry shora)</li><li>jednotka úpravy: filtr, regulátor tlaku, maznice</li></ol>
+<ul>
+<li><b>Vzdušník</b> drží zásobu, vyrovnává pulzace, chladí vzduch a sbírá kondenzát.</li>
+<li><b>Sušičky:</b> kondenzační (rosný bod asi +3 °C), adsorpční (−40 °C a níž), membránové.</li>
+<li><b>Ve vozidlech</b> jde vzduch z kompresoru přes regulátor tlaku a vysoušeč s regenerací do čtyřokruhového jisticího ventilu a odtud do vzdušníků jednotlivých okruhů.</li>
+</ul>
+<h3>Pneumatické motory</h3>
+<ul>
+<li><b>Přímočaré (válce):</b> jednočinné (vratná pružina), dvojčinné, bezpístnicové (magnetické, páskové; pro dlouhé zdvihy), membránové a vlnovcové měchy (vzduchové pružiny). Membránové jsou brzdové válce vozidel; kombinované s pružinovým akumulátorem tvoří parkovací brzdu. Válce mívají tlumení v koncových polohách a magnet v pístu pro snímače.</li>
+<li><b>Síla</b> F = p·S·η (η ≈ 0,85–0,95 kvůli tření), u jednočinného ještě minus síla pružiny. <b>Spotřeba volného vzduchu</b> dvojčinného válce na jeden cyklus je V = (S<sub>1</sub> + S<sub>2</sub>)·h·(p + p<sub>a</sub>)/p<sub>a</sub>.</li>
+<li><b>Rotační:</b> lamelové (nejčastější, v nářadí, tisíce až desítky tisíc min⁻¹), pístové radiální a axiální (velký moment při nižších otáčkách), zubové a turbínové (velmi vysoké otáčky).</li>
+<li><b>Vlastnosti rotačních motorů:</b> přetížení je nepoškodí, dají se zastavit až do nuly. Nejiskří, takže smějí do výbušného prostředí. Moment roste, když otáčky klesají, a největší výkon mají zhruba v polovině otáček naprázdno. Otáčky se řídí škrcením a reverzace je snadná. Nevýhodou je hluk, nízká účinnost a námraza na výfuku.</li>
+<li><b>Kyvné:</b> lamelové a pístové s hřebenem a pastorkem.</li>
+</ul>
+</div>
+<div class="side">
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>vlastnosti vzduchu, stavová rovnice, vlhkost</li><li>dělení kompresorů: objemové × dynamické, poměr tlaků</li><li>regulace dodávky, úprava vzduchu</li><li>válce: druhy, síla, spotřeba</li><li>rotační motory a jejich charakteristika</li><li>použití: brzdy vozidel, odpružení, secí stroje</li></ol>
+<p class="trap"><b>Chyták:</b> Spotřeba se počítá ve volném (atmosférickém) vzduchu. Objem válce se násobí poměrem absolutních tlaků (p + p<sub>a</sub>)/p<sub>a</sub>.</p></div>
+</div></div>
+</div></section>
+
+<section class="band alt" id="t9"><div class="wrap">
+<div class="th"><span class="no">9</span><div><h2>Řídicí prvky pneumatických mechanismů</h2><p class="dot">Speciální pneumatické prvky, pneumatické obvody · dotace 2/2</p></div></div>
+<p class="core">Pneumatické obvody se skládají z rozváděčů a z logických, tlakových a průtokových prvků. Rychlost dvojčinného válce se řídí škrcením odpadního vzduchu. Sled pohybů se zapisuje jako A+ B+ A− B−.</p>
+<div class="cols"><div>
+<h3>Rozváděče</h3>
+<ul>
+<li>Cesty a polohy se označují jako v hydraulice. <b>Číslování přípojů podle ISO:</b> 1 přívod, 2 a 4 výstupy, 3 a 5 odvětrání, 12 a 14 řízení (signál 14 propojí 1 se 4).</li>
+<li><b>3/2</b> ovládá jednočinný válec nebo dává signál (tlačítko, koncový ventil s kladkou). V klidu je zavřený (NC), nebo otevřený (NO).</li>
+<li><b>5/2</b> ovládá dvojčinný válec. Monostabilní se vrací pružinou. Bistabilní má dva řídicí signály a drží poslední polohu, funguje tedy jako paměť.</li>
+<li><b>5/3</b> má střed zavřený (válec stojí, ale kvůli stlačitelnosti pruží), odvětraný (válec je volný), nebo pod tlakem.</li>
+<li><b>Konstrukce:</b> šoupátkové, sedlové (rychlé, necitlivé na nečistoty) a membránové. <b>Ovládání:</b> ruční, mechanické (kladka, kladka s jednosměrnou funkcí), pneumatické, elektrické (elektromagnet s pilotním ventilem). Ventilové terminály komunikují po sběrnici.</li>
+</ul>
+<h3>Logické, tlakové a průtokové prvky</h3>
+<ul>
+<li><b>Logické:</b> zpětný ventil. <b>Střídavý ventil</b> je logický součet (OR): dá výstup při signálu z kteréhokoli vstupu, třeba při ovládání ze dvou míst. <b>Dvoutlakový ventil</b> je logický součin (AND): dá výstup jen při obou signálech, například u dvouručního bezpečnostního ovládání. Negaci dělá 3/2 v klidu otevřený, paměť bistabilní rozváděč. Zpožďovací ventil se skládá ze škrticího ventilu, malého zásobníku a 3/2.</li>
+<li><b>Tlakové:</b> regulátor tlaku (redukční ventil), pojistný ventil na vzdušníku, připojovací (sekvenční) ventil, tlakový spínač.</li>
+<li><b>Průtokové:</b> škrticí a jednosměrný škrticí ventil. Rychloodvětrávací ventil odvětrá válec přímo u něj, takže jede rychleji.</li>
+</ul>
+<h3>Speciální prvky</h3>
+<ul>
+<li><b>Vakuová technika:</b> ejektor (Venturiho princip), přísavky, vakuové spínače.</li>
+<li><b>Snímače:</b> bezkontaktní pneumatické snímače (reflexní, vzduchová závora), magnetické snímače polohy pístu, pneumatické čítače a časovače.</li>
+<li><b>Pneumatický sval</b> je pryžová hadice s opletem, která se po natlakování zkrátí. Dále vzduchové pružiny (vlnovce) a měchy.</li>
+<li><b>Pneumohydraulické prvky:</b> převodník tlaku (multiplikátor; vzduch tlačí na velký píst, olej je pod malým), pneumohydraulická posuvová jednotka (olej dává plynulý pomalý posuv) a tlumiče hluku.</li>
+</ul>
+<h3>Obvody</h3>
+<ul>
+<li><b>Přímé ovládání:</b> jednočinný válec ovládá tlačítkem 3/2. <b>Nepřímé ovládání:</b> tlačítka 3/2 přestavují bistabilní 5/2 a ten ovládá dvojčinný válec.</li>
+<li><b>Řízení rychlosti:</b> u dvojčinného válce škrtí jednosměrné škrticí ventily odpadní vzduch. Píst je pak sevřený mezi dvěma vzduchovými polštáři a jede stabilněji. U jednočinného válce se škrtí přívod.</li>
+<li><b>Automatický zpětný chod a kývání:</b> koncové ventily s kladkou a<sub>0</sub> a a<sub>1</sub> přestavují 5/2.</li>
+<li><b>Sekvenční řízení</b> se kreslí diagramem dráha–krok a zapisuje jako A+ B+ A− B−. Při <b>překrývání signálů</b> drží signál rozváděč v poloze ve chvíli, kdy už má přijít opačný. Řeší se kladkou s jednosměrnou funkcí, kaskádní metodou (skupiny napájené přes paměti) nebo taktovacím řetězcem. Dnes často PLC a elektropneumatika.</li>
+<li><b>Mobilní technika, dvouhadicové vzduchové brzdy přívěsu:</b> zásobovací větev má červenou spojkovací hlavici, brzdová (ovládací) větev žlutou. Když se zásobovací větev přeruší, přívěsový brzdič přívěs sám zabrzdí.</li>
+</ul>
+</div>
+<div class="side">
+<figure class="box">
+<h3>Diagram dráha–krok: A+ B+ A− B−</h3>
+<svg viewBox="0 0 420 160" role="img" aria-label="Diagram dráha–krok pro sekvenci A plus, B plus, A minus, B minus">
+<g class="sm"><path d="M60 22V140M140 22V140M220 22V140M300 22V140M380 22V140"/></g>
+<g class="txs" text-anchor="middle"><text x="60" y="16">1</text><text x="140" y="16">2</text><text x="220" y="16">3</text><text x="300" y="16">4</text><text x="380" y="16">5 = 1</text></g>
+<g class="tx"><text x="8" y="52">A</text><text x="8" y="122">B</text></g>
+<g class="txs"><text x="34" y="38">1</text><text x="34" y="66">0</text><text x="34" y="108">1</text><text x="34" y="136">0</text></g>
+<path class="sr" d="M60 62L140 34H220L300 62H380"/>
+<path class="sb" d="M60 132H140L220 104H300L380 132"/>
+<g class="txs"><text x="88" y="34">A+</text><text x="250" y="34">A−</text><text x="168" y="100">B+</text><text x="330" y="100">B−</text></g>
+</svg>
+<figcaption>Šikmá čára znamená pohyb válce, vodorovná, že válec stojí v koncové poloze (1 vysunutý, 0 zasunutý).</figcaption>
+</figure>
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>rozváděče 3/2, 5/2, 5/3 a číslování přípojů</li><li>logické členy OR, AND, NOT, paměť, zpoždění</li><li>tlakové a průtokové prvky</li><li>speciální prvky</li><li>obvody: přímé a nepřímé ovládání, rychlost, sekvence, dvouruční ovládání</li><li>brzdy přívěsu</li></ol>
+<p class="trap"><b>Chyták:</b> Dvojčinný pneumatický válec se škrtí na odpadu, ne na přívodu. Střídavý ventil je OR, dvoutlakový AND, ne naopak.</p></div>
+</div></div>
+</div></section>
+
+<section class="band" id="t10"><div class="wrap">
+<div class="th"><span class="no">10</span><div><h2>Hydrostatické pohony a jejich řízení</h2><p class="dot">dotace 2/2</p></div></div>
+<p class="core">Hydrostatický pohon tvoří řetězec hnací motor → HG → řídicí prvky → HM → pracovní mechanismus. Rychlost se řídí objemově (změnou V<sub>g</sub>, bez ztrát škrcením), škrcením (ventily, se ztrátami), nebo otáčkami hnacího motoru. V mobilní technice převládá Load-Sensing.</p>
+<div class="cols"><div>
+<h3>Otevřený a uzavřený obvod</h3>
+<ul>
+<li><b>Otevřený:</b> HG nasává z nádrže a z HM se olej vrací do nádrže. Obvod je jednoduchý, dobře se chladí a odvzdušňuje, ale potřebuje větší nádrž. Směr mění rozváděč. Používá se pro pracovní hydrauliku.</li>
+<li><b>Uzavřený:</b> kapalina z HM jde přímo do sání HG a směr i rychlost mění HG naklopením desky přes nulu. Nádrž je malá, obvod kompaktní a umí brzdit (motorová brzda přes HG). Potřebuje <b>doplňovací čerpadlo</b> (asi 10–20 % průtoku, 20–30 bar), které doplňuje prosaky a chladí. Dále <b>proplachovací ventil</b>, který odebírá teplý olej z nízkotlaké větve, a <b>pojistné ventily vysokého tlaku s doplňovacími zpětnými ventily</b>. Používá se pro pojezdy.</li>
+</ul>
+<h3>Čtyři kombinace HG a HM</h3>
+<table class="stack"><thead><tr><th>Kombinace</th><th>Výstup</th><th>Použití</th></tr></thead><tbody>
+<tr><td>HG konst. + HM konst.</td><td>pevný převod; rychlost jen otáčkami motoru nebo škrcením</td><td>jednoduché pohony ventilátorů a dopravníků</td></tr>
+<tr><td>HG reg. + HM konst.</td><td>n<sub>2</sub> ∝ V<sub>g1</sub>; při daném tlaku <b>konstantní moment</b> v celém rozsahu, výkon roste s otáčkami</td><td>pojezdy s rozjezdem od nuly a reverzací</td></tr>
+<tr><td>HG konst. + HM reg.</td><td>n<sub>2</sub> ∝ 1/V<sub>g2</sub>; při stálém tlaku <b>konstantní výkon</b>, moment klesá s otáčkami; od nuly rozjet nejde (V<sub>g2</sub> → 0 by dalo n<sub>2</sub> → ∞)</td><td>navíjení, samostatně ne pro pojezd</td></tr>
+<tr><td>HG reg. + HM reg.</td><td>nejširší rozsah: nejdřív roste V<sub>g1</sub> při max. V<sub>g2</sub>, pak se zmenšuje V<sub>g2</sub></td><td>pojezdy kombajnů, nakladačů, manipulátorů</td></tr>
+</tbody></table>
+<h3>Způsoby řízení rychlosti</h3>
+<ul>
+<li><b>Objemové</b> (změnou V<sub>g</sub>): účinné a plynulé, ale převodníky jsou dražší.</li>
+<li><b>Odporové</b> (škrcením) s konstantním HG: na přívodu, na odpadu, nebo paralelně. Přebytek odchází pojistným ventilem a mění se v teplo P = Q·Δp.</li>
+<li><b>Otáčkami hnacího motoru:</b> u mobilních strojů přirozené, plyn dává rychlost.</li>
+<li><b>Ovládání regulace čerpadla:</b> mechanické, hydraulické (ovládacím tlakem), elektrické proporcionální, automotivní (podle otáček motoru, viz okruh 13).</li>
+</ul>
+<h3>Systémy pracovní hydrauliky mobilních strojů</h3>
+<ul>
+<li><b>Otevřený střed (OC):</b> konstantní HG a rozváděče, které v neutrálu propojí P s T. Systém je levný. Při částečném otevření ale škrtí a funkce puštěné současně se navzájem ovlivňují. Starší traktory a nakladače.</li>
+<li><b>Zavřený střed s konstantním tlakem (CCCP):</b> regulační HG s tlakovým regulátorem drží pořád maximální tlak. Reaguje rychle, ale v pohotovosti ztrácí.</li>
+<li><b>Zavřený střed s Load-Sensing (CCLS):</b> HG drží tlak jen o Δp<sub>LS</sub> (asi 15–30 bar) nad nejvyšším zatěžovacím tlakem, který vyberou střídavé ventily, a dodá jen potřebný průtok. Individuální tlakové váhy každé sekce dělají průtok nezávislým na zatížení. Varianta s váhami za šoupátkem (LUDV, flow sharing) při nedostatku oleje zpomalí všechny funkce ve stejném poměru a žádná se nezastaví. Je to standard moderních traktorů.</li>
+<li><b>Zapojení více spotřebičů:</b> paralelní (olej teče nejsnáz do nejméně zatíženého), sériové (výstup jednoho je vstupem druhého), prioritní (prioritní ventil dává přednost řízení).</li>
+<li><b>Hydrostatické řízení (orbitrol):</b> řídicí jednotka má šoupátko a dávkovač (gerotor) a posílá do řídicího válce objem úměrný otočení volantem. Když vypadne čerpadlo, dá se řídit ručně, protože dávkovač pak funguje jako ruční čerpadlo.</li>
+</ul>
+</div>
+<div class="side">
+<figure class="box">
+<h3>HG reg. + HM reg.: moment a výkon</h3>
+<svg viewBox="0 0 440 230" role="img" aria-label="Graf: v oblasti jedna je moment konstantní a výkon roste, v oblasti dvě je výkon konstantní a moment klesá">
+<path class="sk" d="M50 195H425M50 195V22"/>
+<path class="sm dash" d="M170 30V195"/>
+<path class="sr" d="M50 60H170L200 87L230 105L270 121.4L310 132.7L350 141L390 147.4L410 150"/>
+<path class="sb dash" d="M50 195L170 60H410"/>
+<g class="tx"><text x="58" y="52">M₂ konst.</text><text x="250" y="52">P₂ konst.</text><text x="318" y="170">M₂ klesá</text><text x="112" y="152">P₂ roste</text><text x="408" y="214">n₂</text><text x="8" y="18">M₂, P₂</text></g>
+<g class="txs"><text x="58" y="34">HG: V<tspan font-size="9" dy="3">g1</tspan><tspan dy="-3"> roste</tspan></text><text x="178" y="34">HM: V<tspan font-size="9" dy="3">g2</tspan><tspan dy="-3"> klesá</tspan></text></g>
+</svg>
+<figcaption>Červená čára je moment, modrá čárkovaná výkon (při stálém tlaku). V oblasti 1 je konstantní moment, v oblasti 2 konstantní výkon. Proto má tato kombinace nejširší rozsah.</figcaption>
+</figure>
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>definice a blokové schéma</li><li>otevřený × uzavřený obvod (doplňování, proplach)</li><li>4 kombinace HG a HM a graf M a P</li><li>objemové × odporové řízení</li><li>OC, CCCP, LS; hydrostatické řízení</li></ol>
+<p class="trap"><b>Chyták:</b> Kombinace HG konst. + HM reg. dává konstantní výkon, ne moment. A bez doplňovacího čerpadla by HG v uzavřeném obvodu kavitoval.</p></div>
+</div></div>
+</div></section>
+
+<section class="band alt" id="t11"><div class="wrap">
+<div class="th"><span class="no">11</span><div><h2>Regulace na konstantní průtok, tlak a výkon</h2><p class="dot">dotace 1/1</p></div></div>
+<p class="core">Regulační HG má regulátor, který sám mění V<sub>g</sub> podle tlaku nebo průtoku. Drží tak konstantní tlak, průtok, nebo výkon (p·Q) a nahrazuje ztrátové přepouštění přebytečného oleje.</p>
+<div class="mini">
+<figure><b>Konstantní tlak</b><svg viewBox="0 0 200 150" role="img" aria-label="Q–p charakteristika tlakového regulátoru: vodorovně do nastaveného tlaku, pak svislý pokles"><path class="sk" d="M28 125H192M28 125V12"/><path class="sm dash" d="M28 35H190"/><path class="sr" d="M28 35H140L146 123"/><g class="txs"><text x="182" y="142">p</text><text x="10" y="20">Q</text><text x="122" y="142">p nast.</text></g></svg></figure>
+<figure><b>Konstantní průtok (LS)</b><svg viewBox="0 0 200 150" role="img" aria-label="Q–p charakteristika průtokového regulátoru: vodorovná čára na zvoleném průtoku"><path class="sk" d="M28 125H192M28 125V12"/><path class="sm dash" d="M28 35H190"/><path class="sr" d="M28 75H168V123"/><g class="txs"><text x="182" y="142">p</text><text x="10" y="20">Q</text><text x="34" y="68">Q nast.</text></g></svg></figure>
+<figure><b>Konstantní výkon</b><svg viewBox="0 0 200 150" role="img" aria-label="Q–p charakteristika výkonového regulátoru: po dosažení výkonu klesá průtok po hyperbole"><path class="sk" d="M28 125H192M28 125V12"/><path class="sm dash" d="M28 35H190"/><path class="sr" d="M28 35H80L93 53L108 66.5L128 78.2L148 86L173 92.7L188 95.8"/><g class="txs"><text x="182" y="142">p</text><text x="10" y="20">Q</text><text x="112" y="58">p·Q = konst.</text></g></svg></figure>
+</div>
+<div class="cols"><div>
+<ul>
+<li><b>Konstantní tlak</b> (tlakový regulátor, u Rexrothu DR): pod nastaveným tlakem dává HG plný V<sub>g</sub>. Když tlak dosáhne nastavení, zmenší V<sub>g</sub> přesně na průtok, který obvod odebírá, až k nule (zbudou jen prosaky). V grafu je to svislá čára. Používá se v systémech CCCP a akumulátorových obvodech. Pojistný ventil v obvodu zůstává jako jištění.</li>
+<li><b>Konstantní průtok</b> (průtokový regulátor): HG měří rozdíl tlaků na cloně a drží ho stálý. Průtok je pak konstantní bez ohledu na tlak. Když je clonou šoupátko rozváděče a tlak se snímá ze spotřebiče, je to <b>Load-Sensing</b>. V grafu je to vodorovná čára.</li>
+<li><b>Konstantní výkon</b> (výkonový, hyperbolický regulátor, LR): s rostoucím tlakem zmenšuje V<sub>g</sub> tak, aby p·Q zůstalo stálé. V grafu je to hyperbola. Hnací motor se nepřetíží a nezhasne, a přitom se využije jeho plný výkon v celém rozsahu tlaků. Rypadla (součtová regulace dvou čerpadel) a lesní stroje. Hyperbolu napodobují páka a pružiny jako lomenou čáru.</li>
+<li><b>Kombinace na jednom HG</b> jsou u mobilních strojů běžné, například výkon + tlak + LS.</li>
+<li><b>Bez regulačního HG:</b> konstantní tlak dá konstantní HG s přepouštěcím ventilem (se ztrátou Q<sub>přebytek</sub>·p), nebo akumulátor s odpojovacím ventilem. Konstantní průtok dá regulátor průtoku (dvoucestný nebo třícestný).</li>
+<li><b>Regulace hydromotoru:</b> tlakový regulátor HM (HA) zvětší V<sub>g</sub>, když tlak vzroste (stoupání, tah). Stroj pak má větší moment a jede pomaleji. Funguje to jako automatická převodovka hydrostatického pojezdu.</li>
+</ul>
+</div>
+<div class="side">
+<div class="box"><h3>Kolik se ztratí</h3>
+<p class="small mut">Příklad: spotřebič potřebuje 40 l/min při 100 bar, užitečně 6,7 kW. HG dá 100 l/min, nejvýš 200 bar. Modrá je užitečný výkon, červená ztráta.</p>
+<div class="bars">
+<div><div class="lbl">Konstantní HG + pojistný ventil: příkon 33,3 kW, ztráta 26,7 kW</div><div class="trk"><i class="u" style="width:20%"></i><i class="z" style="width:80%"></i></div></div>
+<div><div class="lbl">Tlakový regulátor (CCCP): příkon 13,3 kW, ztráta 6,7 kW</div><div class="trk"><i class="u" style="width:20%"></i><i class="z" style="width:20%"></i></div></div>
+<div><div class="lbl">Load-Sensing (Δp 20 bar): příkon 8,0 kW, ztráta 1,3 kW</div><div class="trk"><i class="u" style="width:20%"></i><i class="z" style="width:4%"></i></div></div>
+</div></div>
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>proč regulovat: ztráty</li><li>tři regulátory a Q–p charakteristiky (nakreslit)</li><li>jak jsou udělané: clona, pružina, páka</li><li>kombinace, mobilní použití</li><li>srovnání ztrát</li></ol>
+<p class="trap"><b>Chyták:</b> V Q–p charakteristice je tlak na ose x a průtok na ose y. Tlakový regulátor je svislice, průtokový vodorovná čára, výkonový hyperbola.</p></div>
+</div></div>
+</div></section>
+
+<section class="band" id="t12"><div class="wrap">
+<div class="th"><span class="no">12</span><div><h2>Kombinace hydrostatických a mechanických pohonů</h2><p class="dot">dotace 2/2</p></div></div>
+<p class="core">Hydrostatika dává plynulost, reverzaci a snadný rozvod výkonu. Mechanika dává vysokou účinnost, asi 0,95 proti 0,75–0,85 u čistého hydrostatu. Jejich kombinací vznikají pohony s mechanickými stupni za hydromotorem a plynulé převodovky s dělením výkonu.</p>
+<div class="cols"><div>
+<h3>Sériové spojení</h3>
+<ul>
+<li><b>Hydrostat + mechanická řadicí převodovka</b> se 2–4 rozsahy: uvnitř rozsahu se rychlost mění plynule, mezi rozsahy přeřazením. Kombajny, teleskopické manipulátory, kolové nakladače, lesní stroje.</li>
+<li><b>Hydromotor + planetový reduktor</b> v náboji kola nebo v koncovém převodu (pásové stroje, rypadla). Rychloběžný motor je malý a levný a moment znásobí reduktor.</li>
+<li><b>Hydromotor + rozvodovka a nápravy:</b> jeden HM a mechanický rozvod ke kolům.</li>
+</ul>
+<h3>Paralelní spojení: dělení výkonu (plynulé převodovky, CVT)</h3>
+<ul>
+<li>Výkon motoru se rozdělí na <b>mechanickou větev</b> a <b>hydrostatickou větev</b> (regulační HG + HM) a planetové soukolí ho znovu sečte. Hydraulikou teče jen část výkonu, a tak je převodovka plynulá a přitom účinná.</li>
+<li><b>Dělení na vstupu</b> má planetové soukolí na vstupu (např. Fendt Vario). Při rozjezdu jde téměř všechno hydrostaticky a s rostoucí rychlostí podíl hydrauliky klesá. Při maximální rychlosti hydrostatická větev stojí a výkon jde čistě mechanicky.</li>
+<li><b>Dělení na výstupu a složené (vícerozsahové) převodovky</b> přepínají rozsahy spojkami, aby podíl hydrauliky zůstal malý v celém rozsahu rychlostí. Plynulou převodovku dnes nabízí každý velký výrobce traktorů.</li>
+<li><b>Celková účinnost</b> je η = (P<sub>mech</sub>·η<sub>mech</sub> + P<sub>hydr</sub>·η<sub>hydr</sub>) / P. Například 70 % mechanicky (η 0,97) a 30 % hydrostaticky (η 0,8) dá asi 0,92.</li>
+<li><b>Výhody:</b> rychlost se mění plynule bez přerušení tahu, motor může běžet v optimálních otáčkách (management motoru a převodovky) a stroj jde aktivně udržet na místě. <b>Nevýhody:</b> složitost a cena; v některých bodech je účinnost nižší než u řadicí převodovky.</li>
+</ul>
+<ol class="steps"><li>rozjezd: téměř vše hydrostaticky</li><li>střední rychlost: hydraulikou jen část</li><li>max. rychlost: hydraulika stojí, 100 % mechanicky</li></ol>
+<h3>Hydraulika jako doplněk mechanického pohonu</h3>
+<ul>
+<li><b>Traktor:</b> mechanický pojezd a k němu hydraulicky ovládané spojky (powershift, reverzace), uzávěrky diferenciálu, zapínání PTO, hydrostatické řízení, tříbodový závěs a vnější okruhy.</li>
+<li><b>Kombajn:</b> mlátící ústrojí poháněné mechanicky, hydrostatický pojezd, hydraulický pohon přiháněče a variátorů.</li>
+<li><b>Přídavný hydrostatický pohon</b> přední nápravy nákladního auta nebo náprav přívěsu radiálními motory v kolech (okruh 3).</li>
+<li><b>Hydraulický hybrid:</b> akumulátor zachytí energii brzdění a vrátí ji při rozjezdu (komunální vozy).</li>
+</ul>
+</div>
+<div class="side">
+<figure class="box">
+<h3>Dělení výkonu</h3>
+<svg viewBox="0 0 520 220" role="img" aria-label="Schéma dělení výkonu: motor, planetové soukolí, mechanická větev a hydrostatická větev s hydrogenerátorem a hydromotorem, sečtení na výstupu">
+<g class="sk">
+<rect x="8" y="76" width="78" height="48" rx="6" class="fp"/>
+<rect x="126" y="68" width="110" height="64" rx="6" class="fp"/>
+<rect x="384" y="68" width="128" height="64" rx="6" class="fp"/>
+<path d="M86 100H124" marker-end="url(#ah)"/>
+<path d="M236 92H382" marker-end="url(#ah)"/>
+</g>
+<g class="sr">
+<rect x="200" y="150" width="70" height="40" rx="6" class="fc"/>
+<rect x="310" y="150" width="70" height="40" rx="6" class="fc"/>
+<path d="M181 132V170H198" marker-end="url(#ah)"/>
+<path d="M270 170H308" marker-end="url(#ah)"/>
+<path d="M380 170H448V134" marker-end="url(#ah)"/>
+</g>
+<g class="tx" text-anchor="middle">
+<text x="47" y="105">motor</text>
+<text x="181" y="96">planetové</text><text x="181" y="114">soukolí</text>
+<text x="448" y="96">výstup</text><text x="448" y="114">(sčítání)</text>
+<text x="235" y="175">HG reg.</text><text x="345" y="175">HM</text>
+<text x="309" y="82">mechanická větev</text>
+<text x="290" y="212">hydrostatická větev</text>
+</g>
+</svg>
+<figcaption>Mechanická větev má účinnost asi 0,95–0,98, hydrostatická (červeně) asi 0,75–0,85. Čím menší podíl výkonu jde hydrostatickou větví, tím je celá převodovka účinnější.</figcaption>
+</figure>
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>proč kombinovat: účinnost × plynulost</li><li>sériově: hydrostat + převodovka, HM + planetový reduktor</li><li>paralelně: dělení výkonu, princip, podíly výkonu</li><li>účinnost</li><li>traktor, kombajn, hybrid</li></ol>
+<p class="trap"><b>Chyták:</b> Ve Variu je při maximální rychlosti hydrostatická větev zablokovaná, takže výkon jde 100 % mechanicky. Plynulá převodovka tedy neznamená, že všechno jde přes hydrauliku.</p></div>
+</div></div>
+</div></section>
+
+<section class="band alt" id="t13"><div class="wrap">
+<div class="th"><span class="no">13</span><div><h2>Automatická regulace hydrostatických pohonů v mobilní technice</h2><p class="dot">dotace 1/1</p></div></div>
+<p class="core">Regulace je uzavřená smyčka. Snímač měří regulovanou veličinu, regulátor ji porovná s žádanou hodnotou a akční člen (proporcionální ventil, regulátor čerpadla) odchylku vyrovná. V mobilních strojích se tak automaticky řídí závěs, pojezd, výška nářadí, řízení a odpružení.</p>
+<div class="cols"><div>
+<h3>Pojmy</h3>
+<ul>
+<li><b>Řízení</b> je otevřená smyčka, <b>regulace</b> má zpětnou vazbu. Žádaná hodnota w, regulovaná veličina y, odchylka e = w − y, akční veličina u, porucha z. Regulátory P, PI, PID jsou hydraulicko-mechanické (pružina a šoupátko, třeba regulátor čerpadla), nebo elektronické (řídicí jednotka, sběrnice CAN, ISOBUS).</li>
+<li><b>Snímače:</b> tlak, poloha (válce, ramen), úhel natočení kol, otáčky, síla (měřicí čepy), rychlost z radaru nebo GNSS, výška z ultrazvuku.</li>
+</ul>
+<h3>Příklady v mobilní technice</h3>
+<ul>
+<li><b>Tříbodový závěs traktoru</b> (elektronická regulace EHR):
+<ul>
+<li>polohová regulace drží výšku nářadí podle snímače na zvedacím hřídeli;</li>
+<li>silová (tahová) regulace drží tahovou sílu podle měřicích čepů v dolních táhlech;</li>
+<li>smíšená regulace kombinuje obě;</li>
+<li>prokluzová regulace porovnává rychlost z radaru s otáčkami kol;</li>
+<li>při přepravě tlumí kmitání nářadí (aktivní tlumení kmitů).</li>
+</ul>
+Dřív se silová regulace dělala mechanicko-hydraulicky přes horní táhlo.</li>
+<li><b>Automotivní řízení hydrostatického pojezdu:</b> V<sub>g</sub> čerpadla řídí tlak z ventilu, který závisí na otáčkách motoru. Přidáním plynu stroj zrychlí jako auto. Když se motor přetíží a otáčky klesnou, čerpadlo samo ubere V<sub>g</sub> a motor nezhasne (anti-stall, regulace mezního zatížení).</li>
+<li><b>Elektronické řízení pojezdu:</b> tempomat, stálá rychlost bez ohledu na zatížení, management motoru a převodovky (motor jede v ekonomických otáčkách), tlaková regulace HM (HA).</li>
+<li><b>Load-Sensing</b> je hydraulicko-mechanická regulace průtoku čerpadla podle potřeby (okruhy 10 a 11).</li>
+<li><b>Automatické řízení GNSS:</b> elektrohydraulický řídicí ventil a snímač úhlu kol, s RTK přesnost asi 2 cm.</li>
+<li><b>Kombajn:</b> automatické kopírování výšky a příčného náklonu žacího stolu (snímače kopírování a proporcionální ventily), otáčky přiháněče sladěné s pojezdem, rychlost pojezdu podle průchodnosti, vyrovnávání ve svahu.</li>
+<li><b>Postřikovač:</b> výšku ramen hlídají ultrazvukové snímače, kývání ramen se aktivně tlumí a dávka se řídí podle rychlosti.</li>
+<li><b>Čelní a kolový nakladač:</b> návrat do nastavené polohy (return-to-dig), paralelní vedení nářadí, ride control (akumulátor tlumí houpání), vážení.</li>
+<li><b>Odpružení:</b> hydropneumatické odpružení přední nápravy s automatickou nivelací (drží výšku při změně zatížení) a odpružení kabiny.</li>
+<li><b>Přívěsy a nářadí:</b> nucené hydraulické řízení náprav, ISOBUS TIM (nářadí ovládá traktor; lis ho třeba sám zastaví).</li>
+</ul>
+</div>
+<div class="side">
+<figure class="box">
+<h3>Regulační smyčka</h3>
+<svg viewBox="0 0 520 160" role="img" aria-label="Regulační smyčka: žádaná hodnota, regulátor, akční člen, soustava, snímač ve zpětné vazbě">
+<g class="sk">
+<circle cx="40" cy="60" r="12"/>
+<path d="M0 60H26" marker-end="url(#ah)"/>
+<path d="M52 60H88" marker-end="url(#ah)"/>
+<rect x="90" y="38" width="100" height="44" rx="6" class="fp"/>
+<path d="M190 60H228" marker-end="url(#ah)"/>
+<rect x="230" y="38" width="122" height="44" rx="6" class="fp"/>
+<path d="M352 60H388" marker-end="url(#ah)"/>
+<rect x="390" y="38" width="112" height="44" rx="6" class="fp"/>
+<path d="M446 4V36" marker-end="url(#ah)"/>
+<path d="M502 60H518"/>
+<rect x="230" y="110" width="122" height="40" rx="6" class="fp"/>
+</g>
+<path class="sr" d="M510 60V130H354" marker-end="url(#ah)"/>
+<path class="sr" d="M230 130H40V74" marker-end="url(#ah)"/>
+<g class="tx" text-anchor="middle">
+<text x="140" y="65">regulátor</text>
+<text x="291" y="57">akční člen</text><text x="291" y="74" class="txs">ventil, HG</text>
+<text x="446" y="57">soustava</text><text x="446" y="74" class="txs">závěs, pojezd</text>
+<text x="291" y="135">snímač</text>
+</g>
+<g class="tx"><text x="6" y="52">w</text><text x="64" y="52">e</text><text x="204" y="52">u</text><text x="454" y="20">z</text><text x="508" y="52">y</text><text x="46" y="94">−</text></g>
+</svg>
+<figcaption>Zpětná vazba (červeně) vede od snímače zpět k porovnání. Bez ní by šlo o pouhé řízení.</figcaption>
+</figure>
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>řízení × regulace, regulační smyčka</li><li>snímače a akční členy</li><li>závěs: poloha, síla, prokluz</li><li>automotivní pojezd a anti-stall, LS</li><li>GNSS, kombajn, postřikovač, nakladač, odpružení</li></ol>
+<p class="trap"><b>Chyták:</b> Polohová regulace drží výšku nářadí vůči traktoru, silová drží tahovou sílu. V nerovném terénu proto nářadí při silové regulaci mění hloubku.</p></div>
+</div></div>
+</div></section>
+
+<section class="band" id="t14"><div class="wrap">
+<div class="th"><span class="no">14</span><div><h2>Hodnocení pohonů a diagnostika tekutinových mechanismů</h2><p class="dot">Hydrostatické a pneumatické pohony · dotace 2/2</p></div></div>
+<p class="core">Hydraulika vyniká silou a výkonem v malém prostoru a plynulou regulací, pneumatika rychlostí, čistotou a bezpečností. Obě mají horší účinnost než mechanika. Diagnostika zjišťuje stav bez demontáže, hlavně měřením průtoku, tlaku a teploty a rozborem oleje.</p>
+<div class="cols"><div>
+<h3>Hodnocení: hydraulika proti pneumatice</h3>
+<table class="stack"><thead><tr><th>Vlastnost</th><th>Hydraulika</th><th>Pneumatika</th></tr></thead><tbody>
+<tr><td>Pracovní tlak</td><td>100–450 bar</td><td>asi 6 bar, nejvýš asi 10</td></tr>
+<tr><td>Síla, moment</td><td>velké, stovky kN až MN</td><td>malé, nejvýš desítky kN</td></tr>
+<tr><td>Rychlost válce</td><td>obvykle do 0,5 m/s</td><td>1–2 m/s i víc</td></tr>
+<tr><td>Polohování</td><td>přesné, pohon je tuhý</td><td>nepřesné kvůli stlačitelnosti</td></tr>
+<tr><td>Přetížení</td><td>jistí pojistný ventil</td><td>pohon se sám zastaví a nepoškodí</td></tr>
+<tr><td>Účinnost</td><td>celé soustavy asi 0,6–0,85</td><td>nízká, celkově řádově 10–20 %; energie je drahá</td></tr>
+<tr><td>Odpad</td><td>zpětné vedení do nádrže</td><td>do atmosféry</td></tr>
+<tr><td>Rizika</td><td>únik oleje do přírody, požár, injekční zranění</td><td>hluk, kondenzát, námraza</td></tr>
+<tr><td>Citlivost</td><td>nečistoty, teplota (viskozita)</td><td>vlhkost</td></tr>
+</tbody></table>
+<ul>
+<li><b>Kritéria hodnocení:</b> účinnost (η<sub>v</sub>, η<sub>hm</sub>, celková), měrný výkon v kW/kg (hydromotor má proti elektromotoru řádově vyšší), dynamika a tuhost (c = K·S²/V, vlastní frekvence), přesnost, spolehlivost a životnost, hlučnost, ekologie, cena a údržba.</li>
+<li><b>Ztráty se mění v teplo</b> P<sub>z</sub> = P·(1 − η). Z tepelné bilance se navrhuje chladič a nádrž.</li>
+</ul>
+<h3>Diagnostika tekutinových mechanismů</h3>
+<ul>
+<li><b>Cíl</b> je zjistit technický stav bez demontáže a včas odhalit postupné opotřebení (údržba podle stavu). Naměřená diagnostická veličina se porovnává s mezní hodnotou výrobce a s vlastním trendem.</li>
+<li><b>Průtok, tlak, teplota:</b> hydraulický tester (průtokoměr, zatěžovací ventil, tlakoměr, teploměr) se připojí za HG nebo na rychlospojky traktoru. Změří se Q–p charakteristika a η<sub>v</sub> = Q při jmenovitém tlaku / Q při téměř nulovém tlaku, za stejných otáček. Přesně to jste dělali na cvičení. Výrazný pokles proti novému stavu (řádově o 20 % a víc) znamená opotřebení. Mez dává výrobce.</li>
+<li><b>Pojistný ventil:</b> otevírací tlak a prosak.</li>
+<li><b>Válce:</b> vnitřní netěsnost se zkouší tak, že se natlakuje jedna strana, druhá se otevře a měří se, kolik z ní teče. Dále se měří pokles válce pod zátěží za čas.</li>
+<li><b>Pístové převodníky:</b> s opotřebením roste průtok z odvodu prosaků (drenáže).</li>
+<li><b>Rozváděče:</b> tlakový spád a prosak šoupátkem (zátěž v neutrálu klesá). U LS systémů se měří pohotovostní tlak a Δp<sub>LS</sub>.</li>
+<li><b>Teplota a termovize:</b> horké místo prozradí vnitřní přepouštění (netěsný pojistný ventil, opotřebený HG).</li>
+<li><b>Hluk a vibrace:</b> kavitace (vysoký tón, zvuk jako štěrk), zavzdušnění, poškozená ložiska.</li>
+<li><b>Rozbor oleje:</b> viskozita, voda (Karl Fischer), čistota ISO 4406 (čítač částic), kovy z opotřebení ze spektrální analýzy a ferografie, číslo kyselosti, přísady. Kovy ukážou, co se opotřebovává: Fe ozubení, ložiska a válce, Cu bronzové díly (kluzné patky, rozváděcí desky, pouzdra), Si prach zvenku, Cr pístnice. Důležitější než jedna hodnota je trend.</li>
+<li><b>Palubní diagnostika:</b> snímače tlaku a teploty, chybové kódy řídicích jednotek přes CAN.</li>
+<li><b>Pneumatika:</b> úniky (ultrazvukový detektor; bývají 20–30 % spotřeby), tlakový spád, kondenzát, doba plnění vzdušníku (výkon kompresoru), zkouška brzdové soustavy (tlaky, časy náběhu).</li>
+</ul>
+</div>
+<div class="side">
+<div class="box"><h3>Příznak a pravděpodobná příčina</h3>
+<table class="stack"><thead><tr><th>Příznak</th><th>Příčina</th></tr></thead><tbody>
+<tr><td>Hluk, kavitace</td><td>zanesený sací filtr, nízká hladina, studený hustý olej, přisávání vzduchu v sání</td></tr>
+<tr><td>Přehřívání</td><td>trvale otevřený pojistný ventil, vnitřní prosaky, zanesený chladič, špatná viskozita, malá nádrž</td></tr>
+<tr><td>Pomalý pohyb</td><td>opotřebený HG, prosaky ve válci nebo rozváděči, nízko nastavený pojistný ventil</td></tr>
+<tr><td>Trhavý pohyb</td><td>vzduch v soustavě, stick-slip těsnění, malý průtok</td></tr>
+<tr><td>Pěna v nádrži</td><td>přisávaný vzduch, voda, špatný olej, zpětné potrubí nad hladinou</td></tr>
+<tr><td>Válec klesá</td><td>netěsné pístní těsnění, prosak rozváděče, vadný zámek</td></tr>
+</tbody></table></div>
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>srovnání hydrauliky a pneumatiky, kritéria</li><li>účinnost a teplo</li><li>diagnostika: cíl, veličiny, mezní hodnoty</li><li>metody: Q–p, teplota, hluk, olej</li><li>zkoušky HG, válců a ventilů; příznak a příčina</li></ol>
+<p class="trap"><b>Chyták:</b> Když neznáš přesné otáčky, nepočítej η<sub>v</sub> z teoretického V<sub>g</sub>·n. Porovnej průtok při jmenovitém tlaku s průtokem při téměř nulovém tlaku za stejných otáček.</p></div>
+</div></div>
+</div></section>
+
+<section class="band alt" id="priklady"><div class="wrap">
+<h2>Řešené příklady</h2>
+<p class="intro">Nejdřív počítej sám, pak si rozbal řešení. Čísla jsou typická pro mobilní techniku. Postup je pokaždé stejný: vypiš zadané hodnoty, převeď je do jednotek vzorce, dosaď.</p>
+<div class="exgrid">
+<article class="ex"><h3>1 · Hydrogenerátor traktoru <span>okruh 2</span></h3>
+<p>Zubový HG má V<sub>g</sub> = 45 cm³, n = 2 200 min⁻¹, η<sub>v</sub> = 0,95, η<sub>hm</sub> = 0,90 a pracuje při Δp = 180 bar. Urči průtok, moment a příkon.</p>
+<details><summary>Ukázat řešení</summary><ol>
+<li>Q = V<sub>g</sub>·n·η<sub>v</sub> = 45·2 200·0,95 / 1 000 = <b>94,1 l/min</b></li>
+<li>M = V<sub>g</sub>·Δp / (62,8·η<sub>hm</sub>) = 45·180 / (62,8·0,90) = <b>143 N·m</b></li>
+<li>P<sub>příkon</sub> = M·ω = 143·(2π·2 200/60) = <b>33,0 kW</b></li>
+<li>Kontrola: hydraulický výkon Q·Δp/600 = 94,1·180/600 = 28,2 kW a 28,2/33,0 = 0,855 = η<sub>v</sub>·η<sub>hm</sub>.</li>
+</ol></details></article>
+
+<article class="ex"><h3>2 · Geometrický objem axiálního HG <span>okruh 2</span></h3>
+<p>Axiální HG s nakloněnou deskou má z = 9 pístů o průměru d = 16 mm na roztečném průměru D = 60 mm a desku naklopenou o α = 15°. Jaký je V<sub>g</sub> a průtok při 1 500 min⁻¹ a η<sub>v</sub> = 0,96? Jaký by byl V<sub>g</sub> se šikmým blokem při stejném úhlu?</p>
+<details><summary>Ukázat řešení</summary><ol>
+<li>Plocha pístu S = π·16²/4 = 201 mm²</li>
+<li>Zdvih h = D·tan α = 60·tan 15° = 16,1 mm</li>
+<li>V<sub>g</sub> = z·S·h = 9·201·16,1 = 29 100 mm³ = <b>29,1 cm³</b></li>
+<li>Q = 29,1·1 500·0,96 / 1 000 = <b>41,9 l/min</b></li>
+<li>Šikmý blok: h = D·sin α = 15,5 mm, takže V<sub>g</sub> = <b>28,1 cm³</b></li>
+</ol></details></article>
+
+<article class="ex"><h3>3 · Válec čelního nakladače <span>okruh 4</span></h3>
+<p>Dvojčinný válec má D = 80 mm, d = 45 mm, tlak 180 bar a průtok 60 l/min. Urči síly a rychlosti oběma směry, průtok vytlačený z pístového prostoru při zasouvání a rychlost v diferenciálním zapojení.</p>
+<details><summary>Ukázat řešení</summary><ol>
+<li>S<sub>1</sub> = π·8²/4 = 50,3 cm²; S<sub>2</sub> = π·(8² − 4,5²)/4 = 34,4 cm²</li>
+<li>F<sub>1</sub> = 180·50,3/100 = <b>90,5 kN</b>; F<sub>2</sub> = 180·34,4/100 = <b>61,9 kN</b></li>
+<li>v<sub>1</sub> = 60/(6·50,3) = <b>0,20 m/s</b>; v<sub>2</sub> = 60/(6·34,4) = <b>0,29 m/s</b></li>
+<li>Při zasouvání vyteče z pístového prostoru Q·S<sub>1</sub>/S<sub>2</sub> = 60·50,3/34,4 = <b>87,8 l/min</b>. Na to se dimenzuje odpad a filtr.</li>
+<li>Diferenciální zapojení: S<sub>p</sub> = π·4,5²/4 = 15,9 cm², v = 60/(6·15,9) = <b>0,63 m/s</b>, F = 180·15,9/100 = 28,6 kN</li>
+</ol></details></article>
+
+<article class="ex"><h3>4 · Hydromotor pohonu <span>okruh 2 a 10</span></h3>
+<p>Hydromotor má V<sub>g</sub> = 160 cm³, dostává 80 l/min při Δp = 200 bar, η<sub>v</sub> = 0,95, η<sub>hm</sub> = 0,92. Urči otáčky, moment a výkon na hřídeli.</p>
+<details><summary>Ukázat řešení</summary><ol>
+<li>n = 1 000·Q·η<sub>v</sub> / V<sub>g</sub> = 1 000·80·0,95/160 = <b>475 min⁻¹</b></li>
+<li>M = V<sub>g</sub>·Δp·η<sub>hm</sub> / 62,8 = 160·200·0,92/62,8 = <b>469 N·m</b></li>
+<li>P = M·ω = 469·(2π·475/60) = <b>23,3 kW</b>, z přivedených 80·200/600 = 26,7 kW</li>
+</ol></details></article>
+
+<article class="ex"><h3>5 · Hydrostatický pojezd <span>okruh 10</span></h3>
+<p>Regulační HG s V<sub>g1</sub> = 90 cm³ běží na 2 000 min⁻¹ a pohání konstantní HM s V<sub>g2</sub> = 110 cm³. Obě η<sub>v</sub> = 0,95. Jaké jsou otáčky HM při plném a při třetinovém V<sub>g1</sub>? Jaký moment dá HM při 350 bar a η<sub>hm</sub> = 0,93?</p>
+<details><summary>Ukázat řešení</summary><ol>
+<li>n<sub>2</sub> = V<sub>g1</sub>·n<sub>1</sub>·η<sub>v1</sub>·η<sub>v2</sub> / V<sub>g2</sub> = 90·2 000·0,95·0,95/110 = <b>1 477 min⁻¹</b> (převod i = 1,35)</li>
+<li>Při V<sub>g1</sub> = 30 cm³: n<sub>2</sub> = <b>492 min⁻¹</b></li>
+<li>M<sub>2</sub> = 110·350·0,93/62,8 = <b>570 N·m</b>. Moment nezávisí na V<sub>g1</sub>, a proto se této kombinaci říká „konstantní moment“.</li>
+</ol></details></article>
+
+<article class="ex"><h3>6 · Akumulátor <span>okruh 6</span></h3>
+<p>Vakový akumulátor V<sub>0</sub> = 4 l je naplněný dusíkem na p<sub>0</sub> = 90 bar a pracuje mezi p<sub>1</sub> = 100 a p<sub>2</sub> = 180 bar (přetlaky). Kolik oleje vydá? Jak velký akumulátor je potřeba pro ΔV = 2 l?</p>
+<details><summary>Ukázat řešení</summary><ol>
+<li>Absolutní tlaky: p<sub>0</sub> = 91, p<sub>1</sub> = 101, p<sub>2</sub> = 181 bar</li>
+<li>V<sub>1</sub> = V<sub>0</sub>·p<sub>0</sub>/p<sub>1</sub> = 4·91/101 = 3,60 l; V<sub>2</sub> = 4·91/181 = 2,01 l</li>
+<li>Izotermicky ΔV = V<sub>1</sub> − V<sub>2</sub> = <b>1,59 l</b>; při rychlém (adiabatickém) ději jen <b>1,27 l</b></li>
+<li>Pro ΔV = 2 l: V<sub>0</sub> = ΔV / (p<sub>0</sub>·(1/p<sub>1</sub> − 1/p<sub>2</sub>)) = 2 / (91·(1/101 − 1/181)) = 5,02 l. Volí se nejbližší vyšší řadová velikost, tedy <b>6 l</b>.</li>
+</ol></details></article>
+
+<article class="ex"><h3>7 · Pneumatický válec <span>okruh 8</span></h3>
+<p>Dvojčinný válec má D = 50 mm, d = 20 mm, zdvih 200 mm, tlak 6 bar, 10 cyklů za minutu a η = 0,9. Urči síly a spotřebu volného vzduchu.</p>
+<details><summary>Ukázat řešení</summary><ol>
+<li>S<sub>1</sub> = π·50²/4 = 1 963 mm²; S<sub>2</sub> = π·(50² − 20²)/4 = 1 649 mm²</li>
+<li>F<sub>1</sub> = 0,6 MPa·1 963 mm²·0,9 = <b>1 060 N</b>; F<sub>2</sub> = 0,6·1 649·0,9 = <b>891 N</b></li>
+<li>Objem za cyklus (S<sub>1</sub> + S<sub>2</sub>)·h = 3 613 mm²·200 mm = 0,723 l stlačeného vzduchu</li>
+<li>Volný vzduch: 0,723·(6 + 1)/1 = 5,06 l na cyklus, tedy <b>50,6 l/min</b></li>
+</ol></details></article>
+
+<article class="ex"><h3>8 · Dimenzování vedení <span>okruh 7</span></h3>
+<p>Průtok 94 l/min. Jaký vnitřní průměr potřebuje výtlak (v = 5 m/s) a sání (v = 1 m/s)? Jaké je proudění ve výtlaku při ν = 32 mm²/s?</p>
+<details><summary>Ukázat řešení</summary><ol>
+<li>Q = 94/60 000 = 1,57·10⁻³ m³/s</li>
+<li>Výtlak: d = √(4Q/(π·v)) = √(4·1,57·10⁻³/(π·5)) = 0,020 m, tedy <b>20 mm</b></li>
+<li>Sání: d = √(4·1,57·10⁻³/π) = 0,045 m, tedy <b>45 mm</b></li>
+<li>Re = v·d/ν = 5·0,020/32·10⁻⁶ = <b>3 100</b>, takže proudění je turbulentní (nad 2 320). V sání vychází Re ≈ 1 400, tedy laminární, a ztráta je jen asi 430 Pa na metr.</li>
+</ol></details></article>
+
+<article class="ex"><h3>9 · Pojistný ventil a zámek <span>okruh 5 a 6</span></h3>
+<p>Přímo řízený pojistný ventil má sedlo o průměru 8 mm a má otevřít při 200 bar. Jakou silou musí tlačit pružina? Jaký ovládací tlak otevře hydraulický zámek s poměrem ploch 4 : 1, když pod sedlem je 160 bar?</p>
+<details><summary>Ukázat řešení</summary><ol>
+<li>S = π·8²/4 = 50,3 mm² = 5,03·10⁻⁵ m²</li>
+<li>F = p·S = 20·10⁶·5,03·10⁻⁵ = <b>1 005 N</b>. To je tuhá pružina už pro malé sedlo, a proto se pro velké průtoky dělají ventily nepřímo řízené.</li>
+<li>Zámek: p<sub>X</sub> ≈ 160/4 = <b>40 bar</b> (bez vlivu protitlaku)</li>
+</ol></details></article>
+</div>
+</div></section>
+
+<section class="band" id="kalk"><div class="wrap">
+<h2>Kalkulačka na příklady</h2>
+<p class="intro">Ukázkové hodnoty jsou jen příklad, přepiš je svými. Výsledek se přepočítá hned při psaní. Hodí se na kontrolu ručního výpočtu.</p>
+<div class="cgrid">
+<div class="calc"><h3>Hydrogenerátor</h3>
+<label for="g-vg">Geometrický objem V<sub>g</sub> [cm³]<input id="g-vg" type="number" step="any" inputmode="decimal" value="45"></label>
+<label for="g-n">Otáčky n [min⁻¹]<input id="g-n" type="number" step="any" inputmode="decimal" value="2200"></label>
+<label for="g-dp">Tlakový rozdíl Δp [bar]<input id="g-dp" type="number" step="any" inputmode="decimal" value="180"></label>
+<label for="g-ev">Objemová účinnost η<sub>v</sub><input id="g-ev" type="number" step="any" inputmode="decimal" value="0.95"></label>
+<label for="g-eh">Hydr.-mech. účinnost η<sub>hm</sub><input id="g-eh" type="number" step="any" inputmode="decimal" value="0.9"></label>
+<div class="res"><div><span>Průtok Q</span><b id="g-q">–</b></div><div><span>Moment na hřídeli</span><b id="g-m">–</b></div><div><span>Příkon</span><b id="g-p">–</b></div><div><span>Hydraulický výkon Q·Δp</span><b id="g-ph">–</b></div></div>
+</div>
+<div class="calc"><h3>Hydromotor</h3>
+<label for="m-vg">Geometrický objem V<sub>g</sub> [cm³]<input id="m-vg" type="number" step="any" inputmode="decimal" value="160"></label>
+<label for="m-q">Průtok Q [l/min]<input id="m-q" type="number" step="any" inputmode="decimal" value="80"></label>
+<label for="m-dp">Tlakový rozdíl Δp [bar]<input id="m-dp" type="number" step="any" inputmode="decimal" value="200"></label>
+<label for="m-ev">Objemová účinnost η<sub>v</sub><input id="m-ev" type="number" step="any" inputmode="decimal" value="0.95"></label>
+<label for="m-eh">Hydr.-mech. účinnost η<sub>hm</sub><input id="m-eh" type="number" step="any" inputmode="decimal" value="0.92"></label>
+<div class="res"><div><span>Otáčky n</span><b id="m-n">–</b></div><div><span>Moment M</span><b id="m-m">–</b></div><div><span>Výkon na hřídeli</span><b id="m-p">–</b></div><div><span>Přiváděný výkon Q·Δp</span><b id="m-ph">–</b></div></div>
+</div>
+<div class="calc"><h3>Dvojčinný válec</h3>
+<label for="v-D">Průměr pístu D [mm]<input id="v-D" type="number" step="any" inputmode="decimal" value="80"></label>
+<label for="v-d">Průměr pístnice d [mm]<input id="v-d" type="number" step="any" inputmode="decimal" value="45"></label>
+<label for="v-p">Tlak p [bar]<input id="v-p" type="number" step="any" inputmode="decimal" value="180"></label>
+<label for="v-q">Průtok Q [l/min]<input id="v-q" type="number" step="any" inputmode="decimal" value="60"></label>
+<div class="res"><div><span>Plochy S<sub>1</sub> / S<sub>2</sub></span><b id="v-s">–</b></div><div><span>Síla ven / dovnitř</span><b id="v-f">–</b></div><div><span>Rychlost ven / dovnitř</span><b id="v-v">–</b></div></div>
+</div>
+<div class="calc"><h3>Akumulátor</h3>
+<label for="a-v0">Objem V<sub>0</sub> [l]<input id="a-v0" type="number" step="any" inputmode="decimal" value="4"></label>
+<label for="a-p0">Plnicí tlak p<sub>0</sub> [bar, přetlak]<input id="a-p0" type="number" step="any" inputmode="decimal" value="90"></label>
+<label for="a-p1">Min. tlak p<sub>1</sub> [bar, přetlak]<input id="a-p1" type="number" step="any" inputmode="decimal" value="100"></label>
+<label for="a-p2">Max. tlak p<sub>2</sub> [bar, přetlak]<input id="a-p2" type="number" step="any" inputmode="decimal" value="180"></label>
+<div class="res"><div><span>Plyn V<sub>1</sub> / V<sub>2</sub> (izoterm.)</span><b id="a-v">–</b></div><div><span>Užitečný ΔV izotermicky</span><b id="a-di">–</b></div><div><span>Užitečný ΔV adiabaticky</span><b id="a-da">–</b></div></div>
+<p class="small mut">Kalkulačka sama přičte 1 bar na absolutní tlak.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band test" id="test"><div class="wrap">
+<h2>Samotest</h2>
+<p class="intro">Přečti otázku a odpověz nahlas, jako u zkoušky. Pak si odpověď ukaž a označ, jestli ji umíš. Označení si pamatuje tento prohlížeč.</p>
+<div class="tools">
+<select id="k-ok" aria-label="Okruh">
+<option value="0">Všechny okruhy</option>
+<option value="1">1 Kapaliny</option><option value="2">2 Axiální pístové</option><option value="3">3 Radiální pístové</option><option value="4">4 Ostatní HG a HM</option><option value="5">5 Ventily</option><option value="6">6 Proporcionální, zámky, akumulátory</option><option value="7">7 Těsnění, vedení, čističe</option><option value="8">8 Pneumatické převodníky</option><option value="9">9 Pneumatické řízení</option><option value="10">10 Hydrostatické pohony</option><option value="11">11 Regulace</option><option value="12">12 Hydraulika a mechanika</option><option value="13">13 Automatická regulace</option><option value="14">14 Hodnocení a diagnostika</option>
+</select>
+<label class="chk"><input type="checkbox" id="k-jen"> Jen ty, které ještě neumím</label>
+<button type="button" class="btn" id="k-mix">Zamíchat</button>
+<button type="button" class="btn" id="k-reset">Začít znovu</button>
+<div class="prog"><span id="k-stav">Umím 0</span><div class="pbar"><i id="k-bar"></i></div></div>
+</div>
+<div class="kgrid" id="kg"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p>Hodnoty jsou orientační a typické pro mobilní techniku. Přesné meze dává výrobce konkrétního prvku a přednášky. Kde se přednášky liší, platí přednášky.</p>
+</div></footer>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const nf=(x,d=1)=>Number.isFinite(x)?x.toLocaleString('cs-CZ',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+
+/* hydraulický obvod v záhlaví */
+const L={P:$('lP'),A:$('lA'),B:$('lB'),T:$('lT'),R:$('lR')};
+const ST={
+out:{c:{P:'r',A:'r',B:'b',T:'b',R:'g'},f:{P:1,A:1,B:-1,T:1},v:60,x:125,o:0,t:'Vysouvání (P→A, B→T). Červená větev je pod tlakem, který určuje zátěž: p = F/S. Modrá větev vrací olej do nádrže. Rychlost dává průtok: v = Q/S.'},
+neutral:{c:{P:'b',A:'g',B:'g',T:'b',R:'g'},f:{P:1,T:1},v:0,x:null,o:0,t:'Neutrál (P→T, A a B zavřené). Čerpadlo posílá olej skoro bez tlaku zpět do nádrže a válec drží polohu. Tak pracuje mobilní rozváděč s konstantním HG.'},
+in:{c:{P:'r',A:'b',B:'r',T:'b',R:'g'},f:{P:1,A:-1,B:1,T:1},v:-60,x:0,o:0,t:'Zasouvání (P→B, A→T). Tlak působí na mezikruží, které má menší plochu, a tak píst jede rychleji a s menší silou. Z pístového prostoru přitom odtéká víc oleje, než přitéká.'},
+over:{c:{P:'r',A:'r',B:'g',T:'g',R:'b'},f:{P:1,R:1},v:60,x:125,o:1,t:'Píst stojí na dorazu a rozváděč je pořád přestavený. Tlak vystoupá na nastavení pojistného ventilu, ten otevře a celý průtok teče přes něj do nádrže. Výkon Q·p se mění v teplo. Na cvičení to byl prudký pokles průtoku kolem 110–115 bar.'}
+};
+const btns=[...document.querySelectorAll('.seg button')];
+function setS(k){
+const s=ST[k];
+for(const n in L){const f=s.f[n]||0;L[n].setAttribute('class','ln '+s.c[n]+(f?' fl':'')+(f<0?' rv':''))}
+$('val').style.transform=`translateX(${s.v}px)`;
+if(s.x!==null)$('pist').style.transform=`translateX(${s.x}px)`;
+$('rarr').style.transform=`translateX(${s.o?7:0}px)`;
+$('stav').textContent=s.t;
+btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===k)));
+}
+btns.forEach(b=>b.addEventListener('click',()=>setS(b.dataset.s)));
+setTimeout(()=>setS('out'),400);
+
+/* axiální HG s nakloněnou deskou */
+const sw=$('alfa'),cx=108,cy=120,D=60,KV=9*Math.PI*16*16/4*D/1000;
+function swash(){
+const a=+sw.value,r=a*Math.PI/180;
+$('plate').setAttribute('transform',`rotate(${a} ${cx} ${cy})`);
+[[1,62],[2,178]].forEach(([i,yc])=>{
+const dy=(yc-cy-8*Math.sin(r))/Math.cos(r),x=cx+8*Math.cos(r)-dy*Math.sin(r),e=x+130;
+$('k'+i).setAttribute('x',x.toFixed(1));$('p'+i).setAttribute('x',(x+8).toFixed(1));
+$('o'+i).setAttribute('x',e.toFixed(1));$('o'+i).setAttribute('width',Math.max(0,372-e).toFixed(1));
+});
+const t=Math.tan(Math.abs(r)),h=D*t,vg=KV*t;
+const top=a>0?['píst zasunutý','konec výtlaku']:a<0?['píst vysunutý','konec sání']:['bez zdvihu','průtok 0'];
+const bot=a>0?['píst vysunutý','konec sání']:a<0?['píst zasunutý','konec výtlaku']:['bez zdvihu','průtok 0'];
+$('lt1').textContent=top[0];$('lt2').textContent=top[1];$('lb1').textContent=bot[0];$('lb2').textContent=bot[1];
+$('alfav').textContent=a+'°';
+$('swout').textContent=a===0?'Deska je kolmo k hřídeli: zdvih 0, Vg = 0, průtok 0. HG se točí, ale nic nedodává.':`Zdvih h = D·tan α = ${nf(h,1)} mm, Vg = ${nf(vg,1)} cm³, Q = ${nf(vg*2,1)} l/min.`+(a<0?' Deska je naklopená přes nulu, takže se tok obrátí. Tak se reverzuje pojezd v uzavřeném obvodu.':'');
+}
+sw.addEventListener('input',swash);swash();
+
+/* vícezdvihový radiální hydromotor */
+const lp=$('lp'),R=t=>86+10*Math.cos(6*t);
+let cam='';
+for(let i=0;i<=360;i+=2){const t=i*Math.PI/180,r=R(t);cam+=(i?'L':'M')+(r*Math.cos(t)).toFixed(1)+' '+(r*Math.sin(t)).toFixed(1)}
+$('cam').setAttribute('d',cam+'Z');
+lp.innerHTML=Array.from({length:8},()=>'<g><rect y="-8" height="16" rx="2" fill="currentColor" opacity=".55"/><circle r="9" class="frr"/></g>').join('');
+const gs=[...lp.children];let ph=0,run=false,raf=0;
+function drawL(){gs.forEach((g,k)=>{const t=ph+k*Math.PI/4,rc=R(t)-9;g.setAttribute('transform',`rotate(${(t*180/Math.PI).toFixed(2)})`);g.firstChild.setAttribute('x','26');g.firstChild.setAttribute('width',(rc-26).toFixed(1));g.lastChild.setAttribute('cx',rc.toFixed(1))})}
+function loop(){ph+=0.006;drawL();raf=requestAnimationFrame(loop)}
+drawL();
+const still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still&&'IntersectionObserver' in window){
+const lshtObs=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!run){run=true;loop()}else if(!v&&run){run=false;cancelAnimationFrame(raf)}});
+lshtObs.observe($('lsht'));
+}
+
+/* kalkulačky */
+const num=id=>parseFloat($(id).value);
+function calc(){
+const vg=num('g-vg'),n=num('g-n'),dp=num('g-dp'),ev=num('g-ev'),eh=num('g-eh');
+const q=vg*n*ev/1000,m=vg*dp/(20*Math.PI*eh);
+$('g-q').textContent=nf(q,1)+' l/min';$('g-m').textContent=nf(m,1)+' N·m';$('g-p').textContent=nf(m*2*Math.PI*n/60000,1)+' kW';$('g-ph').textContent=nf(q*dp/600,1)+' kW';
+const mv=num('m-vg'),mq=num('m-q'),mdp=num('m-dp'),mev=num('m-ev'),meh=num('m-eh');
+const mn=1000*mq*mev/mv,mm=mv*mdp*meh/(20*Math.PI);
+$('m-n').textContent=nf(mn,0)+' min⁻¹';$('m-m').textContent=nf(mm,1)+' N·m';$('m-p').textContent=nf(mm*2*Math.PI*mn/60000,1)+' kW';$('m-ph').textContent=nf(mq*mdp/600,1)+' kW';
+const dD=num('v-D'),dd=num('v-d'),vp=num('v-p'),vq=num('v-q');
+const s1=Math.PI*dD*dD/400,s2=Math.PI*(dD*dD-dd*dd)/400;
+$('v-s').textContent=nf(s1,1)+' / '+nf(s2,1)+' cm²';
+$('v-f').textContent=nf(vp*s1/100,1)+' / '+nf(vp*s2/100,1)+' kN';
+$('v-v').textContent=nf(vq/(6*s1),2)+' / '+nf(vq/(6*s2),2)+' m/s';
+const v0=num('a-v0'),p0=num('a-p0')+1,p1=num('a-p1')+1,p2=num('a-p2')+1;
+const V1=v0*p0/p1,V2=v0*p0/p2,A1=v0*(p0/p1)**(1/1.4),A2=v0*(p0/p2)**(1/1.4);
+$('a-v').textContent=nf(V1,2)+' / '+nf(V2,2)+' l';$('a-di').textContent=nf(V1-V2,2)+' l';$('a-da').textContent=nf(A1-A2,2)+' l';
+}
+document.querySelectorAll('.calc input').forEach(i=>i.addEventListener('input',calc));calc();
+
+/* samotest */
+const K=[
+[1,"Co udává třída ISO VG 46?","Kinematickou viskozitu 46 mm²/s (±10 %) při 40 °C."],
+[1,"Co je viskozitní index?","Říká, jak málo se viskozita mění s teplotou. Vyšší VI znamená plošší závislost (oleje HV pro mobilní stroje)."],
+[1,"Co se stane, když olej zřídne (je horký)?","Rostou prosaky (úměrně h³/η), klesá ηv, hydromotory zpomalí a mazání se zhorší. Víc tepla olej dál ředí."],
+[1,"Co způsobuje nerozpuštěný vzduch v oleji?","Snižuje modul K, takže pohon je měkký a polohování nepřesné. Dále hluk, kavitaci, dieselový efekt, pěnu a oxidaci."],
+[1,"Co znamená kód čistoty 18/16/13?","Čistotu podle ISO 4406: třídy počtu částic ≥ 4, ≥ 6 a ≥ 14 µm v 1 ml."],
+[1,"Jaké jsou biologicky odbouratelné kapaliny?","HETG (rostlinné), HEES (syntetické estery), HEPG (polyglykoly), HEPR (polyalfaolefiny)."],
+[2,"Čím se liší hydrostatický a hydrodynamický převodník?","Hydrostatický využívá tlakovou energii a objemový princip. Hydrodynamický využívá kinetickou energii proudu v lopatkových kolech."],
+[2,"Jaké jsou vzorce pro průtok a moment hydrogenerátoru?","Q = Vg·n·ηv; M = Vg·Δp / (2π·ηhm)."],
+[2,"Jaký je zdvih pístu u nakloněné desky a u šikmého bloku?","U desky h = D·tan α, u šikmého bloku h = D·sin α."],
+[2,"Proč mají pístové převodníky lichý počet pístů?","Lichý počet zmenšuje pulzaci průtoku."],
+[2,"Které axiální provedení má průchozí hřídel?","Provedení s nakloněnou deskou. Za čerpadlo jde zapojit další (tandem)."],
+[2,"Proč průtok HG s rostoucím tlakem klesá?","Prosaky štěrbinami rostou úměrně Δp, a tak klesá objemová účinnost ηv."],
+[3,"Jak vícezdvihový motor dosáhne velkého momentu?","Každý píst udělá x zdvihů za otáčku: Vg = x·z·S·h. Vyjde obrovský Vg v malé zástavbě."],
+[3,"Kde se používají pomaloběžné vysokomomentové motory?","V pohonu kol (postřikovače, sklízeče, válce), v navijácích, bubnech a v přídavném pohonu náprav."],
+[3,"Jak se mění Vg radiálního čerpadla s výstředným statorem?","Posunutím statoru se mění výstřednost e; Vg = z·(πd²/4)·2e."],
+[4,"Jaký je přibližný Vg zubového hydrogenerátoru?","Vg ≈ 2π·m²·z·b (modul, počet zubů, šířka kola)."],
+[4,"Co je orbitální hydromotor a kde se používá?","Gerotor nebo geroler s rozváděčem přímo v motoru. Je pomaloběžný, má velký moment a je levný. Pohání šneky, dopravníky, ventilátory a mulčovače."],
+[4,"Jak se liší jednočinné a dvojčinné lamelové čerpadlo?","Jednočinné dělá 1 zdvih za otáčku a výstřednost jde měnit, takže může být regulační. Dvojčinné dělá 2 zdvihy, je vyvážené a má konstantní Vg."],
+[4,"Proč se diferenciální válec zasouvá rychleji?","Olej tlačí jen na mezikruží S2, které je menší než S1. Proto v2 = Q/S2 je větší než v1 a síla je menší."],
+[4,"Co je diferenciální zapojení válce?","Olej z mezikruží se vede do pístového prostoru. Pak v = Q/(πd²/4) a F = p·πd²/4, tedy rychloposuv."],
+[5,"Jaký je rozdíl mezi pojistným a redukčním ventilem?","Pojistný je v klidu zavřený, řídí ho tlak na vstupu a omezuje maximální tlak. Redukční je v klidu otevřený, řídí ho tlak na výstupu a drží za sebou nižší tlak."],
+[5,"Jak se liší přímo a nepřímo řízený pojistný ventil?","Přímo řízený je rychlý, ale tlak s průtokem roste a ventil kmitá. Nepřímo řízený má řídicí a hlavní stupeň, plochou charakteristiku, zvládne velké průtoky a jde ovládat na dálku."],
+[5,"Proč škrticí ventil nedrží stálý průtok?","Q = μ·S·√(2Δp/ρ) závisí na Δp, tedy na zatížení."],
+[5,"Z čeho se skládá regulátor průtoku?","Ze škrticího ventilu a tlakové váhy, která drží na škrticí spáře stálé Δp."],
+[5,"Jak se liší dvoucestný a třícestný regulátor průtoku?","U dvoucestného je váha v sérii a přebytek jde pojistným ventilem při plném tlaku, což jsou ztráty. U třícestného odpouští přebytek váha při tlaku jen o málo vyšším než zátěž. Je úspornější, ale jde jen na přívod."],
+[5,"Jaké znáš střední polohy rozváděče 4/3?","Zavřený střed; otevřený (vše propojeno); tandem P→T s A a B zavřenými; plovoucí A, B→T."],
+[5,"Kdy se použije brzdný ventil?","Při záporném (táhnoucím) zatížení: spouštění břemene, jeřáby, navijáky, pojezd z kopce."],
+[6,"Jak funguje dvojitý hydraulický zámek?","Má dva ovládané zpětné ventily. Tlak v A otevře zámek v B a naopak. V neutrálu oba těsně drží."],
+[6,"Jakou střední polohu musí mít rozváděč se zámkem?","A a B musí být propojené s T, aby ovládací tlak klesl a zámek dosedl."],
+[6,"Čím se plní akumulátor a proč?","Dusíkem. Vzduch nebo kyslík by s olejem pod tlakem mohl vybuchnout."],
+[6,"Jak spočítáš užitečný objem akumulátoru?","ΔV = V0·p0·(1/p1 − 1/p2), izotermicky a s absolutními tlaky."],
+[6,"Na co jsou akumulátory v mobilních strojích?","Zásoba energie, nouzové brzdy a řízení, tlumení rázů, odpružení náprav a kabin, ride control."],
+[6,"Jak se liší proporcionální ventil a servoventil?","Proporcionální má elektromagnet a kladné překrytí, je levnější a odolnější. Servoventil má momentový motorek a nulové překrytí, je dynamičtější a potřebuje velmi čistý olej."],
+[7,"Uveď příklady statických a dynamických těsnění.","Statická: O-kroužky, podložky. Dynamická: pístní, pístnicová a stírací těsnění, gufera."],
+[7,"Co znamená β = 200?","Na každých 200 částic dané velikosti před filtrem projde jedna. Účinnost je 99,5 %."],
+[7,"Kam se v obvodu dávají filtry?","Do sání, do tlakové větve, do zpětné (odpadní) větve, na odvzdušnění nádrže, do obtokové filtrace a do doplňovacího okruhu."],
+[7,"Jak dlouho smí hadice sloužit?","Nejvýš 6 let včetně nejvýš 2 let skladování (DIN 20066)."],
+[7,"Jaké jsou doporučené rychlosti ve vedení?","V sání 0,5–1,5 m/s, ve výtlaku 3–6 m/s, v odpadu 2–4 m/s."],
+[8,"Jak se liší ventilátor, dmychadlo a kompresor?","Poměrem tlaků: ventilátor pod 1,1, dmychadlo 1,1–3, kompresor nad 3."],
+[8,"Jak spočítáš spotřebu vzduchu válce?","V_atm = V_válce·(p + pa)/pa. Dvojčinný válec spotřebuje za cyklus (S1 + S2)·h·(p + pa)/pa."],
+[8,"Jaké vlastnosti má lamelový pneumatický motor?","Přetížení ho nepoškodí, moment roste s klesajícími otáčkami a největší výkon má asi při polovině otáček naprázdno. Je hlučný a má nízkou účinnost."],
+[8,"Proč se stlačený vzduch suší?","Při stlačení a ochlazení z něj kondenzuje voda. Způsobuje korozi a námrazu a vymývá mazivo."],
+[9,"Které ventily dělají v pneumatice OR a AND?","OR dělá střídavý ventil, AND dvoutlakový ventil."],
+[9,"Jak se řídí rychlost dvojčinného pneumatického válce?","Jednosměrnými škrticími ventily na odpadu (škrcení odpadního vzduchu)."],
+[9,"Co znamená přípoj 14?","Řídicí signál, který propojí přívod 1 s výstupem 4."],
+[9,"Jak se řeší překrývání signálů?","Kladkou s jednosměrnou funkcí, kaskádou, taktovacím řetězcem nebo PLC."],
+[9,"Jakou barvu mají spojkovací hlavice vzduchových brzd přívěsu?","Červená je zásobovací, žlutá brzdová (ovládací)."],
+[10,"Jak se liší otevřený a uzavřený obvod?","Otevřený nasává z nádrže a směr mění rozváděč. V uzavřeném jde olej z HM rovnou do HG, směr se mění naklopením HG a obvod potřebuje doplňovací čerpadlo a proplach."],
+[10,"Co dává kombinace HG reg. + HM konst.?","Konstantní moment, výkon roste s otáčkami a jde rozjet od nuly."],
+[10,"Co dává kombinace HG konst. + HM reg.?","Konstantní výkon, moment klesá s otáčkami a od nuly rozjet nejde."],
+[10,"Jaký je princip Load-Sensing?","Regulační HG drží tlak o Δp_LS (15–30 bar) nad nejvyšším zatěžovacím tlakem a dodá jen potřebný průtok."],
+[10,"Co dělá doplňovací čerpadlo v uzavřeném obvodu?","Doplňuje prosaky, drží tlak v nízkotlaké větvi proti kavitaci, přivádí chladný olej a napájí řízení HG."],
+[11,"Jak vypadají tři regulace v Q–p charakteristice?","Tlaková je svislice v nastaveném tlaku, průtoková vodorovná čára, výkonová hyperbola p·Q = konst."],
+[11,"K čemu je výkonová regulace?","Aby čerpadlo nepřetížilo hnací motor a přitom využilo jeho výkon v celém rozsahu tlaků (rypadla)."],
+[12,"Proč se výkon v převodovce dělí?","Hydraulikou teče jen část výkonu. Převodovka je plynulá a přitom má účinnost blízkou mechanické."],
+[12,"Co se děje ve Variu při maximální rychlosti?","Hydrostatická větev stojí (je zablokovaná) a výkon jde 100 % mechanicky."],
+[13,"Jak se liší polohová a silová regulace závěsu?","Polohová drží výšku nářadí (snímač polohy ramen). Silová drží tahovou sílu (měřicí čepy v dolních táhlech)."],
+[13,"Co je automotivní řízení a anti-stall?","Vg čerpadla řídí tlak závislý na otáčkách motoru. Když otáčky klesnou, čerpadlo ubere a motor nezhasne."],
+[14,"Jak změříš opotřebení hydrogenerátoru?","Hydraulickým testerem změříš Q–p charakteristiku. ηv = Q při jmenovitém tlaku / Q při nulovém tlaku a porovnáš ji s novým stavem."],
+[14,"Co prozradí rozbor oleje?","Viskozitu, obsah vody, čistotu, kovy z opotřebení (který díl se opotřebovává) a stárnutí (číslo kyselosti)."],
+[14,"Jaké jsou příčiny kavitace HG?","Zanesený sací filtr, nízká hladina, studený hustý olej, přisávání vzduchu, příliš úzké nebo dlouhé sání."]
+];
+const KEY='hps-umim';let known=new Set();
+try{known=new Set(JSON.parse(localStorage.getItem(KEY)||'[]').filter(i=>Number.isInteger(i)&&i>=0&&i<K.length))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...known]))}catch(e){}};
+const order=K.map((_,i)=>i),open=new Set();
+function draw(){
+const f=+$('k-ok').value,only=$('k-jen').checked;
+const list=order.filter(i=>(!f||K[i][0]===f)&&(!only||!known.has(i)));
+$('kg').innerHTML=list.length?list.map(i=>`<article class="k${known.has(i)?' ok':''}${open.has(i)?' open':''}" data-i="${i}"><span class="tag">Okruh ${K[i][0]}${known.has(i)?' · umím':''}</span><p class="q">${K[i][1]}</p><p class="a">${K[i][2]}</p><div class="row"><button type="button" class="btn" data-a="show">${open.has(i)?'Skrýt':'Ukázat'} odpověď</button><button type="button" class="btn${known.has(i)?' pri':''}" data-a="ok">Umím</button><button type="button" class="btn" data-a="no">Ještě ne</button></div></article>`).join(''):'<p>Tady už všechno umíš. Vyber jiný okruh, nebo vypni filtr.</p>';
+$('k-stav').textContent=`Umím ${known.size} z ${K.length}`;
+$('k-bar').style.width=(100*known.size/K.length)+'%';
+}
+$('kg').addEventListener('click',e=>{
+const b=e.target.closest('button');if(!b)return;
+const i=+b.closest('.k').dataset.i,a=b.dataset.a;
+if(a==='show'){open.has(i)?open.delete(i):open.add(i)}
+else if(a==='ok'){known.add(i);open.delete(i)}
+else{known.delete(i);open.delete(i)}
+save();draw();
+});
+$('k-mix').addEventListener('click',()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}draw()});
+$('k-reset').addEventListener('click',()=>{known.clear();open.clear();save();draw()});
+$('k-ok').addEventListener('change',draw);$('k-jen').addEventListener('change',draw);
+draw();
+}
+</script>
+</body>
+</html>
