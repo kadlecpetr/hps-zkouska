@@ -266,6 +266,7 @@ footer{font-size:14px;color:var(--mut)}
 <div class="f"><b>δ<sub>r</sub> = (n<sub>max</sub> − n<sub>jm</sub>) / n<sub>jm</sub></b><span>nerovnoměrnost (stupeň) regulace, asi 6–12 %</span></div>
 </div>
 <div class="fcard"><h3>Jízdní odpory a hnací síla</h3>
+<div class="f"><b>i = z<sub>2</sub>/z<sub>1</sub> · i<sub>c</sub> = i<sub>zákl</sub>·i<sub>rozs</sub>·i<sub>rozv</sub>·i<sub>konc</sub></b><span>převodový poměr soukolí a celkový; v [km/h] = 0,377 · r<sub>v</sub> [m] · n [min⁻¹] / i<sub>c</sub></span></div>
 <div class="f"><b>F<sub>h</sub> = M<sub>e</sub> · i<sub>c</sub> · η<sub>m</sub> / r<sub>d</sub></b><span>hnací síla na obvodu kol (i<sub>c</sub> celkový převod)</span></div>
 <div class="f"><b>F<sub>f</sub> = f · G · cos α · F<sub>s</sub> = G · sin α</b><span>valivý odpor a odpor stoupání</span></div>
 <div class="f"><b>F<sub>v</sub> = ½ · ρ · c<sub>x</sub> · S · v²</b><span>odpor vzduchu, ρ ≈ 1,2 kg/m³, v v m/s</span></div>
@@ -628,6 +629,14 @@ footer{font-size:14px;color:var(--mut)}
 <li><b>Koncové převody:</b> čelní soukolí (vyšší světlost) nebo planetové v nábojích kol (velký převod v malém prostoru, odlehčí hřídele nápravy). Celkový převod i<sub>c</sub> = i<sub>př</sub>·i<sub>r</sub>·i<sub>k</sub>.</li>
 <li><b>Vývodový hřídel</b> závislý, nezávislý nebo pojezdový (otáčky úměrné pojezdu); 540 a 1 000 min⁻¹.</li>
 </ul>
+<h3>Převodový poměr a převodovka traktoru</h3>
+<ul>
+<li><b>Převodový poměr</b> jednoho soukolí i = n<sub>vstup</sub>/n<sub>výstup</sub> = z<sub>2</sub>/z<sub>1</sub> = M<sub>výstup</sub>/(M<sub>vstup</sub>·η). Pro i &gt; 1 je to <b>reduktor</b> (otáčky klesají, moment roste), pro i &lt; 1 multiplikátor. Převody za sebou se <b>násobí</b>: i<sub>c</sub> = i<sub>zákl</sub> · i<sub>rozs</sub> · i<sub>rozvodovky</sub> · i<sub>koncový</sub>.</li>
+<li><b>Rychlost z převodu:</b> v = 2π·r<sub>v</sub>·n<sub>m</sub>/(60·i<sub>c</sub>), v praktických jednotkách v [km/h] = 0,377·r<sub>v</sub> [m]·n<sub>m</sub>/i<sub>c</sub>. Hnací síla naopak F<sub>h</sub> = M<sub>e</sub>·i<sub>c</sub>·η<sub>m</sub>/r<sub>d</sub>. Větší převod dává menší rychlost a větší sílu, součin F·v zůstává (až na ztráty).</li>
+<li><b>Typická traktorová převodovka</b> (např. tak, jak ji staví Zetor a další výrobci; počty stupňů se liší podle modelu): <b>základní převodovka</b> se 4 stupni, za ní <b>rozsahová (skupinová)</b> se 3 skupinami (pomalá, střední, rychlá), tedy 4 × 3 = <b>12 rychlostí</b> vpřed, k tomu <b>reverzace</b> (12 vzad), případně <b>plazivé stupně</b> nebo <b>powershift</b> v každé skupině. Za převodovkou je <b>rozvodovka</b> (kuželové soukolí s diferenciálem) a <b>koncové převody</b> v nápravách.</li>
+<li><b>Odstupňování:</b> stupně mají přibližně <b>geometrickou řadu</b> (stejný poměr sousedních rychlostí q ≈ 1,3–1,4), aby po přeřazení motor klesl na stejné otáčky. Rozsah převodovky = i<sub>max</sub>/i<sub>min</sub>.</li>
+<li><b>Řazení:</b> ozubené spojky nebo synchrony, základní stupně se řadí za klidu nebo po sešlápnutí spojky. U powershiftu lamelovými spojkami pod zatížením.</li>
+</ul>
 <h3>Podvozky</h3>
 <ul>
 <li><b>Nápravy:</b> zadní tuhá hnací, přední kyvná, často odpružená hydropneumaticky. Automobily mají tuhé nápravy s listovými nebo vzduchovými pery.</li>
@@ -676,7 +685,33 @@ footer{font-size:14px;color:var(--mut)}
 </svg>
 <figcaption>Svislá reakce Z je posunutá před osu o rameno e, a tak vzniká valivý odpor F<sub>f</sub> = Z·e/r<sub>d</sub>. Tečná reakce v dotyku je hnací síla F<sub>h</sub> = M<sub>k</sub>/r<sub>d</sub>, nejvýš φ·Z.</figcaption>
 </figure>
-<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>schéma ústrojí: spojka → převodovka → rozvodovka a diferenciál → koncové převody → kola</li><li>spojky a převodovky traktoru (powershift, CVT, redukce)</li><li>podvozky: nápravy, pneumatiky, pásy, řízení</li><li>poloměry kola, síly na kole, φ</li><li>odpory a silová bilance</li><li>terramechanika: τ = c + σ·tg φ<sub>0</sub>, styčná plocha, prokluz</li></ol>
+<figure class="box">
+<h3>Schéma převodového ústrojí traktoru</h3>
+<svg viewBox="0 0 420 330" role="img" aria-label="Schéma převodového ústrojí: motor, spojka, základní převodovka se čtyřmi stupni, rozsahová převodovka se třemi skupinami, rozvodovka s diferenciálem, koncový převod a kolo; pod tím dvoustupňová převodovka s předlohovým hřídelem">
+<g class="sk">
+<rect x="8" y="14" width="52" height="40" rx="5" class="fc"/><rect x="72" y="14" width="46" height="40" rx="5" class="fc"/>
+<rect x="130" y="14" width="64" height="40" rx="5" class="fc"/><rect x="206" y="14" width="64" height="40" rx="5" class="fc"/>
+<rect x="282" y="14" width="64" height="40" rx="5" class="fc"/><rect x="358" y="14" width="54" height="40" rx="5" class="fc"/>
+</g>
+<path class="sk" d="M60 34H72M118 34H130M194 34H206M270 34H282M346 34H358" marker-end="url(#ah)"/>
+<g class="tx" text-anchor="middle" style="font-size:11px"><text x="34" y="38">motor</text><text x="95" y="38">spojka</text><text x="162" y="32">základní</text><text x="162" y="46" class="txs">4 stupně</text><text x="238" y="32">rozsahová</text><text x="238" y="46" class="txs">3 skupiny</text><text x="314" y="32">rozvodovka</text><text x="314" y="46" class="txs">+ diferenciál</text><text x="385" y="32">koncový</text><text x="385" y="46" class="txs">převod</text></g>
+<g class="txs" text-anchor="middle"><text x="162" y="68">i<tspan font-size="9" dy="2">z</tspan><tspan dy="-2"> = 2,0…0,76</tspan></text><text x="238" y="68">i<tspan font-size="9" dy="2">R</tspan><tspan dy="-2"> = 5,3 / 2,6 / 1</tspan></text><text x="314" y="68">≈ 4,1</text><text x="385" y="68">≈ 6,5</text></g>
+<text x="8" y="100" class="tx" font-weight="700">Dvě dvojice kol v převodovce (i = i₁ · i₂)</text>
+<path class="sk" d="M110 150H405M110 240H405"/>
+<g class="sk">
+<rect x="150" y="132" width="18" height="36" class="fy"/><rect x="150" y="222" width="30" height="36" class="fp"/>
+<rect x="240" y="126" width="36" height="48" class="fp"/><rect x="240" y="222" width="18" height="36" class="fy"/>
+<rect x="330" y="138" width="24" height="24" class="fy"/><rect x="330" y="216" width="44" height="48" class="fp"/>
+<path d="M159 168V222M249 174V222M342 162V216" class="sm"/>
+</g>
+<g class="tx"><text x="8" y="146">vstupní</text><text x="8" y="162">hřídel</text><text x="8" y="236">předlohový</text><text x="8" y="252">hřídel</text></g>
+<g class="txs"><text x="146" y="124">z₁ = 18</text><text x="236" y="118">z₃ = 40</text><text x="326" y="130">z₅ = 26</text><text x="146" y="280">z₂ = 34</text><text x="236" y="280">z₄ = 20</text><text x="326" y="284">z₆ = 50</text></g>
+<text x="8" y="306" class="txs">Dvojice 1–2: i = 34/18 = 1,89. Dvojice 3–4: i = 20/40 = 0,5.</text>
+<text x="8" y="322" class="txs">Při řazení se zapojí jen jedna dvojice kol.</text>
+</svg>
+<figcaption>Nahoře řetěz ústrojí s typickými převody, dole princip převodovky s předlohou: vstupní hřídel pohání předlohový, stupně se volí zasunutím jedné dvojice kol. Obrázek je schematický, počty zubů jsou ilustrativní.</figcaption>
+</figure>
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>schéma ústrojí: spojka → převodovka → rozvodovka a diferenciál → koncové převody → kola</li><li>spojky a převodovky traktoru (4 × 3 stupně, reverzace, powershift, CVT, redukce)</li><li>převodový poměr: i = z₂/z₁, i<sub>c</sub> jako součin, v a F<sub>h</sub> z i<sub>c</sub></li><li>podvozky: nápravy, pneumatiky, pásy, řízení</li><li>poloměry kola, síly na kole, φ</li><li>odpory a silová bilance</li><li>terramechanika: τ = c + σ·tg φ<sub>0</sub>, styčná plocha, prokluz</li></ol>
 <p class="trap"><b>Chyták:</b> Hnací síla nikdy nepřekročí φ·G<sub>h</sub>, ať je motor jakkoli silný. Silnější motor bez přitížení jen zvýší prokluz. A pro sílu se počítá s dynamickým poloměrem, pro rychlost s valivým.</p></div>
 </div></div>
 </div></section>
@@ -1280,6 +1315,16 @@ footer{font-size:14px;color:var(--mut)}
 <li>T = 8·(0,5/0,7)² = <b>4,1 h</b>. Lepší řešení je kvalitnější odpružené sedadlo nebo odpružená náprava.</li>
 </ol></details></article>
 
+<article class="ex"><h3>16. Převodový poměr traktoru <span>okruh 6</span></h3>
+<p>Traktor má základní převodovku i<sub>z</sub> = 1,45 (2. stupeň), rozsahovou i<sub>R</sub> = 2,6 (střední skupina), rozvodovku 4,1 a koncový převod 6,5. Motor 2 200 min⁻¹, r = 0,85 m. Jaký je celkový převod, rychlost a otáčky kol? Jaký celkový převod je potřeba pro 10 km/h?</p>
+<details><summary>Řešení</summary><ol>
+<li>i<sub>c</sub> = 1,45 · 2,6 · 4,1 · 6,5 = <b>100,5</b>.</li>
+<li>Otáčky kol n<sub>k</sub> = 2 200/100,5 = <b>21,9 min⁻¹</b>.</li>
+<li>v = 0,377 · 0,85 · 2 200/100,5 = <b>7,0 km/h</b> (bez prokluzu).</li>
+<li>Pro 10 km/h: i<sub>c</sub> = 0,377 · 0,85 · 2 200/10 = <b>70,5</b>. Přeřadí se na vyšší stupeň nebo skupinu.</li>
+<li>Hnací síla při M = 700 N·m, η = 0,9: F<sub>h</sub> = 700 · 100,5 · 0,9/0,85 = <b>74,5 kN</b>. Adheze ji tedy musí snést (viz příklad 4).</li>
+</ol></details></article>
+
 </div>
 </div></section>
 
@@ -1323,6 +1368,14 @@ footer{font-size:14px;color:var(--mut)}
 <label for="n-Gn">Nesené nářadí G<sub>n</sub> [kN]<input id="n-Gn" type="number" step="any" inputmode="decimal" value="20"></label>
 <label for="n-c">Nářadí za zadní nápravou c [m]<input id="n-c" type="number" step="any" inputmode="decimal" value="1.6"></label>
 <div class="res"><div><span>Přední náprava Z<sub>p</sub></span><b id="n-Zp">–</b></div><div><span>Zadní náprava Z<sub>z</sub></span><b id="n-Zz">–</b></div><div><span>Závaží 1 m před přední nápravu</span><b id="n-Gb">–</b></div></div>
+</div>
+<div class="calc"><h3>Převodovka traktoru</h3>
+<label for="g-n">Otáčky motoru [min⁻¹]<input id="g-n" type="number" step="any" inputmode="decimal" value="2200"></label>
+<label for="g-r">Poloměr kola r [m]<input id="g-r" type="number" step="any" inputmode="decimal" value="0.85"></label>
+<label for="g-rv">Rozvodovka<input id="g-rv" type="number" step="any" inputmode="decimal" value="4.1"></label>
+<label for="g-k">Koncový převod<input id="g-k" type="number" step="any" inputmode="decimal" value="6.5"></label>
+<div class="res"><div><span>Pomalá skupina (4 stupně)</span><b id="g-s1">–</b></div><div><span>Střední skupina</span><b id="g-s2">–</b></div><div><span>Rychlá skupina</span><b id="g-s3">–</b></div><div><span>Rozsah i<sub>max</sub> / i<sub>min</sub></span><b id="g-rg">–</b></div></div>
+<p class="small mut">Rychlosti v km/h na stupních 1–4. Základní i = 2,0 / 1,45 / 1,05 / 0,76, skupiny 5,3 / 2,6 / 1.</p>
 </div>
 <div class="calc"><h3>Hluk a vibrace</h3>
 <label for="h-1">Zdroj 1 [dB]<input id="h-1" type="number" step="any" inputmode="decimal" value="85"></label>
@@ -1437,6 +1490,11 @@ const Lt=Ls.length?10*Math.log10(Ls.reduce((t,x)=>t+10**(x/10),0)):NaN;
 const A8=num('h-aw')*Math.sqrt(num('h-T')/8);
 $('h-L').textContent=nf(Lt,1)+' dB';$('h-A').textContent=nf(A8,2)+' m/s²';
 $('h-st').textContent=(Lt>85?'hluk nad 85':Lt>80?'hluk nad 80':'hluk OK')+' · '+(A8>1.15?'vibrace nad 1,15 (EU)':A8>0.5?'vibrace nad limitem ČR':'vibrace OK');
+
+const GZ=[2.0,1.45,1.05,0.76],GR=[5.3,2.6,1.0];
+{const fx=num('g-rv')*num('g-k'),kk=0.377*num('g-r')*num('g-n');
+GR.forEach((r,i)=>{$('g-s'+(i+1)).textContent=GZ.map(z=>nf(kk/(z*r*fx),1)).join(' · ')});
+$('g-rg').textContent=nf((GZ[0]*GR[0])/(GZ[3]*GR[2]),1)}
 }
 document.querySelectorAll('.calc input').forEach(i=>i.addEventListener('input',calc));calc();
 
@@ -1512,6 +1570,10 @@ const K=[
 [14,'Jaké jsou limity hluku a vibrací?','ČR (NV 272/2011): hluk L_AEX,8h limit 85 dB(A), chrániče nad 80 dB; vibrace A(8) celkové 0,5 m/s², ruka–paže 2,5 m/s². Směrnice EU: hluk akční 80 a 85, limitní 87 dB(A); vibrace akční 0,5 a 2,5, limitní 1,15 a 5 m/s².'],
 [14,'Kolik je 80 dB + 80 dB?','83 dB. Hladiny se sčítají energeticky: L = 10·log Σ10^(L_i/10). Dva stejné zdroje dají +3 dB.'],
 [14,'Proč jsou celkové vibrace traktoru nebezpečné a jak se snižují?','Tělo má rezonanci ve svislém směru 4–8 Hz a neodpružený traktor jezdí přesně v tomto pásmu. Snižuje se odpruženým sedadlem, kabinou a přední nápravou, tlumením kmitů neseného nářadí a správným tlakem v pneumatikách.'],
+[6,'Co je převodový poměr a jak se počítá celkový?','i = n_vstup/n_výstup = z₂/z₁. Pro i > 1 klesají otáčky a roste moment (reduktor). Převody za sebou se násobí: i_c = i_zákl · i_rozs · i_rozvodovky · i_koncový.'],
+[6,'Jak z převodu spočítáš rychlost a hnací sílu?','v = 2π·r·n_m/(60·i_c), v km/h = 0,377·r[m]·n/i_c. F_h = M_e·i_c·η_m/r_d. Větší převod: nižší rychlost, vyšší síla.'],
+[6,'Popiš převodovku typického traktoru (např. Zetor).','Základní převodovka se 4 stupni, rozsahová se 3 skupinami (pomalá, střední, rychlá): 4 × 3 = 12 rychlostí vpřed, reverzace dává 12 vzad. Případně plazivé stupně nebo powershift. Dále rozvodovka s diferenciálem a koncové převody. Přesné počty stupňů závisí na modelu.'],
+[6,'Jak funguje převodovka s předlohovým hřídelem?','Vstupní hřídel pohání předlohový přes stálou dvojici kol. Z předlohy se výkon přenáší na výstup zasunutím jedné dvojice kol. Poměr stupně je součin převodů zapojených dvojic. Stupně se odstupňují přibližně geometricky.'],
 [14,'Jaké jsou zásady rozmístění ovladačů?','V dosahu a v zóně pohodlného pohybu ruky, seskupené podle funkce a pořadí, se smyslem pohybu podle reakce stroje, odlišené barvou a tvarem, s malými silami. Pracoviště pro 5. až 95. percentil obsluhy.']
 ];
 const KEY='mep-umim';let known=new Set();
