@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobilní energetické prostředky</title>
+<meta name="claude:search" content="Studijní stránka ke zkoušce z mobilních energetických prostředků: čtrnáct okruhů od koncepce traktorů a automobilů přes spalovací motory, jejich parametry, příslušenství, charakteristiky, paliva a emise po přenos hnací síly, adhezi a prokluz, stabilitu na svahu, výkonovou bilanci, tahové charakteristiky a ergonomii. Obsahuje interaktivní silové řešení traktoru na svahu, model tah–prokluz, vzorce, typické hodnoty, řešené příklady, kalkulačky a kartičky na samotest. Oranžové záhlaví, výklad jako skripta nebo tahák.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111316);--pan:light-dark(#f4f2ef,#1a1c20);--card:light-dark(#ffffff,#0c0e11);--ink:light-dark(#141414,#ececea);--mut:light-dark(#575757,#a7abb0);--ln:light-dark(#dcd8d2,#30343a);--y:#ff8c1a;--r:light-dark(#c8201a,#ff6b5e);--b:light-dark(#1653c4,#6ea6ff);--g:light-dark(#2f7d32,#7cc47f);--soil:light-dark(#d8c3a5,#5a4a36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,5.4vw,52px)}
+h2{font-size:clamp(30px,3.8vw,42px)}
+h3{font-size:19px;line-height:1.25;margin:1.5em 0 .45em}
+p{margin:.5em 0}
+ul,ol{padding-left:1.2em;margin:.4em 0}
+li{margin:.3em 0}
+sub,sup{font-size:.72em;line-height:0}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--pan)}
+.scroll{overflow-x:auto}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.intro{max-width:66ch;margin-top:10px}
+
+/* hero */
+.hero{background:var(--y);color:#141414}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3.5vw,52px);align-items:start}
+.lead{font-size:19px;max-width:42ch;margin:14px 0 0}
+.plan{list-style:none;padding:0;margin:18px 0 0}
+.plan li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;margin:0;padding:9px 0;border-top:1.5px solid rgba(0,0,0,.22);font-size:16px;line-height:1.4}
+.plan .t{font:700 19px/1.2 "Barlow Condensed",sans-serif}
+.tip{font-size:16px;margin-top:14px;padding-top:10px;border-top:1.5px solid rgba(0,0,0,.22)}
+.rig{background:rgba(255,255,255,.55);border-radius:16px;padding:clamp(10px,2vw,18px)}
+.rig svg{display:block;width:100%;height:auto;font-family:Barlow,sans-serif}
+.rig h2{font-size:24px;margin-bottom:6px}
+.rig label{display:block;font-size:15px;margin-top:6px}
+.rig input[type=range]{accent-color:#141414}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.seg button{min-height:44px;padding:8px 16px;border:2px solid #141414;border-radius:999px;background:transparent;color:#141414;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:#141414;color:var(--y)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.nums div{background:rgba(255,255,255,.6);border-radius:10px;padding:6px 10px;font-size:14px;line-height:1.3}
+.nums b{display:block;font:700 22px/1.15 "Barlow Condensed",sans-serif}
+#sv-out{min-height:4.4em;margin:10px 0 0;font-size:16px;line-height:1.45}
+#sv-out b{padding:1px 6px;border-radius:5px;background:#141414;color:#fff}
+#sv-out b.bad{background:#b3140e}
+
+/* nav */
+.nav{background:var(--bg);border-bottom:1px solid var(--ln)}
+.nav .scroll{display:flex;gap:4px;padding:6px max(5vw,16px)}
+.nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 11px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.nav a:hover{background:var(--pan)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+
+/* topics */
+.th{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.no{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:12px;background:var(--y);color:#141414;font:700 32px/1 "Barlow Condensed",sans-serif}
+.dot{margin:5px 0 0;color:var(--mut);font-size:15px}
+.core{font-size:clamp(19px,2vw,21px);font-weight:500;line-height:1.45;max-width:64ch;margin:0 0 6px}
+.cols{display:grid;grid-template-columns:minmax(0,66ch) minmax(0,1fr);gap:clamp(20px,3.5vw,52px);align-items:start}
+.side{display:grid;gap:16px;padding-top:12px}
+.box{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px 18px}
+.box h3{margin-top:0}
+.os li{margin:.2em 0}
+.trap{margin-top:12px}
+.trap b{color:var(--r)}
+figure{margin:0}
+figure svg{display:block;width:100%;height:auto;font-family:Barlow,sans-serif}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.4}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.4}
+th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--ln)}
+th{font-weight:700}
+.steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:10px 0}
+.steps li{margin:0;padding:7px 12px;border-radius:8px;background:var(--card);border:1px solid var(--ln);font-size:15px}
+.steps li:not(:last-child)::after{content:" →";color:var(--mut)}
+.bars{display:grid;gap:12px;margin-top:6px}
+.bars .lbl{font-size:15px;line-height:1.35;margin-bottom:4px}
+.trk{display:flex;height:20px;border-radius:6px;overflow:hidden;background:var(--ln)}
+.trk .u{background:var(--b)}.trk .z{background:var(--r)}.trk .o{background:var(--y)}.trk .gz{background:var(--g)}
+.tx{font-size:13px;fill:currentColor}
+.txs{font-size:12px;fill:var(--mut)}
+.sk{fill:none;stroke:currentColor;stroke-width:2}
+.sr{fill:none;stroke:var(--r);stroke-width:3}
+.sb{fill:none;stroke:var(--b);stroke-width:3}
+.sg{fill:none;stroke:var(--g);stroke-width:3}
+.sm{fill:none;stroke:var(--mut);stroke-width:1.2}
+.fi{fill:currentColor}.fp{fill:var(--pan)}.fc{fill:var(--card)}.fy{fill:var(--y)}.fsoil{fill:var(--soil)}
+.dash{stroke-dasharray:5 4}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.mini figure{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px}
+.mini b{display:block;font-size:15px;margin-bottom:2px}
+input[type=range]{width:100%;min-height:44px;accent-color:#c8201a}
+.out{font-size:16px;margin:4px 0 0;min-height:3em}
+
+/* formulas */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin-top:18px}
+.fcard{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px 16px}
+.fcard h3{margin:0 0 6px;font-size:17px}
+.f{display:grid;padding:7px 0;border-top:1px solid var(--ln)}
+.f b{font-weight:600;font-size:18px;line-height:1.35}
+.f span{font-size:14.5px;color:var(--mut);line-height:1.35}
+.fcard.hot{background:var(--y);color:#141414;border-color:var(--y)}
+.fcard.hot .f{border-color:rgba(0,0,0,.2)}.fcard.hot .f span{color:#3d3d3d}
+
+/* examples */
+.exgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:18px;align-items:start}
+.ex{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px 18px}
+.ex h3{margin:0 0 6px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px}
+.ex h3 span{font-size:14px;font-weight:500;color:var(--mut)}
+.ex p{margin:0 0 8px}
+.ex summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--b)}
+.ex ol{margin:4px 0 0;padding-left:1.3em}
+.ex li{margin:.35em 0}
+
+/* calc */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:18px}
+.calc{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px}
+.calc h3{margin:0 0 8px}
+.calc label{display:grid;grid-template-columns:minmax(0,1fr) 7.2em;align-items:center;gap:10px;font-size:15px;margin:6px 0;line-height:1.25}
+.calc input{width:100%;min-height:44px;font-size:16px;padding:6px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)}
+.res{margin-top:10px;border-top:1px solid var(--ln);padding-top:6px}
+.res div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:3px 0;font-size:15px}
+.res b{font:700 22px/1.2 "Barlow Condensed",sans-serif;white-space:nowrap}
+
+/* test */
+.test{background:var(--y);color:#141414}
+.test .intro{color:#141414}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+.tools select{min-height:44px;padding:6px 12px;border:2px solid #141414;border-radius:10px;background:#fff;color:#141414}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px}
+.chk input{width:22px;height:22px;accent-color:#141414}
+.btn{min-height:44px;padding:8px 16px;border:2px solid #141414;border-radius:999px;background:transparent;color:#141414;font-weight:600;cursor:pointer}
+.btn.pri{background:#141414;color:var(--y)}
+.prog{display:flex;align-items:center;gap:10px;flex:1 1 220px}
+.pbar{flex:1;height:10px;border-radius:6px;background:rgba(0,0,0,.18);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:#141414;transition:width .3s}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.k{background:#fff;color:#141414;border:1px solid rgba(0,0,0,.12);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.k.ok{background:#ffe9d3;border-color:#141414}
+.k .tag{font-size:13px;color:#5a5a5a}
+.k .q{font-weight:600;margin:0}
+.k .a{display:none;margin:0;padding-top:6px;border-top:1px solid rgba(0,0,0,.12)}
+.k.open .a{display:block}
+.k .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.k .row .btn{padding:6px 12px;font-size:15px}
+footer{font-size:14px;color:var(--mut)}
+
+@media(max-width:980px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.mini{grid-template-columns:minmax(0,1fr)}.nums b{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.pbar i{transition:none}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></marker><marker id="akr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#b3140e"/></marker><marker id="akb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#1653c4"/></marker><marker id="akk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#141414"/></marker></defs></svg>
+
+<header class="hero band">
+<div class="wrap">
+<div>
+<h1>Mobilní energetické prostředky</h1>
+<p class="lead">Traktory, automobily a jejich spalovací motory: všech 14 zkouškových okruhů na jednom místě. U každého najdeš jednu větu jádra, výklad, osnovu odpovědi a typický chyták. K tomu vzorce, typické hodnoty, řešené příklady, kalkulačka a kartičky na samotest.</p>
+<ol class="plan">
+<li><span class="t">30 min</span><span><b>Vzorce a hodnoty.</b> Výkon motoru, jízdní odpory, prokluz, účinnosti, reakce na nápravách. Spočítej příklady 1, 5 a 6.</span></li>
+<li><span class="t">2 h</span><span><b>Traktor v tahu.</b> Okruhy 6, 9, 10, 11, 12 a 13 na sebe navazují. Jdi po nich v tomhle pořadí a vyzkoušej si model traktoru v záhlaví.</span></li>
+<li><span class="t">2 h</span><span><b>Motor.</b> Okruhy 2, 3, 5, 4, 7, 8 a k tomu koncepce (1) a ergonomie (14).</span></li>
+<li><span class="t">30 min</span><span><b>Samotest.</b> Opakuj kartičky, dokud nebudou všechny „umím“.</span></li>
+<li><span class="t">ráno</span><span><b>15 minut.</b> Jen věty „jádro“, obrázky a chytáky.</span></li>
+</ol>
+<p class="tip"><b>Každou odpověď stav stejně:</b> definice → rozdělení → princip a obrázek (síly, graf) → vzorec → typické hodnoty → význam pro traktor nebo nákladní automobil.</p>
+</div>
+
+<div class="rig">
+<h2>Traktor v tahu do svahu</h2>
+<svg id="sv" viewBox="0 0 560 360" role="img" aria-label="Traktor táhne do svahu: tíha působí v těžišti, tah na háku odlehčuje přední nápravu a přitěžuje zadní; reakce na nápravách se mění s tahem a sklonem">
+<g id="sv-ground">
+<rect x="-200" y="270" width="960" height="140" class="fsoil"/>
+<path d="M-200 270H760" stroke="#141414" stroke-width="2.5"/>
+</g>
+<g id="sv-trac">
+<path d="M262 212H458V176H300Z" fill="#141414" opacity=".85"/>
+<rect x="208" y="96" width="92" height="96" rx="8" fill="none" stroke="#141414" stroke-width="5"/>
+<path d="M214 104H294V150H214Z" fill="#fff" opacity=".45"/>
+<path d="M330 176V138" stroke="#141414" stroke-width="6"/>
+<rect x="452" y="186" width="18" height="24" fill="#141414"/>
+<circle cx="230" cy="210" r="60" fill="#2a2a2a"/><circle cx="230" cy="210" r="30" fill="#fff" opacity=".9"/><circle cx="230" cy="210" r="7" fill="#141414"/>
+<circle cx="426" cy="232" r="38" fill="#2a2a2a"/><circle cx="426" cy="232" r="18" fill="#fff" opacity=".9"/><circle cx="426" cy="232" r="5" fill="#141414"/>
+<path d="M188 231.5H200" stroke="#141414" stroke-width="6"/>
+<circle cx="307" cy="196.5" r="9" fill="#fff" stroke="#141414" stroke-width="2.5"/><path d="M307 187.5V205.5M298 196.5H316" stroke="#141414" stroke-width="2"/>
+<path id="sv-ft" d="M188 231.5H120" stroke="#b3140e" stroke-width="5" marker-end="url(#akr)"/>
+<text id="sv-ftl" x="128" y="222" font-size="15" font-weight="700" fill="#b3140e">Fₜ</text>
+<path id="sv-zz" d="M230 340V272" stroke="#1653c4" stroke-width="5" marker-end="url(#akb)"/>
+<path id="sv-zp" d="M426 330V272" stroke="#1653c4" stroke-width="5" marker-end="url(#akb)"/>
+<text x="240" y="300" font-size="15" font-weight="700" fill="#0f3f9c">Z<tspan font-size="11" dy="3">z</tspan></text>
+<text x="436" y="300" font-size="15" font-weight="700" fill="#0f3f9c">Z<tspan font-size="11" dy="3">p</tspan></text>
+</g>
+<path id="sv-g" d="M307 196.5V272" stroke="#141414" stroke-width="5" marker-end="url(#akk)"/>
+<text id="sv-gl" x="316" y="262" font-size="15" font-weight="700" fill="#141414">G</text>
+<text id="sv-al" x="20" y="30" font-size="15" font-weight="700" fill="#141414">sklon 0°</text>
+</svg>
+<div class="seg" role="group" aria-label="Pohon náprav">
+<button type="button" data-p="4" aria-pressed="true">Pohon 4K4</button>
+<button type="button" data-p="2" aria-pressed="false">Pohon 4K2</button>
+</div>
+<label for="sv-f"><b>Tah na háku F<sub>t</sub>:</b> <span id="sv-fv">20 kN</span></label>
+<input type="range" id="sv-f" min="0" max="60" step="1" value="20">
+<label for="sv-a"><b>Sklon svahu α:</b> <span id="sv-av">0°</span></label>
+<input type="range" id="sv-a" min="0" max="30" step="1" value="0">
+<div class="nums">
+<div>Přední náprava<b id="sv-np">–</b></div>
+<div>Zadní náprava<b id="sv-nz">–</b></div>
+<div>Rezerva adheze<b id="sv-nr">–</b></div>
+</div>
+<p id="sv-out" aria-live="polite"></p>
+<p class="small">Traktor 7 t, rozvor 2,8 m, těžiště 1,1 m před zadní nápravou a 1,05 m nad zemí, hák ve výšce 0,55 m, φ = 0,6, f = 0,08. Přední náprava: Z<sub>p</sub> = (G·cos α·a − G·sin α·h − F<sub>t</sub>·h<sub>t</sub>) / L.</p>
+</div>
+</div>
+</header>
+
+<nav class="nav" aria-label="Okruhy"><div class="scroll">
+<a href="#vzorce">Vzorce</a><a href="#hodnoty">Hodnoty</a>
+<a href="#t1">1 Koncepce</a><a href="#t2">2 Rozdělení motorů</a><a href="#t3">3 Parametry motorů</a><a href="#t4">4 Příslušenství</a><a href="#t5">5 Charakteristiky</a><a href="#t6">6 Přenos hnací síly</a><a href="#t7">7 Paliva</a><a href="#t8">8 Emise</a><a href="#t9">9 Silové řešení</a><a href="#t10">10 Adheze a prokluz</a><a href="#t11">11 Svah a těžiště</a><a href="#t12">12 Výkonová bilance</a><a href="#t13">13 Tahové charakteristiky</a><a href="#t14">14 Ergonomie</a><a href="#priklady">Příklady</a><a href="#kalk">Kalkulačka</a><a href="#test">Samotest</a><a href="https://kadlecpetr.github.io/hps-zkouska/">Hydraulika (HPS) →</a>
+</div></nav>
+
+<main>
+<section class="band alt" id="vzorce"><div class="wrap">
+<h2>Vzorce, které musíš umět</h2>
+<p class="intro">Do vzorců dosazuj základní jednotky SI (N, m, s, Pa). Rychlejší jsou ale tvary v praktických jednotkách v oranžové kartě. U sil na nápravách měř vzdálenosti vždy od stejného bodu a pamatuj, že tah na háku přední nápravu odlehčuje.</p>
+<div class="fgrid">
+<div class="fcard hot"><h3>Do kapsy: praktické jednotky</h3>
+<div class="f"><b>P [kW] = M [N·m] · n [min⁻¹] / 9 550</b><span>výkon z momentu a otáček</span></div>
+<div class="f"><b>P [kW] = p<sub>e</sub> [MPa] · V [dm³] · n [min⁻¹] / 120</b><span>čtyřdobý motor, V = celkový zdvihový objem</span></div>
+<div class="f"><b>P [kW] = F [kN] · v [km/h] / 3,6</b><span>tahový nebo jízdní výkon</span></div>
+<div class="f"><b>M<sub>p</sub> [kg/h] = m<sub>pe</sub> [g/kWh] · P [kW] / 1 000</b><span>hodinová spotřeba paliva</span></div>
+<div class="f"><b>η<sub>e</sub> = 3 600 / (m<sub>pe</sub> [g/kWh] · H<sub>u</sub> [MJ/kg])</b><span>efektivní účinnost motoru</span></div>
+<div class="f"><b>c<sub>s</sub> [m/s] = Z [m] · n [min⁻¹] / 30</b><span>střední pístová rychlost</span></div>
+</div>
+<div class="fcard"><h3>Motor</h3>
+<div class="f"><b>V<sub>z</sub> = πD²/4 · Z · V = i · V<sub>z</sub></b><span>zdvihový objem válce a motoru (D vrtání, Z zdvih, i válců)</span></div>
+<div class="f"><b>ε = (V<sub>z</sub> + V<sub>k</sub>) / V<sub>k</sub></b><span>kompresní poměr; zážehové 8–13, vznětové 14–22</span></div>
+<div class="f"><b>P<sub>e</sub> = M<sub>t</sub> · ω = M<sub>t</sub> · 2πn</b><span>efektivní výkon (n v s⁻¹)</span></div>
+<div class="f"><b>η<sub>m</sub> = p<sub>e</sub> / p<sub>i</sub> = P<sub>e</sub> / P<sub>i</sub></b><span>mechanická účinnost motoru (indikovaný → efektivní)</span></div>
+<div class="f"><b>η<sub>t</sub> = 1 − 1/ε<sup>κ−1</sup></b><span>tepelná účinnost Ottova oběhu, κ = 1,4</span></div>
+<div class="f"><b>P<sub>L</sub> = P<sub>e</sub> / V · m<sub>P</sub> = m / P<sub>e</sub></b><span>litrový výkon [kW/dm³], měrná hmotnost [kg/kW]</span></div>
+</div>
+<div class="fcard"><h3>Charakteristika motoru</h3>
+<div class="f"><b>μ<sub>M</sub> = (M<sub>max</sub> − M<sub>jm</sub>) / M<sub>jm</sub> · 100 %</b><span>převýšení točivého momentu; traktory asi 25–45 %</span></div>
+<div class="f"><b>e<sub>n</sub> = n<sub>jm</sub> / n<sub>Mmax</sub></b><span>pružnost (převýšení) otáček</span></div>
+<div class="f"><b>e = (M<sub>max</sub>/M<sub>jm</sub>) · (n<sub>jm</sub>/n<sub>Mmax</sub>)</b><span>součinitel přizpůsobivosti motoru</span></div>
+<div class="f"><b>δ<sub>r</sub> = (n<sub>max</sub> − n<sub>jm</sub>) / n<sub>jm</sub></b><span>nerovnoměrnost (stupeň) regulace, asi 6–12 %</span></div>
+</div>
+<div class="fcard"><h3>Jízdní odpory a hnací síla</h3>
+<div class="f"><b>F<sub>h</sub> = M<sub>e</sub> · i<sub>c</sub> · η<sub>m</sub> / r<sub>d</sub></b><span>hnací síla na obvodu kol (i<sub>c</sub> celkový převod)</span></div>
+<div class="f"><b>F<sub>f</sub> = f · G · cos α · F<sub>s</sub> = G · sin α</b><span>valivý odpor a odpor stoupání</span></div>
+<div class="f"><b>F<sub>v</sub> = ½ · ρ · c<sub>x</sub> · S · v²</b><span>odpor vzduchu, ρ ≈ 1,2 kg/m³, v v m/s</span></div>
+<div class="f"><b>F<sub>a</sub> = δ · m · a</b><span>odpor zrychlení, δ součinitel rotačních hmot (1,05–1,5)</span></div>
+<div class="f"><b>F<sub>h</sub> = F<sub>f</sub> + F<sub>s</sub> + F<sub>v</sub> + F<sub>a</sub> + F<sub>t</sub></b><span>silová bilance vozidla (F<sub>t</sub> tah na háku)</span></div>
+</div>
+<div class="fcard"><h3>Adheze, prokluz, účinnosti</h3>
+<div class="f"><b>F<sub>h</sub> ≤ φ · G<sub>h</sub></b><span>hnací síla je omezená adhezí; G<sub>h</sub> adhezní tíha (na hnaných kolech)</span></div>
+<div class="f"><b>κ = F<sub>t</sub> / G</b><span>tahový součinitel; u 4K4 κ = μ − f, obecně κ = λ·μ − f</span></div>
+<div class="f"><b>δ = (v<sub>t</sub> − v) / v<sub>t</sub> = 1 − v/v<sub>t</sub></b><span>prokluz; v<sub>t</sub> teoretická rychlost z otáček kol</span></div>
+<div class="f"><b>η<sub>δ</sub> = 1 − δ · η<sub>f</sub> = F<sub>t</sub> / (F<sub>t</sub> + F<sub>f</sub>)</b><span>prokluzová a valivá účinnost</span></div>
+<div class="f"><b>η<sub>T</sub> = P<sub>t</sub> / P<sub>e</sub> = η<sub>m</sub> · η<sub>δ</sub> · η<sub>f</sub></b><span>tahová účinnost traktoru</span></div>
+</div>
+<div class="fcard"><h3>Traktor: nápravy, svah, těžiště</h3>
+<div class="f"><b>Z<sub>p</sub> = (G·a − F<sub>t</sub>·h<sub>t</sub> − G<sub>n</sub>·c) / L</b><span>přední náprava; a těžiště a c nářadí měřeno od zadní nápravy</span></div>
+<div class="f"><b>Z<sub>p</sub> ≥ 0,2 · G</b><span>podmínka řiditelnosti (přední závaží)</span></div>
+<div class="f"><b>tg α<sub>pod</sub> = a/h · tg β = B / (2h)</b><span>statické meze překlopení dozadu a do boku (B rozchod)</span></div>
+<div class="f"><b>tg α<sub>smyk</sub> = φ</b><span>mez sesuvu (smyku) po svahu</span></div>
+<div class="f"><b>a = Z<sub>p</sub> · L / G · h = r + L · ΔZ / (G · tg α)</b><span>těžiště vážením: vodorovně a po zvednutí jedné nápravy</span></div>
+<div class="f"><b>q = Z / S · q<sub>pás</sub> = G / (2·b·l)</b><span>kontaktní měrný tlak kola a pásu</span></div>
+</div>
+<div class="fcard"><h3>Hluk a vibrace</h3>
+<div class="f"><b>L = 20 · log(p / p<sub>0</sub>)</b><span>hladina akustického tlaku, p<sub>0</sub> = 20 µPa</span></div>
+<div class="f"><b>L = 10 · log Σ 10<sup>L<sub>i</sub>/10</sup></b><span>sčítání hladin; dva stejné zdroje dají +3 dB</span></div>
+<div class="f"><b>A(8) = a<sub>w</sub> · √(T / 8 h)</b><span>denní expozice vibracím přepočtená na 8 hodin</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="hodnoty"><div class="wrap">
+<h2>Typické hodnoty do kapsy</h2>
+<p class="intro">U zkoušky se často ptají „kolik zhruba“. Jsou to orientační rozsahy z běžné literatury. Přesná čísla z přednášek mají přednost.</p>
+<div class="cols"><div>
+<table class="stack"><thead><tr><th>Povrch</th><th>Adheze φ</th><th>Valivý odpor f (kola traktoru)</th></tr></thead><tbody>
+<tr><td>beton, asfalt (suchý)</td><td>0,8–1,0</td><td>0,02–0,03</td></tr>
+<tr><td>polní cesta</td><td>0,6–0,8</td><td>0,04–0,06</td></tr>
+<tr><td>strniště, louka</td><td>0,6–0,8</td><td>0,06–0,10</td></tr>
+<tr><td>orná půda ulehlá</td><td>0,5–0,6</td><td>0,08–0,12</td></tr>
+<tr><td>čerstvá orba, kypřená půda</td><td>0,4–0,5</td><td>0,12–0,20</td></tr>
+<tr><td>mokrá jílovitá půda, písek</td><td>0,2–0,4</td><td>0,15–0,30</td></tr>
+</tbody></table>
+<p class="small mut">Pásy mají na poli vyšší adhezi (asi 0,7–0,9) a menší prokluz. Pneumatiky nákladních automobilů mají na silnici f ≈ 0,006–0,01.</p>
+</div>
+<div class="side">
+<table class="stack"><thead><tr><th>Veličina</th><th>Typicky</th></tr></thead><tbody>
+<tr><td>optimální prokluz kol na poli</td><td>8–15 %</td></tr>
+<tr><td>tahová účinnost kolového traktoru na poli</td><td>0,55–0,70</td></tr>
+<tr><td>mechanická účinnost převodů traktoru</td><td>0,85–0,92</td></tr>
+<tr><td>měrná spotřeba moderního dieselu</td><td>195–230 g/kWh</td></tr>
+<tr><td>efektivní účinnost dieselu / benzinového motoru</td><td>0,38–0,45 / 0,30–0,38</td></tr>
+<tr><td>H<sub>u</sub> nafty / benzinu</td><td>42,5 / 43 MJ/kg</td></tr>
+<tr><td>λ zážehového / vznětového motoru</td><td>≈ 1 / 1,3–2 (při volnoběhu víc)</td></tr>
+<tr><td>převýšení momentu traktorového motoru</td><td>25–45 %</td></tr>
+<tr><td>hluk v kabině moderního traktoru</td><td>70–75 dB(A)</td></tr>
+<tr><td>rozložení hmotnosti 4K4 (přední : zadní)</td><td>asi 40 : 60</td></tr>
+</tbody></table>
+</div></div>
+</div></section>
+
+<section class="band alt" id="t1"><div class="wrap">
+<div class="th"><span class="no">1</span><div><h2>Koncepce v konstrukci mobilních energetických prostředků</h2><p class="dot">Traktory, nosiče nářadí, nákladní automobily · dotace 2/2</p></div></div>
+<p class="core">Mobilní energetický prostředek (MEP) nese vlastní zdroj energie, obvykle vznětový motor, a předává ji nářadí tahem na háku, vývodovým hřídelem, hydraulikou nebo elektricky. Koncepce určuje, jak je stroj uspořádaný: nosná konstrukce, pohon náprav, rozložení hmotnosti a umístění kabiny a nářadí.</p>
+<div class="cols"><div>
+<h3>Co je MEP a jak předává energii</h3>
+<ul>
+<li><b>Patří sem:</b> kolové a pásové traktory (univerzální, systémové, kloubové, úzkorozchodé sadovnické a vinicové, horské), nosiče nářadí, teleskopické manipulátory, nákladní automobily a tahače a samojízdné stroje (sklízecí mlátičky, řezačky, postřikovače).</li>
+<li><b>Výstupy energie:</b>
+<ul>
+<li><b>tah na háku</b> pro tažené a nesené nářadí (pluh, podmítač, přívěs);</li>
+<li><b>vývodový hřídel (PTO)</b> s normalizovanými otáčkami 540 a 1 000 min⁻¹ a ekonomickými režimy 540E a 1000E (stejné otáčky PTO při nižších otáčkách motoru); vzadu i vpředu;</li>
+<li><b>hydraulika:</b> tříbodový závěs a vnější okruhy, dnes s Load-Sensing;</li>
+<li><b>elektrika:</b> řízení nářadí přes ISOBUS a u nových strojů i elektrický pohon nářadí.</li>
+</ul></li>
+</ul>
+<h3>Nosná konstrukce traktoru</h3>
+<ul>
+<li><b>Rámová:</b> samostatný rám nese motor, převodovku a nápravy. Je tuhá a dobře se na ni montuje nářadí. Velké kloubové traktory, nosiče nářadí, starší konstrukce.</li>
+<li><b>Bezrámová (bloková):</b> skříně motoru, spojky, převodovky a zadní nápravy jsou sešroubované do jednoho nosného bloku. Je lehká a levná, ale celé zatížení nesou skříně a motor. Malé a střední traktory.</li>
+<li><b>Polorámová:</b> zadní část tvoří nosný blok převodovky a zadní nápravy, vpředu je polorám (vana nebo podélníky), který nese přední nápravu, přední závěs a závaží a odlehčí blok motoru. Dnes nejčastější u středních a velkých traktorů.</li>
+</ul>
+<h3>Pohon náprav a rozložení hmotnosti</h3>
+<table class="stack"><thead><tr><th>Koncepce</th><th>Kola</th><th>Přední : zadní</th><th>Použití</th></tr></thead><tbody>
+<tr><td>4K2</td><td>velká zadní hnací, malá přední řízená</td><td>asi 30 : 70</td><td>malé a starší traktory, komunál</td></tr>
+<tr><td>4K4 s menšími předními koly</td><td>přední náprava připojitelná, s předstihem</td><td>asi 40 : 60</td><td>dnes nejrozšířenější univerzální traktor</td></tr>
+<tr><td>4K4 se stejnými koly</td><td>kloubové řízení nebo řízení všech kol</td><td>asi 55–60 : 40–45 bez nářadí</td><td>velké tahové traktory, systémové traktory</td></tr>
+<tr><td>pásový</td><td>ocelové nebo gumové pásy, dva nebo čtyři</td><td>dáno polohou těžiště nad pásy</td><td>těžká tahová práce, malé zhutnění</td></tr>
+</tbody></table>
+<ul>
+<li>Označení <b>4K2</b> znamená 4 kola, z toho 2 hnaná. U automobilů se píše 4×2, 6×4 (6 kol, 4 hnaná), 8×4.</li>
+<li>Rozložení hmotnosti se volí tak, aby <b>při práci</b> (s tahem a neseným nářadím) zatížení obou náprav odpovídalo jejich adhezi. Tah na háku přitěžuje zadní nápravu, proto mají tahové traktory bez nářadí víc hmotnosti vpředu.</li>
+<li><b>Hlavní rozměry a parametry:</b> rozvor, rozchod (nastavitelný kvůli řádkům), světlost, poloměr otáčení, provozní a maximální přípustná hmotnost, poměr hmotnost/výkon asi 40–60 kg/kW. Lehký traktor se hodí na práci s PTO a dopravu, těžký nebo dovážený na tah.</li>
+<li><b>Kabina</b> bývá nad zadní nápravou. Systémové traktory ji mají uprostřed a místo pro nářadí vpředu, vzadu i nahoře, nosiče nářadí vpředu kvůli výhledu. Reverzační stanoviště umožní jezdit „pozpátku“ s nářadím vepředu.</li>
+</ul>
+<h3>Koncepce nákladních automobilů</h3>
+<ul>
+<li><b>Kapotová kabina</b> (motor před kabinou): dobrý přístup k motoru, pohodlí, pasivní bezpečnost. Terénní a stavební vozy.</li>
+<li><b>Kabina nad motorem</b> (bez kapoty): kratší vozidlo, a tak víc místa pro náklad při omezené délce soupravy. V Evropě převládá.</li>
+<li><b>Žebřinový rám</b> z podélníků a příček nese nástavbu: valník, sklápěč, skříň, cisternu, nosič kontejnerů. <b>Tahač návěsu</b> má točnici, <b>nosič nástavby</b> závěs pro přívěs.</li>
+<li><b>Pohon:</b> 4×2 silniční, 6×2 s vlečenou nebo zvedací nápravou, 6×4 a 8×4 stavební, 6×6 terénní s rozvodovkou, redukcí a uzávěrkami. Pneumatické odpružení náprav vyrovnává výšku a šetří náklad i silnici.</li>
+<li><b>Limity v EU:</b> souprava nejvýš 40 t (v kombinované dopravě 44 t), jednotlivá náprava 10 t, hnací náprava 11,5 t, šířka 2,55 m, výška 4 m, délka návěsové soupravy 16,5 m a přívěsové 18,75 m.</li>
+</ul>
+<h3>Trendy</h3>
+<ul>
+<li>Plynulé převodovky a management motoru a převodovky, elektronika (ISOBUS, telemetrie, autopilot GNSS), ochrana půdy (pásy, nízký tlak a centrální huštění, řízené pojezdové stopy), emisní stupeň V s DPF a SCR, alternativní paliva (biometan, HVO), elektrické a hybridní pohony malých strojů, autonomní stroje a roboti.</li>
+</ul>
+</div>
+<div class="side">
+<figure class="box">
+<h3>Tři koncepce traktoru</h3>
+<svg viewBox="0 0 420 330" role="img" aria-label="Tři koncepce traktoru: 4K2 s rozložením 30 ku 70, 4K4 s menšími předními koly 40 ku 60, kloubový 4K4 se stejnými koly 55 ku 45">
+<g class="sk">
+<rect x="70" y="42" width="44" height="46" rx="4"/><path d="M114 70H210V88H96"/><circle cx="92" cy="80" r="26" class="fi"/><circle cx="196" cy="94" r="14" class="fi"/>
+<rect x="70" y="142" width="44" height="46" rx="4"/><path d="M114 170H214V188H96"/><circle cx="92" cy="180" r="26" class="fi"/><circle cx="196" cy="190" r="18" class="fi"/>
+<rect x="84" y="244" width="44" height="40" rx="4"/><path d="M128 266H222V284H72V270"/><circle cx="96" cy="290" r="22" class="fi"/><circle cx="196" cy="290" r="22" class="fi"/><circle cx="146" cy="282" r="4"/>
+</g>
+<g class="tx">
+<text x="250" y="60" font-weight="700">4K2</text><text x="250" y="78">přední : zadní ≈ 30 : 70</text><text x="250" y="96" class="txs">pohání se jen zadní náprava</text>
+<text x="250" y="160" font-weight="700">4K4, menší přední kola</text><text x="250" y="178">≈ 40 : 60</text><text x="250" y="196" class="txs">připojitelná přední náprava</text>
+<text x="250" y="262" font-weight="700">4K4 kloubový</text><text x="250" y="280">≈ 55 : 45 bez nářadí</text><text x="250" y="298" class="txs">stejná kola, řízení zlomením</text>
+</g>
+<path class="sm" d="M10 120H410M10 222H410"/>
+</svg>
+<figcaption>Rozložení hmotnosti stojícího traktoru bez nářadí. Při tahu se zatížení přesouvá dozadu, proto mají tahové stroje víc hmotnosti vpředu.</figcaption>
+</figure>
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>definice MEP a výstupy energie (hák, PTO, hydraulika, elektrika)</li><li>rozdělení traktorů</li><li>nosná konstrukce: rámová, bezrámová, polorámová</li><li>pohon náprav, označení 4K2 a 4K4, rozložení hmotnosti</li><li>nákladní automobily: kabina, rám, pohon, limity</li><li>trendy</li></ol>
+<p class="trap"><b>Chyták:</b> 4K4 neznamená čtyři stejná kola. Běžný univerzální traktor 4K4 má menší přední kola, připojitelný pohon přední nápravy a kinematický předstih (okruh 10).</p></div>
+</div></div>
+</div></section>
+
+<section class="band" id="t2"><div class="wrap">
+<div class="th"><span class="no">2</span><div><h2>Rozdělení spalovacích motorů</h2><p class="dot">Kritéria, pracovní oběhy, zážehový a vznětový motor · dotace 2/2</p></div></div>
+<p class="core">Spalovací motor mění chemickou energii paliva v teplo a teplo v mechanickou práci. Pístové motory se dělí hlavně podle zapálení směsi (zážehové a vznětové) a podle pracovního oběhu (čtyřdobé a dvoudobé), dále podle tvorby směsi, plnění, chlazení a uspořádání válců. Traktory a nákladní auta mají téměř výhradně čtyřdobé přeplňované vznětové motory s přímým vstřikem.</p>
+<div class="cols"><div>
+<h3>Kritéria rozdělení</h3>
+<table class="stack"><thead><tr><th>Podle čeho</th><th>Druhy</th></tr></thead><tbody>
+<tr><td>Kde hoří palivo</td><td>s vnitřním spalováním (pístové, Wankelův, spalovací turbína), s vnějším spalováním (Stirlingův, parní)</td></tr>
+<tr><td>Zapálení směsi</td><td><b>zážehové</b> (jiskrou svíčky), <b>vznětové</b> (samovznícením paliva vstříknutého do horkého stlačeného vzduchu)</td></tr>
+<tr><td>Pracovní oběh</td><td><b>čtyřdobé</b> (oběh za 2 otáčky klikového hřídele), <b>dvoudobé</b> (za 1 otáčku, s výplachem; pily, malé motory, velké lodní diesely)</td></tr>
+<tr><td>Tvorba směsi</td><td>vnější (karburátor, vstřik do sacího potrubí), vnitřní (přímý vstřik do válce; vznětové vždy)</td></tr>
+<tr><td>Spalovací prostor vznětového</td><td><b>nedělený</b> s přímým vstřikem do prohlubně v pístu (o 10–15 % nižší spotřeba, dnes standard), <b>dělený</b> komůrkový nebo vírový (tišší, ale vyšší spotřeba a horší start)</td></tr>
+<tr><td>Plnění</td><td>atmosférické (nasávací), přeplňované turbodmychadlem nebo mechanickým dmychadlem, s mezichladičem</td></tr>
+<tr><td>Chlazení</td><td>kapalinou, vzduchem</td></tr>
+<tr><td>Uspořádání válců</td><td>řadové (traktory, 3–6 válců), V, ploché (boxer), hvězdicové</td></tr>
+<tr><td>Rozvod</td><td>OHV (vačkový hřídel v bloku, zdvihátka a vahadla), OHC a DOHC (vačka v hlavě); 2 nebo 4 ventily na válec</td></tr>
+<tr><td>Otáčky</td><td>pomaloběžné (lodní, stacionární), rychloběžné (traktory jmenovitě 1 900–2 300 min⁻¹, osobní auta až 6 000 a víc)</td></tr>
+<tr><td>Palivo</td><td>benzin, nafta, plyn (LPG, CNG, biometan), alkoholy, vodík; dvoupalivové (dual-fuel)</td></tr>
+<tr><td>Použití</td><td>vozidlové, traktorové, stacionární, lodní, letecké</td></tr>
+</tbody></table>
+<h3>Teoretické pracovní oběhy</h3>
+<div class="mini">
+<figure><b>Ottův (zážehový)</b><svg viewBox="0 0 200 150" role="img" aria-label="Ottův oběh v p–V diagramu: teplo se přivádí při stálém objemu"><path class="sk" d="M28 132H196M28 132V8"/><path class="sr" d="M180 116C120 114 70 102 46 62L46 18C70 62 120 96 180 100Z"/><g class="txs"><text x="184" y="146">V</text><text x="8" y="16">p</text><text x="182" y="126">1</text><text x="36" y="70">2</text><text x="36" y="22">3</text><text x="182" y="96">4</text></g></svg><span class="small mut">teplo dodané při V = konst.</span></figure>
+<figure><b>Dieselův (rovnotlaký)</b><svg viewBox="0 0 200 150" role="img" aria-label="Dieselův oběh v p–V diagramu: teplo se přivádí při stálém tlaku"><path class="sk" d="M28 132H196M28 132V8"/><path class="sr" d="M180 116C120 114 70 102 46 40L84 40C110 84 148 100 180 104Z"/><g class="txs"><text x="184" y="146">V</text><text x="8" y="16">p</text><text x="182" y="126">1</text><text x="36" y="44">2</text><text x="84" y="34">3</text><text x="182" y="100">4</text></g></svg><span class="small mut">teplo dodané při p = konst.</span></figure>
+<figure><b>Sabathého (smíšený)</b><svg viewBox="0 0 200 150" role="img" aria-label="Sabathého oběh: teplo se přivádí nejprve při stálém objemu, pak při stálém tlaku"><path class="sk" d="M28 132H196M28 132V8"/><path class="sr" d="M180 116C120 114 70 102 46 52L46 26L66 26C100 76 142 98 180 102Z"/><g class="txs"><text x="184" y="146">V</text><text x="8" y="16">p</text><text x="182" y="126">1</text><text x="36" y="56">2</text><text x="66" y="20">3</text><text x="182" y="98">4</text></g></svg><span class="small mut">nejblíž skutečnému dieselu</span></figure>
+</div>
+<ul>
+<li><b>Ottův oběh:</b> adiabatická komprese 1–2, přívod tepla při stálém objemu 2–3, adiabatická expanze 3–4, odvod tepla 4–1. Tepelná účinnost η<sub>t</sub> = 1 − 1/ε<sup>κ−1</sup> roste s kompresním poměrem. Ten u zážehového motoru omezuje klepání.</li>
+<li><b>Dieselův oběh</b> přivádí teplo při stálém tlaku. Při stejném ε má nižší účinnost než Ottův. Vznětový motor je přesto účinnější, protože pracuje s mnohem vyšším ε (14–22) a s přebytkem vzduchu.</li>
+<li><b>Sabathého (smíšený) oběh</b> přivádí část tepla při stálém objemu a část při stálém tlaku. Nejlépe popisuje rychloběžný vznětový motor.</li>
+<li><b>Skutečný oběh</b> (indikátorový diagram) má ztráty: nedokonalé spalování, přestup tepla do stěn, výměnu náplně (smyčka sání a výfuku), netěsnosti. Proto se otvírá výfukový ventil před dolní úvratí, sací a výfukový ventil se kolem horní úvrati překrývají a palivo se zapaluje nebo vstřikuje s předstihem.</li>
+</ul>
+<h3>Čtyřdobý vznětový motor</h3>
+<ol class="steps"><li>sání čistého vzduchu</li><li>komprese na 3–5 MPa a 600–900 °C</li><li>vstřik, vznícení, expanze</li><li>výfuk</li></ol>
+<h3>Zážehový a vznětový motor</h3>
+<table class="stack"><thead><tr><th></th><th>Zážehový</th><th>Vznětový</th></tr></thead><tbody>
+<tr><td>Zapálení</td><td>jiskra</td><td>samovznícení</td></tr>
+<tr><td>Směs</td><td>homogenní, λ ≈ 1</td><td>heterogenní, λ 1,3–2 při plném zatížení</td></tr>
+<tr><td>Regulace výkonu</td><td><b>kvantitativní</b>: škrticí klapka mění množství směsi</td><td><b>kvalitativní</b>: mění se dávka paliva, vzduchu je pořád plno</td></tr>
+<tr><td>Kompresní poměr</td><td>8–13</td><td>14–22</td></tr>
+<tr><td>Efektivní účinnost</td><td>0,30–0,38</td><td>0,38–0,45</td></tr>
+<tr><td>Hlavní emise</td><td>CO, HC, NO<sub>x</sub> → třícestný katalyzátor</td><td>NO<sub>x</sub> a částice → SCR a DPF</td></tr>
+<tr><td>Vlastnosti</td><td>lehčí, levnější, vyšší otáčky, tišší</td><td>těžší a pevnější, velký moment v nízkých otáčkách, nižší spotřeba, dlouhá životnost</td></tr>
+</tbody></table>
+</div>
+<div class="side">
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>definice spalovacího motoru</li><li>kritéria rozdělení (tabulka)</li><li>Ottův, Dieselův a Sabathého oběh v p–V diagramu</li><li>η<sub>t</sub> a kompresní poměr</li><li>čtyři doby vznětového motoru</li><li>zážehový × vznětový, co je v traktoru a proč</li></ol>
+<p class="trap"><b>Chyták:</b> Vznětový motor nemá škrticí klapku. Výkon reguluje dávkou paliva (kvalitativně), a proto má i při malém zatížení přebytek vzduchu a dobrou účinnost. A při stejném ε je Ottův oběh účinnější než Dieselův; diesel vyhrává jen vyšším ε.</p></div>
+</div></div>
+</div></section>
+
+<section class="band alt" id="t3"><div class="wrap">
+<div class="th"><span class="no">3</span><div><h2>Technické parametry spalovacích motorů</h2><p class="dot">Geometrické, výkonové a hospodárnostní · dotace 2/2</p></div></div>
+<p class="core">Parametry popisují velikost motoru (vrtání, zdvih, zdvihový objem, kompresní poměr), jeho výkon a moment, účinnost a spotřebu. Všechno spojuje střední efektivní tlak: výkon je úměrný p<sub>e</sub>, zdvihovému objemu a otáčkám.</p>
+<div class="cols"><div>
+<h3>Geometrické parametry</h3>
+<ul>
+<li><b>Vrtání D a zdvih Z.</b> Poměr Z/D nad 1 je dlouhozdvihový motor (traktory asi 1,1–1,25, velký moment), pod 1 krátkozdvihový (vysoké otáčky).</li>
+<li><b>Zdvihový objem</b> válce V<sub>z</sub> = πD²/4·Z, motoru V = i·V<sub>z</sub>. Kompresní (spalovací) objem V<sub>k</sub> je nad pístem v horní úvrati.</li>
+<li><b>Kompresní poměr</b> ε = (V<sub>z</sub> + V<sub>k</sub>)/V<sub>k</sub>: zážehové 8–13, vznětové 14–22.</li>
+<li><b>Střední pístová rychlost</b> c<sub>s</sub> = Z·n/30. U rychloběžných motorů asi 8–15 m/s, u traktorů 9–11 m/s. Omezuje otáčky kvůli opotřebení a setrvačným silám.</li>
+</ul>
+<h3>Výkonové parametry</h3>
+<ul>
+<li><b>Efektivní výkon P<sub>e</sub></b> je na klikovém hřídeli, <b>indikovaný P<sub>i</sub></b> se počítá z indikátorového diagramu (práce plynů na píst). Rozdíl jsou mechanické ztráty (tření, pohon příslušenství, výměna náplně): η<sub>m</sub> = P<sub>e</sub>/P<sub>i</sub> ≈ 0,75–0,90.</li>
+<li><b>Točivý moment</b> M<sub>t</sub> a výkon P = M<sub>t</sub>·ω, v praxi P [kW] = M·n/9 550.</li>
+<li><b>Jmenovitý výkon</b> je při jmenovitých otáčkách, které určí výrobce. <b>Maximální výkon</b> mají moderní traktorové motory často při nižších otáčkách (rozsah stálého výkonu, okruh 5). Někteří výrobci přidávají „boost“ pro práci s PTO a dopravu.</li>
+<li>Výkon se měří podle různých předpisů (EHK R 120, ISO 14396, SAE J1349). Liší se tím, co motor při měření pohání (ventilátor, alternátor), a tak čísla podle různých norem nejdou srovnávat 1 : 1.</li>
+<li><b>Střední efektivní tlak p<sub>e</sub></b> je myšlený stálý tlak, který by během jednoho zdvihu vykonal stejnou práci jako skutečný oběh na hřídeli. U čtyřdobého motoru P [kW] = p<sub>e</sub> [MPa]·V [dm³]·n [min⁻¹]/120. Atmosférický diesel asi 0,7–0,9 MPa, přeplňovaný 1,5–2,5 MPa. Ukazuje, jak dobře motor využívá svůj objem.</li>
+<li><b>Litrový výkon</b> P<sub>L</sub> = P<sub>e</sub>/V: traktorové diesely asi 25–35 kW/dm³, přeplňované benzinové motory aut 70–100 kW/dm³. <b>Měrná hmotnost</b> motoru v kg/kW.</li>
+</ul>
+<h3>Hospodárnost</h3>
+<ul>
+<li><b>Hodinová spotřeba</b> M<sub>p</sub> v kg/h nebo l/h. <b>Měrná spotřeba</b> m<sub>pe</sub> = M<sub>p</sub>/P<sub>e</sub> v g/kWh: moderní diesel 195–230 g/kWh, nejnižší při středních otáčkách a vysokém zatížení.</li>
+<li><b>Efektivní účinnost</b> η<sub>e</sub> = P<sub>e</sub>/(M<sub>p</sub>·H<sub>u</sub>) = 3 600/(m<sub>pe</sub>·H<sub>u</sub>) s m<sub>pe</sub> v g/kWh a H<sub>u</sub> v MJ/kg. Při 215 g/kWh a 42,5 MJ/kg vychází 0,39.</li>
+<li><b>Plnicí (objemová) účinnost</b> η<sub>v</sub> je skutečná náplň válce děleno teoretickou. Atmosférický motor 0,8–0,9, přeplňovaný přes 1.</li>
+<li><b>Spotřeba oleje</b> v g/kWh nebo v % spotřeby paliva, dnes desetiny procenta.</li>
+</ul>
+<h3>Parametry důležité pro traktor</h3>
+<ul>
+<li>převýšení točivého momentu a pružnost otáček (okruh 5), jmenovité otáčky a otáčky pro normalizované otáčky PTO, nízká měrná spotřeba v pracovní oblasti, životnost (motohodiny), emisní stupeň, hmotnost a rozměry, hlučnost.</li>
+</ul>
+</div>
+<div class="side">
+<div class="box"><h3>Kam jde energie paliva</h3>
+<p class="small mut">Orientační tepelná bilance vznětového motoru při plném zatížení.</p>
+<div class="bars">
+<div><div class="lbl">Užitečná práce na hřídeli: asi 40 %</div><div class="trk"><i class="u" style="width:40%"></i></div></div>
+<div><div class="lbl">Teplo ve výfukových plynech: asi 30 %</div><div class="trk"><i class="z" style="width:30%"></i></div></div>
+<div><div class="lbl">Teplo do chlazení a oleje: asi 25 %</div><div class="trk"><i class="o" style="width:25%"></i></div></div>
+<div><div class="lbl">Sálání a ostatní: asi 5 %</div><div class="trk"><i class="gz" style="width:5%"></i></div></div>
+</div>
+<p class="small">Turbodmychadlo využije část tepla výfuku, a proto má přeplňovaný motor nižší měrnou spotřebu.</p></div>
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>geometrické: D, Z, Z/D, V<sub>z</sub>, V<sub>k</sub>, ε, c<sub>s</sub></li><li>výkonové: P<sub>e</sub>, P<sub>i</sub>, M<sub>t</sub>, jmenovitý × maximální výkon, normy</li><li>střední efektivní tlak a vzorec výkonu</li><li>litrový výkon, měrná hmotnost</li><li>spotřeba hodinová a měrná, η<sub>e</sub>, η<sub>m</sub>, η<sub>v</sub></li><li>co je důležité u traktoru</li></ol>
+<p class="trap"><b>Chyták:</b> Ve vzorci P = p<sub>e</sub>·V·n/120 je 120 proto, že čtyřdobý motor má pracovní zdvih jen jednou za dvě otáčky (60 s · 2). U dvoudobého by bylo 60.</p></div>
+</div></div>
+</div></section>
+
+<section class="band" id="t4"><div class="wrap">
+<div class="th"><span class="no">4</span><div><h2>Příslušenství spalovacích motorů</h2><p class="dot">Palivová, sací, výfuková, chladicí, mazací a elektrická soustava, regulátor · dotace 2/2</p></div></div>
+<p class="core">Příslušenství jsou soustavy, bez kterých motor nepracuje: palivová soustava, sání s přeplňováním, výfuk s úpravou spalin, chlazení, mazání, elektrická výbava se spouštěním a u vznětového motoru regulátor otáček.</p>
+<ol class="steps"><li>vzduchový čistič</li><li>kompresor turbodmychadla</li><li>mezichladič</li><li>sací potrubí a válec</li><li>turbína</li><li>DOC</li><li>DPF</li><li>SCR</li><li>výfuk</li></ol>
+<div class="cols"><div>
+<h3>Palivová soustava vznětového motoru</h3>
+<ul>
+<li><b>Nízkotlaká část:</b> nádrž, podávací čerpadlo, hrubý a jemný palivový čistič s odlučovačem vody, zpětné (přepadové) potrubí.</li>
+<li><b>Řadové vstřikovací čerpadlo:</b> každý válec má svůj pístový prvek. Dávku mění natočení pístku se šikmou řídicí hranou přes ozubenou tyč, kterou ovládá regulátor. Je robustní, starší traktory.</li>
+<li><b>Rotační (rozdělovací) čerpadlo:</b> jeden prvek dávkuje a rozděluje palivo do válců. Menší motory, pozdější verze s elektronickým řízením.</li>
+<li><b>Sdružené systémy:</b> čerpadlo-tryska (PDE) poháněné vačkou přímo v hlavě a čerpadlo-vedení-tryska (PLD). Vysoké tlaky, každý válec má vlastní vysokotlaký prvek.</li>
+<li><b>Common Rail:</b> vysokotlaké čerpadlo plní společný zásobník (rail) na 1 600–2 500 bar, a to nezávisle na otáčkách. Elektromagnetické nebo piezoelektrické vstřikovače otevírá řídicí jednotka. Umí několik vstřiků za cyklus (předvstřik, hlavní, dodatečný), takže motor je tišší a má nižší emise. Dnes standard.</li>
+<li><b>Zážehové motory:</b> vstřik do sacího potrubí (asi 3–5 bar) nebo přímo do válce (100–350 bar), zapalovací cívka a svíčka, lambda sonda.</li>
+</ul>
+<h3>Sání a přeplňování</h3>
+<ul>
+<li><b>Vzduchový čistič:</b> suchý papírový s předčističem (cyklon, odsávání prachu ejektorem z výfuku), bezpečnostní vložka a indikátor zanesení. Zanesený čistič zvýší spotřebu a kouřivost.</li>
+<li><b>Turbodmychadlo:</b> turbínu pohánějí výfukové plyny a na společném hřídeli roztáčí kompresor, který stlačí nasávaný vzduch. Plnicí tlak omezuje obtokový ventil (wastegate). Turbodmychadlo s natáčivými lopatkami (VGT) dá plnicí tlak už v nízkých otáčkách. Velké motory mají dvoustupňové přeplňování.</li>
+<li><b>Mezichladič</b> (vzduch–vzduch) ochladí stlačený vzduch. Studený vzduch je hustší, do válce se ho vejde víc a klesne i teplota spalování a NO<sub>x</sub>.</li>
+<li><b>Mechanické dmychadlo</b> pohání klikový hřídel. Reaguje okamžitě, ale bere výkon.</li>
+<li><b>Výhody přeplňování:</b> víc výkonu ze stejného objemu, nižší měrná spotřeba, menší pokles výkonu v nadmořské výšce. <b>Nevýhody:</b> prodleva odezvy (turbo-díra), tepelné a mechanické namáhání.</li>
+</ul>
+<h3>Výfuk a úprava spalin</h3>
+<ul><li>Výfukové potrubí, tlumič hluku a zařízení na snížení emisí: oxidační katalyzátor (DOC), filtr pevných částic (DPF), selektivní katalytická redukce (SCR) s AdBlue a recirkulace výfukových plynů (EGR). Podrobně v okruhu 8.</li></ul>
+<h3>Chladicí soustava</h3>
+<ul>
+<li><b>Kapalinová:</b> čerpadlo, termostat (drží asi 85–95 °C a při studeném motoru zavře cestu do chladiče), chladič, ventilátor (viskózní spojka, hydrostatický nebo reverzní pohon kvůli čištění), expanzní nádoba s přetlakovým uzávěrem (vyšší bod varu) a nemrznoucí směs.</li>
+<li><b>Vzduchová:</b> žebrované válce a hlavy, ventilátor a usměrňovací plechy. Lehčí a bez kapaliny, ale hlučnější a tepelně víc namáhaná.</li>
+<li>U traktoru je to celý <b>chladicí blok</b>: chladič kapaliny, mezichladič, chladič oleje převodovky a hydrauliky, kondenzátor klimatizace a chladič paliva.</li>
+</ul>
+<h3>Mazací soustava</h3>
+<ul>
+<li><b>Tlakové oběhové mazání</b> s mokrou skříní (olej ve vaně; traktory a auta), nebo se suchou skříní (olej v samostatné nádrži; stroje do svahu).</li>
+<li>Zubové olejové čerpadlo, pojistný (redukční) ventil, plnoprůtokový čistič oleje s obtokovým ventilem, chladič oleje. Olej maže ložiska klikového hřídele, ojnice, vačkový hřídel a turbodmychadlo, ostřikem chladí písty. Odvětrání klikové skříně vrací plyny do sání.</li>
+</ul>
+<h3>Elektrická výbava a spouštění</h3>
+<ul>
+<li>Akumulátor 12 V (traktory, auta) nebo 24 V (nákladní auta), alternátor a elektrický spouštěč.</li>
+<li><b>Studený start vznětového motoru:</b> žhavicí svíčky (u děleného prostoru nutné), ohřev nasávaného vzduchu (mřížka nebo plamenný ohřívač), síťový předehřívač chladicí kapaliny.</li>
+</ul>
+<h3>Regulátor otáček vznětového motoru</h3>
+<ul>
+<li>Bez regulátoru by se vznětový motor při odlehčení přetočil, protože dávka paliva při rostoucích otáčkách neklesá, a naprázdno by nedržel volnoběh.</li>
+<li><b>Dvourežimový (omezovací)</b> hlídá jen volnoběh a nejvyšší otáčky, mezi nimi řidič pedálem určuje přímo dávku. Automobily.</li>
+<li><b>Všerežimový</b> udrží jakékoli nastavené otáčky při změně zatížení. Traktory (ruční plyn pro práci s PTO).</li>
+<li><b>Mechanický odstředivý</b> regulátor (závaží proti pružině) má statismus asi 6–12 %. <b>Elektronický (EDC)</b> má snímač otáček, řídicí jednotku a akční člen. Umí izochronní regulaci (otáčky se při zatížení nemění), paměť otáček a spolupráci s převodovkou.</li>
+</ul>
+</div>
+<div class="side">
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>výčet soustav</li><li>palivová soustava: nízkotlaká část, řadové a rotační čerpadlo, PDE, Common Rail</li><li>sání, turbodmychadlo, mezichladič</li><li>výfuk a úprava spalin (odkaz na emise)</li><li>chlazení a mazání</li><li>elektrika, studený start, regulátor otáček</li></ol>
+<p class="trap"><b>Chyták:</b> Common Rail odděluje vytváření tlaku od vstřiku. Tlak v zásobníku nezávisí na otáčkách a dávku i okamžik vstřiku řídí elektronika. U řadového čerpadla tlak vstřiku s otáčkami roste.</p></div>
+</div></div>
+</div></section>
+
+<section class="band alt" id="t5"><div class="wrap">
+<div class="th"><span class="no">5</span><div><h2>Charakteristiky spalovacích motorů</h2><p class="dot">Otáčková, regulátorová, zatěžovací, úplná · dotace 2/2</p></div></div>
+<p class="core">Charakteristika je graf, který ukazuje, jak se výkon, moment a spotřeba mění s otáčkami nebo se zatížením. Nejdůležitější je vnější otáčková charakteristika s regulátorovou větví. Čte se z ní jmenovitý výkon, maximální moment, převýšení momentu a oblast nejnižší měrné spotřeby.</p>
+<div class="cols"><div>
+<h3>Druhy charakteristik</h3>
+<ul>
+<li><b>Vnější otáčková (rychlostní):</b> P<sub>e</sub>, M<sub>t</sub>, m<sub>pe</sub> a M<sub>p</sub> v závislosti na otáčkách při plné dodávce paliva. Při snížené dodávce vznikají <b>částečné</b> otáčkové charakteristiky.</li>
+<li><b>Regulátorová větev:</b> nad jmenovitými otáčkami ubírá všerežimový regulátor palivo. Moment i výkon strmě klesají až k nule při nejvyšších otáčkách naprázdno (asi o 6–12 % výš než jmenovité). Na této větvi traktor pracuje při práci s PTO a ručním plynem.</li>
+<li><b>Zatěžovací:</b> při stálých otáčkách v závislosti na zatížení (výkonu nebo p<sub>e</sub>). Ukazuje M<sub>p</sub>, m<sub>pe</sub>, teplotu výfuku a kouřivost. Nejnižší m<sub>pe</sub> bývá při 70–90 % zatížení.</li>
+<li><b>Úplná (mušlová):</b> v poli moment–otáčky jsou čáry stejné měrné spotřeby (tvarem připomínají mušle) a hyperboly stálého výkonu. Spojením míst s nejnižší spotřebou pro každý výkon vznikne ideální provozní čára. Podle ní řídí management motoru a převodovky motor tak, aby jel pomaleji s vyšším momentem.</li>
+<li><b>Regulační (seřizovací):</b> vliv předstihu vstřiku nebo zážehu, složení směsi a plnicího tlaku.</li>
+</ul>
+<h3>Co z vnější charakteristiky vyčíst</h3>
+<ul>
+<li>Jmenovitý výkon P<sub>jm</sub>, otáčky n<sub>jm</sub> a moment M<sub>jm</sub>.</li>
+<li>Maximální moment M<sub>max</sub> a otáčky n<sub>M</sub>. <b>Převýšení momentu</b> μ<sub>M</sub> = (M<sub>max</sub> − M<sub>jm</sub>)/M<sub>jm</sub>, u traktorů 25–45 %. <b>Pružnost otáček</b> n<sub>jm</sub>/n<sub>M</sub>. <b>Součinitel přizpůsobivosti</b> e = (M<sub>max</sub>/M<sub>jm</sub>)·(n<sub>jm</sub>/n<sub>M</sub>).</li>
+<li><b>Rozsah stálého výkonu:</b> moderní traktorový motor dává nejvyšší výkon při asi 1 800–2 000 min⁻¹, tedy pod jmenovitými otáčkami.</li>
+<li>Oblast nejnižší m<sub>pe</sub>, tedy kde je výhodné motor provozovat.</li>
+</ul>
+<h3>Proč traktor potřebuje velké převýšení momentu</h3>
+<ul>
+<li>Když se při orbě zvýší odpor, otáčky klesnou, ale moment roste. Motor „zabere“, nezhasne a není třeba hned řadit. Čím je převýšení větší, tím je motor pružnější a stabilnější a tím méně se řadí.</li>
+<li>Automobilový motor má převýšení menší a rozdíly řeší převodovka s mnoha stupni.</li>
+</ul>
+<h3>Jak se charakteristiky měří</h3>
+<ul>
+<li>Na motorové brzdě (dynamometru): hydraulické, vířivé nebo elektrické. Měří se moment, otáčky, spotřeba paliva (vážením nebo průtokoměrem), teploty, tlaky a kouřivost. Výsledky se přepočítávají na normální atmosférické podmínky.</li>
+<li>Traktor se měří přes vývodový hřídel dynamometrem připojeným na PTO. Výkon na PTO je asi o 8–12 % nižší než výkon motoru kvůli ztrátám v převodech.</li>
+</ul>
+</div>
+<div class="side">
+<figure class="box">
+<h3>Vnější otáčková charakteristika</h3>
+<svg viewBox="0 0 440 310" role="img" aria-label="Vnější otáčková charakteristika traktorového motoru: moment je nejvyšší při 1500 otáčkách, výkon nejvyšší kolem 1950 otáček, za jmenovitými 2200 otáčkami regulátorová větev klesá k nule při 2400 otáčkách; měrná spotřeba je nejnižší kolem 1400 otáček">
+<path class="sk" d="M50 190H425M50 190V14M50 290H425M50 290V212"/>
+<path class="sm dash" d="M202.4 20V290M354.7 20V290M398.2 20V290"/>
+<path class="sr" d="M93.5,62.5 104.4,56.0 115.3,50.3 126.2,45.2 137.1,40.7 147.9,37.0 158.8,33.9 169.7,31.6 180.6,29.9 191.5,28.8 202.4,28.5 213.2,28.7 224.1,29.4 235.0,30.5 245.9,32.0 256.8,33.9 267.6,36.3 278.5,39.1 289.4,42.4 300.3,46.1 311.2,50.2 322.1,54.7 332.9,59.7 343.8,65.1 354.7,71.0 365.6,100.8 376.5,130.5 387.4,160.2 398.2,190.0"/>
+<path class="sb" d="M93.5,123.2 104.4,116.4 115.3,109.5 126.2,102.8 137.1,96.2 147.9,89.9 158.8,83.8 169.7,78.0 180.6,72.6 191.5,67.7 202.4,63.2 213.2,59.1 224.1,55.4 235.0,52.2 245.9,49.3 256.8,47.0 267.6,45.2 278.5,43.9 289.4,43.2 300.3,43.0 311.2,43.6 322.1,44.8 332.9,46.8 343.8,49.5 354.7,52.9 365.6,84.9 376.5,118.4 387.4,153.4 398.2,190.0"/>
+<path class="sg" d="M93.5,263.4 104.4,266.9 115.3,269.9 126.2,272.5 137.1,274.6 147.9,276.2 158.8,277.4 169.7,278.1 180.6,278.3 191.5,278.2 202.4,277.9 213.2,277.3 224.1,276.5 235.0,275.4 245.9,274.1 256.8,272.6 267.6,270.9 278.5,268.9 289.4,266.7 300.3,264.2 311.2,261.5 322.1,258.6 332.9,255.5 343.8,252.1 354.7,248.5 365.6,237.5 376.5,214"/>
+<g class="tx">
+<text x="60" y="56" fill="var(--r)">M<tspan font-size="10" dy="3">t</tspan></text>
+<text x="60" y="118" fill="var(--b)">P<tspan font-size="10" dy="3">e</tspan></text>
+<text x="60" y="258" fill="var(--g)">m<tspan font-size="10" dy="3">pe</tspan></text>
+<text x="404" y="306" text-anchor="end">n [min⁻¹]</text>
+</g>
+<g class="txs" text-anchor="middle">
+<text x="202.4" y="203">1 500</text><text x="354.7" y="203">2 200</text><text x="398.2" y="203">2 400</text>
+<text x="202.4" y="14">M<tspan font-size="9" dy="2">max</tspan></text><text x="354.7" y="14">n<tspan font-size="9" dy="2">jm</tspan></text><text x="410" y="14">n<tspan font-size="9" dy="2">max</tspan></text>
+<text x="300" y="34">P<tspan font-size="9" dy="2">max</tspan></text>
+</g>
+<g class="txs"><text x="360" y="132" text-anchor="end">regulátorová větev →</text><text x="12" y="30">950</text><text x="12" y="74">700</text><text x="8" y="226">g/kWh</text></g>
+<path class="sm" d="M44 28.5H202M44 71H354"/>
+</svg>
+<figcaption>Motor s M<sub>jm</sub> = 700 N·m při 2 200 min⁻¹ a M<sub>max</sub> = 950 N·m při 1 500 min⁻¹: převýšení momentu 36 %. Nejvyšší výkon 173 kW je kolem 1 950 min⁻¹, tedy nad jmenovitými 161 kW. Zelená je měrná spotřeba, nejnižší kolem 1 400 min⁻¹.</figcaption>
+</figure>
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>co je charakteristika a k čemu je</li><li>vnější otáčková: nakreslit P, M, m<sub>pe</sub></li><li>regulátorová větev a všerežimový regulátor</li><li>převýšení momentu, pružnost, rozsah stálého výkonu</li><li>zatěžovací a úplná (mušlová) charakteristika</li><li>měření na brzdě a přes PTO</li></ol>
+<p class="trap"><b>Chyták:</b> Maximální moment je při nižších otáčkách než maximální výkon. Výkon totiž roste s momentem i s otáčkami, a tak roste ještě chvíli poté, co moment začne klesat.</p></div>
+</div></div>
+</div></section>
+
+<section class="band" id="t6"><div class="wrap">
+<div class="th"><span class="no">6</span><div><h2>Ústrojí pro přenos hnací síly, síly na kolech a terramechanika</h2><p class="dot">Spojky, převodovky, redukce, koncové převody, podvozky; hnací síla, záběr, odpory, silová bilance · dotace 2/2</p></div></div>
+<p class="core">Převodové ústrojí přenáší moment motoru na kola a mění ho tak, aby hnací síla a rychlost odpovídaly práci: spojka, převodovka s redukcí a reverzací, rozvodovka s diferenciálem, koncové převody a kola nebo pásy. Hnací síla na kolech je omezená motorem i adhezí a musí překonat odpory proti pohybu. Rovnováhu popisuje silová bilance vozidla.</p>
+<div class="cols"><div>
+<h3>Spojky</h3>
+<ul>
+<li><b>Úkol:</b> rozpojit motor od převodů, plynule spojit při rozjezdu a prokluzem ochránit převody při přetížení. Přenesený moment M<sub>s</sub> = μ·F·r<sub>s</sub>·z (z počet třecích ploch).</li>
+<li><b>Suchá třecí</b> jednokotoučová nebo dvoukotoučová. Traktor má často <b>dvojitou spojku</b>: jedna rozpojuje pojezd a druhá vývodový hřídel.</li>
+<li><b>Mokrá lamelová</b> běží v oleji a ovládá se hydraulicky. Je ve všech převodovkách řazených pod zatížením, v reverzaci, v pohonu PTO a přední nápravy a v uzávěrkách. Dlouho vydrží a spíná plynule.</li>
+<li><b>Hydrodynamická spojka a měnič momentu</b> v automatických převodovkách aut a v nakladačích.</li>
+</ul>
+<h3>Převodovky a redukce</h3>
+<ul>
+<li><b>Proč traktor potřebuje hodně stupňů:</b> motor pracuje jen v úzkém pásmu otáček, ale traktor jezdí od 0,5 km/h (plazivé rychlosti) po 40–60 km/h. Nejvíc stupňů je v pracovním pásmu 4–12 km/h.</li>
+<li><b>Mechanická se stálým záběrem</b> řazená zubovými spojkami nebo synchrony. <b>Skupinové (rozsahové) uspořádání:</b> počet stupňů je součin, například 4 stupně × 3 skupiny × 2 = 24.</li>
+<li><b>Řazení pod zatížením (powershift):</b> lamelové spojky přeřadí bez přerušení tahu. Částečný powershift má 2–6 stupňů v každém rozsahu, plný všechny. <b>Hydraulická reverzace</b> (power shuttle) mění směr bez spojky.</li>
+<li><b>Plynulé převodovky (CVT)</b> s dělením výkonu na mechanickou a hydrostatickou větev, hydrostatické převodovky (manipulátory, nosiče nářadí) a dieselelektrický pohon.</li>
+<li><b>Redukční převodovka</b> (plazivé rychlosti, terénní redukce aut) zvětší převod a moment pro pomalou práci.</li>
+<li><b>Rozvodovka</b> s kuželovým soukolím otočí tok výkonu o 90° a zredukuje otáčky. <b>Diferenciál</b> dovolí kolům v zatáčce různé otáčky, ale moment dělí rovným dílem. Když jedno kolo prokluzuje, klesne hnací síla i druhého, a proto je tu <b>uzávěrka diferenciálu</b>.</li>
+<li><b>Koncové převody:</b> čelní soukolí (vyšší světlost) nebo planetové v nábojích kol (velký převod v malém prostoru, odlehčí hřídele nápravy). Celkový převod i<sub>c</sub> = i<sub>př</sub>·i<sub>r</sub>·i<sub>k</sub>.</li>
+<li><b>Vývodový hřídel</b> závislý, nezávislý nebo pojezdový (otáčky úměrné pojezdu); 540 a 1 000 min⁻¹.</li>
+</ul>
+<h3>Podvozky</h3>
+<ul>
+<li><b>Nápravy:</b> zadní tuhá hnací, přední kyvná, často odpružená hydropneumaticky. Automobily mají tuhé nápravy s listovými nebo vzduchovými pery.</li>
+<li><b>Pneumatiky:</b> radiální (dnes standard, větší styčná plocha, nižší prokluz) a diagonální. Pneumatiky IF a VF snesou stejné zatížení při nižším tlaku. Centrální huštění mění tlak za jízdy: na poli nízký, na silnici vysoký.</li>
+<li><b>Pásy:</b> ocelové nebo gumové. Velká styčná plocha, malý měrný tlak, malý prokluz a vysoká tahová účinnost na poli.</li>
+<li><b>Řízení:</b> natáčením kol (Ackermannova geometrie), zlomením rámu (kloubové stroje), všemi koly, u pásů smykem (rozdílem rychlostí pásů).</li>
+</ul>
+<h3>Síly a reakce na kole</h3>
+<ul>
+<li><b>Poloměry kola:</b> statický r<sub>s</sub> (osa–zem při stání), dynamický r<sub>d</sub> (za jízdy, pro výpočet hnací síly) a valivý (kinematický) r<sub>v</sub> = v/ω (pro výpočet rychlosti; s prokluzem hnacího kola klesá).</li>
+<li><b>Hnací kolo:</b> moment M<sub>k</sub> vyvolá na obvodu hnací sílu F<sub>h</sub> = M<sub>k</sub>/r<sub>d</sub>. Půda na kolo působí tečnou reakcí dopředu a svislou reakcí Z, která je posunutá před osu o rameno e. To je valivý odpor: F<sub>f</sub> = Z·e/r<sub>d</sub>, tedy f = e/r<sub>d</sub>.</li>
+<li><b>Hnané kolo</b> nemá moment a musí ho tlačit síla rovná valivému odporu.</li>
+<li><b>Hnací síla motoru</b> F<sub>h</sub> = M<sub>e</sub>·i<sub>c</sub>·η<sub>m</sub>/r<sub>d</sub>. <b>Adhezní mez</b> F<sub>h</sub> ≤ φ·G<sub>h</sub>. Platí menší z obou hodnot.</li>
+<li><b>Součinitel záběru (adheze) φ</b> je největší hnací síla, kterou kolo přenese, dělená jeho svislým zatížením. Závisí na povrchu, pneumatice, tlaku huštění a prokluzu.</li>
+</ul>
+<h3>Odpory proti pohybu a silová bilance</h3>
+<ul>
+<li><b>Valivý</b> F<sub>f</sub> = f·G·cos α: deformace pneumatiky a půdy (tvoří se kolej).</li>
+<li><b>Stoupání</b> F<sub>s</sub> = G·sin α. Stoupání v procentech s = 100·tg α, pro malé úhly sin α ≈ tg α.</li>
+<li><b>Vzduchu</b> F<sub>v</sub> = ½ρ·c<sub>x</sub>·S·v². U traktoru je zanedbatelný, u nákladního auta při 80 km/h asi 1,6 kN.</li>
+<li><b>Zrychlení</b> F<sub>a</sub> = δ·m·a, kde δ zahrnuje rotační hmoty.</li>
+<li><b>Tah na háku</b> F<sub>t</sub> (odpor nářadí nebo přívěsu).</li>
+<li><b>Silová bilance:</b> F<sub>h</sub> = F<sub>f</sub> + F<sub>s</sub> + F<sub>v</sub> + F<sub>a</sub> + F<sub>t</sub>. U traktoru na poli převládá F<sub>t</sub> a F<sub>f</sub>. U naloženého nákladního auta převládá do kopce F<sub>s</sub> a na rovině F<sub>f</sub>. Odpor vzduchu roste s v² a převládá u osobních aut při vyšších rychlostech.</li>
+</ul>
+<h3>Terramechanika</h3>
+<ul>
+<li>Zkoumá, jak spolu pracuje kolo nebo pás a půda. Svislé zatížení půdu stlačí a vznikne kolej: to je valivý odpor a zhutnění.</li>
+<li>Tečná síla vyvolá v půdě smykové napětí. Podle Coulombova zákona τ = c + σ·tg φ<sub>0</sub> (c soudržnost, φ<sub>0</sub> úhel vnitřního tření) je největší tah <b>F<sub>h,max</sub> = S·c + Z·tg φ<sub>0</sub></b>. Na soudržné (jílovité) půdě tedy pomáhá velká styčná plocha S, na sypké (písčité, c ≈ 0) jen svislé zatížení.</li>
+<li>Smykové napětí v půdě se vybudí jen deformací, a tak hnací kolo vždy trochu prokluzuje. Odtud křivka tah–prokluz (okruh 10).</li>
+<li>Únosnost půdy se měří penetrometrem (kuželový index). Bekkerův model popisuje zaboření, Wismerův–Luthův tah a odpor kola.</li>
+</ul>
+</div>
+<div class="side">
+<figure class="box">
+<h3>Síly na hnacím kole</h3>
+<svg viewBox="0 0 360 250" role="img" aria-label="Hnací kolo: zatížení na ose, hnací moment, svislá reakce posunutá před osu o rameno e, tečná hnací síla v dotyku dopředu a tah na ose dozadu">
+<rect x="0" y="182" width="360" height="68" class="fsoil"/><path class="sk" d="M0 182H360"/>
+<circle cx="170" cy="112" r="70" class="fp" stroke="currentColor" stroke-width="2"/><circle cx="170" cy="112" r="6" class="fi"/>
+<path class="sb" d="M170 20V104" marker-end="url(#ah)" style="color:var(--b)"/>
+<path class="sr" d="M210 76A52 52 0 0 1 222 132" marker-end="url(#ah)" style="color:var(--r)"/>
+<path class="sb" d="M188 244V186" marker-end="url(#ah)" style="color:var(--b)"/>
+<path class="sg" d="M170 182H270" marker-end="url(#ah)" style="color:var(--g)"/>
+<path class="sk" d="M164 112H70" marker-end="url(#ah)"/>
+<path class="sm" d="M170 194V214M188 194V214"/><path class="sm" d="M170 208H188"/>
+<g class="tx"><text x="178" y="34">G<tspan font-size="10" dy="3">k</tspan></text><text x="230" y="104">M<tspan font-size="10" dy="3">k</tspan></text><text x="196" y="236">Z</text><text x="236" y="174">F<tspan font-size="10" dy="3">h</tspan></text><text x="74" y="104">F<tspan font-size="10" dy="3">t</tspan> + odpory</text><text x="174" y="228" class="txs">e</text></g>
+</svg>
+<figcaption>Svislá reakce Z je posunutá před osu o rameno e, a tak vzniká valivý odpor F<sub>f</sub> = Z·e/r<sub>d</sub>. Tečná reakce v dotyku je hnací síla F<sub>h</sub> = M<sub>k</sub>/r<sub>d</sub>, nejvýš φ·Z.</figcaption>
+</figure>
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>schéma ústrojí: spojka → převodovka → rozvodovka a diferenciál → koncové převody → kola</li><li>spojky a převodovky traktoru (powershift, CVT, redukce)</li><li>podvozky: nápravy, pneumatiky, pásy, řízení</li><li>poloměry kola, síly na kole, φ</li><li>odpory a silová bilance</li><li>terramechanika: τ = c + σ·tg φ<sub>0</sub>, styčná plocha, prokluz</li></ol>
+<p class="trap"><b>Chyták:</b> Hnací síla nikdy nepřekročí φ·G<sub>h</sub>, ať je motor jakkoli silný. Silnější motor bez přitížení jen zvýší prokluz. A pro sílu se počítá s dynamickým poloměrem, pro rychlost s valivým.</p></div>
+</div></div>
+</div></section>
+
+<section class="band alt" id="t7"><div class="wrap">
+<div class="th"><span class="no">7</span><div><h2>Paliva spalovacích motorů</h2><p class="dot">Nafta, benzin, biopaliva, plyny · dotace 2/2</p></div></div>
+<p class="core">Vznětové motory spalují motorovou naftu (ČSN EN 590), zážehové benzin (EN 228). Rozhoduje výhřevnost, u nafty vznětlivost (cetanové číslo) a chování v mrazu, u benzinu odolnost proti klepání (oktanové číslo). Stále víc se přidávají biosložky (FAME, HVO, etanol) a používají se plynná paliva.</p>
+<div class="cols"><div>
+<h3>Motorová nafta</h3>
+<ul>
+<li>Směs uhlovodíků C<sub>10</sub>–C<sub>22</sub>, destiluje asi při 180–360 °C.</li>
+<li><b>Cetanové číslo</b> aspoň 51 udává vznětlivost. Vyšší CČ znamená kratší průtah vznětu, tišší a měkčí chod a snadnější studený start. Srovnávací palivo je cetan (100) a α-methylnaftalen (0).</li>
+<li><b>Hustota</b> 820–845 kg/m³ při 15 °C, <b>viskozita</b> 2,0–4,5 mm²/s při 40 °C (mazání vstřikovacího zařízení).</li>
+<li><b>Síra</b> nejvýš 10 mg/kg (bezsirná nafta), jinak by se poškodily katalyzátory a filtr částic. <b>Mazivost</b> se kontroluje zvlášť, protože odsíření ji zhoršuje.</li>
+<li><b>Bod vzplanutí</b> nad 55 °C, takže nafta je bezpečnější při skladování než benzin.</li>
+<li><b>Filtrovatelnost (CFPP):</b> v mrazu krystalizují parafíny a ucpávají filtr. Letní nafta do 0 °C, přechodová do −10 °C, zimní do −20 °C, arktická ještě níž.</li>
+<li>Smí obsahovat až 7 % FAME (B7). <b>Výhřevnost</b> H<sub>u</sub> ≈ 42,5 MJ/kg, tedy asi 35,5 MJ/l.</li>
+</ul>
+<h3>Benzin</h3>
+<ul>
+<li><b>Oktanové číslo</b> udává odolnost proti klepání (detonačnímu hoření). Výzkumná metoda (VOČ, RON) dává vyšší čísla než motorová (MOČ, MON). Natural 95, Super 98. Srovnávací palivo je isooktan (100) a n-heptan (0).</li>
+<li>Hustota 720–775 kg/m³, těkavost (tlak par, letní a zimní), síra nejvýš 10 mg/kg, benzen nejvýš 1 %, etanol E5 nebo E10. H<sub>u</sub> ≈ 43 MJ/kg, asi 32 MJ/l.</li>
+</ul>
+<h3>Biopaliva a alternativní paliva</h3>
+<ul>
+<li><b>FAME / MEŘO</b> (methylester řepkového oleje, EN 14214): přimíchává se do nafty, nebo jako B100. Má vyšší CČ a lepší mazivost, ale nižší výhřevnost (asi 37 MJ/kg), horší filtrovatelnost, napadá některé pryže, váže vodu a stárne. Motor ho musí mít schválený od výrobce.</li>
+<li><b>HVO</b> (hydrogenovaný rostlinný olej, parafinická nafta EN 15940): chemicky je to čistý parafín, CČ nad 70, stabilní, bez síry a aromátů. Jde použít i 100 %, má jen nižší hustotu (asi 780 kg/m³).</li>
+<li><b>Čistý rostlinný olej</b> jen v upravených motorech s předehřevem (vysoká viskozita).</li>
+<li><b>Etanol</b> (E10, E85 pro motory flexi-fuel) a methanol.</li>
+<li><b>Plyny:</b> LPG (propan-butan) a CNG nebo LNG (zemní plyn, metan) pro zážehové plynové motory i traktory nebo pro dvoupalivový provoz s naftou. <b>Biometan</b> z bioplynu může vyrábět přímo farma. <b>Vodík</b> pro palivové články nebo spalovací motory.</li>
+</ul>
+<h3>Spalování a směs</h3>
+<ul>
+<li><b>Stechiometrický poměr</b> (kg vzduchu na kg paliva): nafta asi 14,5, benzin 14,7.</li>
+<li><b>Součinitel přebytku vzduchu λ</b> = skutečné množství vzduchu / stechiometrické. Zážehový motor s třícestným katalyzátorem λ = 1, vznětový při plném zatížení 1,3–2 (pod asi 1,2–1,4 kouří), naprázdno i 5 a víc.</li>
+<li><b>Výhřevnost</b> H<sub>u</sub> nepočítá teplo z kondenzace vody ve spalinách, <b>spalné teplo</b> ano.</li>
+<li><b>Klepání</b> zážehového motoru je samovznícení zbytku směsi před čelem plamene. U vznětového motoru dlouhý průtah vznětu způsobí tvrdý chod.</li>
+<li><b>AdBlue</b> není palivo, ale provozní kapalina pro SCR: 32,5% roztok močoviny, zamrzá asi při −11 °C.</li>
+</ul>
+</div>
+<div class="side">
+<div class="box"><h3>Srovnání paliv</h3>
+<table class="stack"><thead><tr><th>Palivo</th><th>Hustota kg/m³</th><th>H<sub>u</sub> MJ/kg</th><th>Číslo</th></tr></thead><tbody>
+<tr><td>nafta</td><td>820–845</td><td>42,5</td><td>CČ ≥ 51</td></tr>
+<tr><td>benzin</td><td>720–775</td><td>43</td><td>OČ 95–98</td></tr>
+<tr><td>FAME (B100)</td><td>860–900</td><td>37</td><td>CČ ≥ 51</td></tr>
+<tr><td>HVO</td><td>asi 780</td><td>44</td><td>CČ ≥ 70</td></tr>
+<tr><td>CNG (metan)</td><td>0,72 (plyn)</td><td>50</td><td>OČ asi 120</td></tr>
+<tr><td>LPG</td><td>asi 540 (kapalina)</td><td>46</td><td>OČ 105–110</td></tr>
+</tbody></table>
+<p class="small mut">Orientační hodnoty. Výhřevnost na litr je u nafty vyšší než u benzinu, protože nafta je hustší.</p></div>
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>požadavky na palivo</li><li>nafta: CČ, hustota, viskozita, síra, CFPP, bod vzplanutí</li><li>benzin: OČ, těkavost, etanol</li><li>biopaliva: FAME, HVO, rostlinný olej, etanol</li><li>plynná paliva a vodík</li><li>směs a λ, výhřevnost, klepání, AdBlue</li></ol>
+<p class="trap"><b>Chyták:</b> Cetanové číslo patří k naftě, oktanové k benzinu, a jdou proti sobě: palivo, které se snadno vznítí (vysoké CČ), má nízké OČ. Proto benzin do dieselu ani nafta do benzinového motoru nepatří.</p></div>
+</div></div>
+</div></section>
+
+<section class="band" id="t8"><div class="wrap">
+<div class="th"><span class="no">8</span><div><h2>Emise spalovacích motorů a prostředky ke snižování emisí</h2><p class="dot">Škodliviny, vznik, limity Stage a Euro, úprava spalin · dotace 2/2</p></div></div>
+<p class="core">Sledované škodliviny jsou CO, nespálené uhlovodíky HC, oxidy dusíku NO<sub>x</sub> a pevné částice (hmotnost PM a počet PN). Snižují se dvěma cestami: uvnitř motoru (lepší spalování, vysokotlaký vstřik, EGR) a úpravou spalin za motorem (DOC, DPF, SCR). U vznětového motoru je hlavní problém NO<sub>x</sub> proti sazím: co sníží jedno, zvýší druhé.</p>
+<div class="cols"><div>
+<h3>Škodliviny a jak vznikají</h3>
+<table class="stack"><thead><tr><th>Látka</th><th>Vzniká</th><th>Proč škodí</th></tr></thead><tbody>
+<tr><td>CO</td><td>nedokonalé spalování, místní nedostatek kyslíku (zážehový motor s bohatou směsí)</td><td>jedovatý, váže hemoglobin</td></tr>
+<tr><td>HC</td><td>nespálené palivo u studených stěn, ve štěrbinách, při studeném startu a nízkém zatížení</td><td>některé karcinogenní, s NO<sub>x</sub> tvoří přízemní ozon (smog)</td></tr>
+<tr><td>NO<sub>x</sub> (NO + NO<sub>2</sub>)</td><td>dusík ze vzduchu oxiduje při vysoké teplotě (nad asi 1 800 K) a přebytku kyslíku</td><td>dráždí dýchací cesty, kyselé deště, ozon</td></tr>
+<tr><td>PM a PN (saze)</td><td>bohatá místa v nehomogenní směsi vznětového motoru, olej, sírany</td><td>jemné částice pronikají do plic a krve</td></tr>
+<tr><td>CO<sub>2</sub></td><td>dokonalé spalování uhlíku; úměrné spotřebě paliva</td><td>skleníkový plyn; u nákladních aut je limitovaný průměr výrobce</td></tr>
+<tr><td>SO<sub>2</sub></td><td>síra v palivu</td><td>kyselé deště, otrava katalyzátorů; proto bezsirná nafta</td></tr>
+</tbody></table>
+<h3>Snižování uvnitř motoru</h3>
+<ul>
+<li><b>Vysokotlaký vstřik</b> (Common Rail, 2 000 bar a víc) s jemnějším rozprášením a <b>vícenásobným vstřikem</b>: předvstřik zkrátí průtah vznětu a sníží hluk a NO<sub>x</sub>, dodatečný vstřik dohoří saze nebo ohřeje spaliny pro regeneraci filtru.</li>
+<li><b>Opožděný vstřik</b> sníží špičkovou teplotu a NO<sub>x</sub>, ale zvýší spotřebu a saze.</li>
+<li><b>Tvar spalovacího prostoru a víření</b> vzduchu, víceventilová hlava a středová tryska.</li>
+<li><b>Přeplňování s mezichladičem:</b> víc vzduchu znamená méně sazí, chladnější náplň méně NO<sub>x</sub>.</li>
+<li><b>Recirkulace výfukových plynů (EGR):</b> část ochlazených spalin se vrací do sání, zředí náplň, sníží obsah kyslíku i teplotu spalování, a tak i NO<sub>x</sub>. Zvyšuje ale saze a zatěžuje chlazení. Vnější (ventil a chladič) nebo vnitřní (překrytím ventilů).</li>
+</ul>
+<h3>Úprava spalin za motorem</h3>
+<ul>
+<li><b>Oxidační katalyzátor (DOC):</b> CO a HC oxiduje na CO<sub>2</sub> a vodu, NO na NO<sub>2</sub> (pomáhá DPF i SCR).</li>
+<li><b>Filtr pevných částic (DPF):</b> keramická voština s průchody střídavě zaslepenými, spaliny projdou stěnou a částice zůstanou. Zachytí přes 95 % částic. Filtr se musí <b>regenerovat</b>, tedy saze spálit: pasivně za jízdy pomocí NO<sub>2</sub> při 250–400 °C, aktivně dodatečným vstřikem nebo hořákem nad 550–600 °C. Popel z oleje se odstraňuje servisně.</li>
+<li><b>Selektivní katalytická redukce (SCR):</b> do spalin se vstřikuje AdBlue (32,5% močovina). Z ní vznikne čpavek a ten v katalyzátoru redukuje NO<sub>x</sub> na dusík a vodu. Snížení NO<sub>x</sub> přes 90 %. Za ním je katalyzátor čpavkového skluzu (ASC), který zachytí nezreagovaný čpavek.</li>
+<li><b>Zachycovač NO<sub>x</sub> (LNT)</b> u menších motorů aut.</li>
+<li><b>Třícestný katalyzátor</b> zážehového motoru najednou oxiduje CO a HC a redukuje NO<sub>x</sub>. Funguje jen při λ = 1, kterou drží lambda sonda.</li>
+<li>Díky SCR může motor spalovat „horce“ (málo sazí, dobrá účinnost) a NO<sub>x</sub> vyčistí katalyzátor. Proto výrobci kolem Stage IV a V kombinují DOC + DPF + SCR, často i s EGR.</li>
+</ul>
+<h3>Legislativa</h3>
+<ul>
+<li><b>Nesilniční mobilní stroje</b> (traktory, stavební stroje) v EU: Stage I (1999), II, IIIA, IIIB (2011, nástup DPF), IV (2014, SCR), <b>Stage V</b> (od 2019/2020, nařízení 2016/1628, poprvé limit počtu částic). V USA obdobně Tier 1–4.</li>
+<li><b>Silniční vozidla:</b> nákladní auta Euro I až Euro VI (od 2013/2014), měří se v cyklech WHSC a WHTC a v provozu mobilním zařízením PEMS. Euro 7 (nařízení 2024/1257) bude pro nová nákladní vozidla platit asi od let 2028–2029.</li>
+<li>Stroje se zkouší ve stacionárním cyklu (NRSC) a přechodovém cyklu (NRTC). Limity jsou v g/kWh, tedy na jednotku práce motoru.</li>
+<li>Při technické kontrole se u vznětových motorů měří <b>kouřivost (opacita)</b> při volné akceleraci, u zážehových CO, HC a λ.</li>
+</ul>
+</div>
+<div class="side">
+<div class="box"><h3>Stage V, g/kWh</h3>
+<table class="stack"><thead><tr><th>Výkon</th><th>CO</th><th>HC</th><th>NO<sub>x</sub></th><th>PM</th></tr></thead><tbody>
+<tr><td>56–130 kW</td><td>5,0</td><td>0,19</td><td>0,40</td><td>0,015</td></tr>
+<tr><td>130–560 kW</td><td>3,5</td><td>0,19</td><td>0,40</td><td>0,015</td></tr>
+</tbody></table>
+<p class="small">Navíc PN 1×10¹² částic na kWh. Pro srovnání Stage IV měla PM 0,025 g/kWh a limit počtu částic neměla. Motory 19–56 kW mají limit součtu HC + NO<sub>x</sub> 4,7 g/kWh.</p></div>
+<div class="box"><h3>Pořadí úpravy spalin</h3>
+<ol class="steps"><li>motor s EGR</li><li>DOC</li><li>DPF</li><li>dávkování AdBlue</li><li>SCR</li><li>ASC</li></ol>
+<p class="small mut">Řazení se u výrobců liší. Častý je i společný blok DOC + DPF + SCR za turbodmychadlem.</p></div>
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>škodliviny a jejich vznik</li><li>rozpor NO<sub>x</sub> × saze</li><li>opatření uvnitř motoru: vstřik, EGR, přeplňování</li><li>úprava spalin: DOC, DPF a regenerace, SCR s AdBlue, třícestný katalyzátor</li><li>legislativa Stage a Euro, limity</li><li>měření emisí</li></ol>
+<p class="trap"><b>Chyták:</b> EGR snižuje NO<sub>x</sub>, ale zvyšuje saze, takže potřebuje DPF. SCR snižuje NO<sub>x</sub> ve spalinách, a motor proto může spalovat účinněji s méně sazemi. CO<sub>2</sub> žádný katalyzátor nesníží, jen nižší spotřeba nebo jiné palivo.</p></div>
+</div></div>
+</div></section>
+
+<section class="band alt" id="t9"><div class="wrap">
+<div class="th"><span class="no">9</span><div><h2>Silové řešení traktoru s nářadím a nákladního automobilu, měrný tlak</h2><p class="dot">Reakce na nápravách, přitížení, kontaktní a mezní měrný tlak · dotace 2/2</p></div></div>
+<p class="core">Silové řešení znamená napsat rovnováhu sil a momentů a spočítat z ní reakce na nápravách. Tah na háku a nesené nářadí odlehčují přední nápravu a přitěžují zadní. Kontaktní měrný tlak je svislé zatížení dělené styčnou plochou. Aby se půda nadměrně neutužila, nesmí přesáhnout mezní měrný tlak, který půda unese.</p>
+<div class="cols"><div>
+<h3>Traktor s taženým nářadím</h3>
+<ul>
+<li>Na traktor působí tíha G v těžišti, tah na háku F<sub>t</sub> ve výšce h<sub>t</sub>, svislé reakce Z<sub>p</sub> a Z<sub>z</sub>, hnací síly a valivé odpory v dotyku kol.</li>
+<li><b>Rovnováha:</b> ve směru jízdy F<sub>h</sub> = F<sub>t</sub> + F<sub>f</sub>; svisle Z<sub>p</sub> + Z<sub>z</sub> = G (plus svislá složka tahu, když táhne šikmo dolů); momenty k dotyku zadního kola Z<sub>p</sub>·L = G·a − F<sub>t</sub>·h<sub>t</sub>.</li>
+<li>Odtud <b>Z<sub>p</sub> = (G·a − F<sub>t</sub>·h<sub>t</sub>)/L</b>, Z<sub>z</sub> = G − Z<sub>p</sub>. Tah přesune na zadní nápravu sílu ΔZ = F<sub>t</sub>·h<sub>t</sub>/L. Říká se tomu přenos zatížení.</li>
+<li>Vysoko zapřažený nebo náhle zaseknutý tah může přední nápravu úplně odlehčit a traktor se převrátí dozadu. Proto se zapřahá nízko, pod úrovní osy zadní nápravy, do tažného zařízení nebo na spodní táhla, nikdy ne vysoko na kabinu nebo na nápravu.</li>
+<li>Když tah míří šikmo dolů (řetěz k těžkému břemenu), jeho svislá složka zatěžuje zadní nápravu a odlehčení přední je ještě větší.</li>
+</ul>
+<h3>Traktor s neseným nářadím</h3>
+<ul>
+<li>Tíha neseného nářadí G<sub>n</sub> působí za zadní nápravou na rameni c a přes rozvor ji odlehčuje: <b>Z<sub>p</sub> = (G·a − G<sub>n</sub>·c)/L</b>. Zadní náprava nese G<sub>n</sub> a ještě to, co ubude vpředu.</li>
+<li><b>Při přepravě</b> (nářadí zvednuté) musí přední náprava nést aspoň asi 20 % celkové tíhy soupravy, jinak se traktor špatně řídí a brzdí. Řešení je přední závaží: G<sub>b</sub> = (0,2·(G + G<sub>n</sub>)·L − G·a + G<sub>n</sub>·c)/(d − 0,2·L), kde d je vzdálenost závaží od zadní nápravy (odvození v příkladu 7). Výrobci k tomu dávají i limity přípustného zatížení náprav a pneumatik.</li>
+<li><b>Při práci</b> nese nářadí půda (pluh na opěrném kole nebo v hloubce). Polohová, silová nebo smíšená regulace hydrauliky přitom přenese část tíhy nářadí a svislé složky odporu půdy na traktor. Zadní náprava se tak přitíží a roste tah bez zátěže v podobě závaží.</li>
+<li>Síly v tříbodovém závěsu se protínají v <b>okamžitém pólu</b> (virtuálním bodě závěsu). Jeho poloha rozhoduje, jak moc nářadí traktor přitíží a jak stabilně drží hloubku.</li>
+</ul>
+<h3>Nákladní automobil</h3>
+<ul>
+<li>Zatížení náprav prázdného vozu plus náklad Q rozdělený podle polohy jeho těžiště: přední náprava dostane <b>Q·(L − x)/L</b>, zadní <b>Q·x/L</b>, kde x je vzdálenost těžiště nákladu od přední nápravy. Náklad se proto rozkládá tak, aby nepřetížil hnací nápravu (11,5 t) a přední náprava měla dost zatížení na řízení.</li>
+<li><b>Tahač návěsu:</b> točnice leží kousek před zadní nápravou a přenáší svislou sílu návěsu F<sub>T</sub>. Zadní náprava dostane F<sub>T</sub>·(L − s)/L, přední F<sub>T</sub>·s/L (s je předsunutí točnice). Návěs tak přitěžuje hnací nápravu tahače, a proto stačí pohon 4×2.</li>
+<li><b>Dynamické přenosy:</b> při rozjezdu a do kopce se zatěžuje zadní náprava, při brzdění přední o ΔZ = m·a·h/L. Proto mají brzdy rozdělovač brzdných sil a ABS.</li>
+</ul>
+<h3>Kontaktní měrný tlak</h3>
+<ul>
+<li><b>q = Z / S</b>: svislé zatížení kola nebo pásu dělené styčnou plochou. Kolo 25 kN na ploše 0,6 × 0,45 m vyvine 93 kPa. Pásový traktor 120 kN na dvou pásech 0,6 × 2,5 m jen 40 kPa.</li>
+<li>U pneumatiky je kontaktní tlak o něco vyšší než tlak huštění, protože kostra je tuhá. Nižší tlak huštění zvětší styčnou plochu a sníží tlak na půdu. Širší pneumatiky, dvojmontáž a pneumatiky IF a VF pomáhají také.</li>
+<li>Pod pásem není tlak rovnoměrný: pod pojezdovými koly jsou špičky, a skutečný maximální tlak je proto výrazně vyšší než průměr.</li>
+</ul>
+<h3>Mezní měrný tlak a zhutnění půdy</h3>
+<ul>
+<li><b>Mezní měrný tlak</b> je největší tlak, který půda snese bez nadměrného zhutnění nebo zaboření. Klesá s vlhkostí. Orientačně kolem 80–100 kPa na vlhké jarní půdě, 150–200 kPa za sucha. Přesná čísla podle přednášky.</li>
+<li><b>Ornici</b> zhutňuje hlavně kontaktní tlak, <b>podorničí</b> hlavně celkové zatížení kola nebo nápravy (tlak se šíří do hloubky). Nízký tlak v pneumatice tedy nevyřeší přetíženou nápravu.</li>
+<li>Zhutněná půda má méně pórů, horší vsakování a provzdušnění, nižší výnosy, a při další orbě vyšší odpor.</li>
+<li><b>Ochrana:</b> nízký tlak a centrální huštění, pásy, lehčí stroje, méně přejezdů (kombinace pracovních operací), řízené pojezdové stopy (CTF), nejezdit na mokrou půdu.</li>
+</ul>
+</div>
+<div class="side">
+<figure class="box">
+<h3>Traktor s neseným pluhem</h3>
+<svg viewBox="0 0 400 260" role="img" aria-label="Traktor s neseným pluhem: tíha traktoru v těžišti, tíha pluhu za zadní nápravou na rameni c, reakce na přední a zadní nápravě, odpor pluhu proti směru jízdy">
+<rect x="0" y="196" width="400" height="64" class="fsoil"/><path class="sk" d="M0 196H400"/>
+<circle cx="150" cy="150" r="46" class="fp" stroke="currentColor" stroke-width="2"/><circle cx="310" cy="170" r="26" class="fp" stroke="currentColor" stroke-width="2"/>
+<path class="sk" d="M150 150H310M124 92H182V150M182 120H330V150"/>
+<path class="sk" d="M104 150L60 166M60 166V214L28 222"/>
+<circle cx="212" cy="122" r="6" class="fi"/>
+<path class="sb" d="M212 128V186" marker-end="url(#ah)" style="color:var(--b)"/>
+<path class="sb" d="M60 170V204" marker-end="url(#ah)" style="color:var(--b)"/>
+<path class="sr" d="M150 250V204" marker-end="url(#ah)" style="color:var(--r)"/>
+<path class="sr" d="M310 246V204" marker-end="url(#ah)" style="color:var(--r)"/>
+<path class="sg" d="M40 226H100" marker-start="url(#ah)" style="color:var(--g)"/>
+<path class="sm" d="M60 24V60M150 24V60M212 24V60M310 24V60M60 40H150M150 52H212M150 30H310"/>
+<g class="tx"><text x="220" y="176">G</text><text x="68" y="196">G<tspan font-size="10" dy="3">n</tspan></text><text x="158" y="246">Z<tspan font-size="10" dy="3">z</tspan></text><text x="318" y="242">Z<tspan font-size="10" dy="3">p</tspan></text><text x="104" y="238">R</text></g>
+<g class="txs" text-anchor="middle"><text x="105" y="36">c</text><text x="181" y="48">a</text><text x="230" y="26">L</text></g>
+</svg>
+<figcaption>Momenty k zadní nápravě: Z<sub>p</sub>·L = G·a − G<sub>n</sub>·c. Pluh za nápravou přední nápravu odlehčuje. Při práci ji navíc odlehčuje odpor R a přenos tahu.</figcaption>
+</figure>
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>síly na traktoru, rovnováha sil a momentů</li><li>vliv tahu: přenos zatížení na zadní nápravu, převrácení dozadu</li><li>nesené nářadí: odlehčení přední nápravy, 20 %, závaží, přitížení regulací</li><li>nákladní automobil: náklad, točnice, brzdění</li><li>kontaktní tlak kola a pásu</li><li>mezní tlak, zhutnění ornice a podorničí, ochrana</li></ol>
+<p class="trap"><b>Chyták:</b> Kontaktní tlak rozhoduje o zhutnění ornice, ale do podorničí jde hlavně celkové zatížení nápravy. Široká pneumatika s nízkým tlakem pomůže ornici, s těžkou nápravou podorničí nezachrání.</p></div>
+</div></div>
+</div></section>
+
+<section class="band" id="t10"><div class="wrap">
+<div class="th"><span class="no">10</span><div><h2>Součinitel využití adheze, prokluz a pohon více náprav</h2><p class="dot">Tah–prokluz, optimální prokluz, kinematický předstih, cirkulace výkonu · dotace 2/2</p></div></div>
+<p class="core">Kolo přenese hnací sílu jen tehdy, když trochu prokluzuje. S rostoucím prokluzem roste využitá adheze, nejdřív rychle a pak už jen málo, zatímco ztráty prokluzem rostou stále. Nejlepší tahová účinnost je proto při prokluzu kolem 8–15 %. Pohon všech náprav udělá adhezní celou hmotnost stroje.</p>
+<div class="cols"><div>
+<h3>Pojmy</h3>
+<ul>
+<li><b>Součinitel adheze φ:</b> největší hnací síla, kterou kolo na daném povrchu přenese, dělená jeho svislým zatížením (vlastnost povrchu a pneumatiky).</li>
+<li><b>Hnací (využitý) součinitel</b> μ = F<sub>h</sub>/G<sub>h</sub>: kolik adheze se právě využívá. Je to <b>součinitel využití adheze</b>; poměr μ/φ říká, jak blízko je kolo meze.</li>
+<li><b>Tahový součinitel</b> κ = F<sub>t</sub>/G. U 4K4 (celá tíha je adhezní) κ = μ − f, obecně κ = λ·μ − f.</li>
+<li><b>Součinitel využití hmotnosti</b> (podíl adhezní tíhy) λ = G<sub>h</sub>/G: u 4K2 asi 0,7 (při tahu víc), u 4K4 rovná 1.</li>
+<li>Názvy se v učebnicích trochu liší. U zkoušky vždy napiš vzorec, pak je jasné, co myslíš.</li>
+</ul>
+<h3>Proč kolo prokluzuje</h3>
+<ul>
+<li><b>Prokluz</b> δ = (v<sub>t</sub> − v)/v<sub>t</sub>. v<sub>t</sub> je teoretická rychlost z otáček kola, v skutečná.</li>
+<li>Má dvě příčiny: <b>pružná deformace pneumatiky</b> (dezén a bok se v dotyku natahují a stlačují, i na betonu je pár procent) a <b>smyková deformace půdy</b> (půda pod dezénem se posune dozadu, než se vybudí smykové napětí).</li>
+<li>Průběh tah–prokluz: do asi 10–15 % roste μ téměř přímo úměrně, pak se křivka ohýbá a blíží se k φ. Nad asi 20–30 % už kolo jen hrabe, ničí strukturu půdy a pálí palivo.</li>
+<li>Na betonu je křivka strmá a vysoká, na kypřené půdě plochá a nízká. Pás má při stejném tahu prokluz výrazně menší.</li>
+</ul>
+<h3>Optimální prokluz</h3>
+<ul>
+<li>Tahová účinnost kol (pro 4K4) η = (κ/μ)·(1 − δ). Při malém prokluzu je κ malé proti valivému odporu, a tak je η nízká. Při velkém prokluzu dominují ztráty prokluzem. Mezi tím je maximum.</li>
+<li>Prakticky: <b>beton 4–8 %</b>, <b>ulehlá půda a strniště 8–12 %</b>, <b>kypřená půda 11–15 %</b> (s pásy méně). Pod optimem je traktor zbytečně zatížený (balast), nad ním je lehký.</li>
+<li>Měření: radar nebo GPS měří v, snímač otáček kola v<sub>t</sub>. Displej ukazuje prokluz a podle něj se dovažuje nebo omezuje tah. Tahové automatiky drží prokluz pod nastavenou mezí.</li>
+</ul>
+<h3>Vozidla s pohonem více náprav</h3>
+<ul>
+<li><b>Přínos:</b> adhezní je celá tíha (λ = 1). Při stejném φ vzroste největší tah asi o 20–40 % proti 4K2, prokluz klesne, tahová účinnost vzroste a zlepší se průchodnost.</li>
+<li><b>Kinematický předstih:</b> u traktoru s menšími předními koly je převod do přední nápravy volen tak, že obvodová rychlost předních kol je asi o 1–5 % vyšší než zadních. Přední kola tak vždy táhnou a nebrzdí stroj ani v zatáčce, kde jedou po větším oblouku.</li>
+<li><b>Cirkulace výkonu:</b> náprav pevně spojených bez mezinápravového diferenciálu se rozdíl rychlostí musí někde vyrovnat. Na tvrdé silnici přední kola prokluzují dopředu a zadní je brzdí, mezi nápravami obíhá parazitní výkon. Výsledek: vyšší spotřeba, opotřebení pneumatik a namáhání převodů. Proto se pohon přední nápravy na silnici <b>vypíná</b> (dnes automaticky podle rychlosti a natočení kol) a zapíná při brzdění.</li>
+<li><b>Mezinápravový diferenciál</b> (permanentní pohon 4×4 automobilů) cirkulaci vylučuje, ale omezuje tah podle nápravy s horší adhezí. Proto se doplňuje uzávěrkou nebo samosvorným mechanismem (viskózní spojka, Torsen).</li>
+<li><b>Rozdělení zatížení:</b> nejvyšší tah je, když obě nápravy pracují při stejném prokluzu a stejném μ, tedy když zatížení náprav při práci odpovídá podílu jejich hnacích sil. Proto se dováží vpředu (traktor s tahem) nebo vzadu (lehký předek).</li>
+<li>Stejně velká kola (kloubové traktory) mají stejný prokluz a vyšší tah, ale potřebují velký rozvor a rozložení hmotnosti blízké 50 : 50 při práci.</li>
+</ul>
+</div>
+<div class="side">
+<figure class="box">
+<h3>Tah–prokluz: vyzkoušej</h3>
+<svg id="tp" viewBox="0 0 440 270" role="img" aria-label="Graf závislosti využité adheze, tahového součinitele a tahové účinnosti kola na prokluzu, s vyznačeným optimem kolem 8 až 15 procent">
+<rect x="109.2" y="20" width="29.6" height="210" fill="var(--y)" opacity=".25"/>
+<path class="sk" d="M50 230H425M50 230V14"/>
+<path class="sm dash" d="M50 125H420M50 20H420"/>
+<path id="tp-mu" class="sb"/><path id="tp-k" class="sg"/><path id="tp-e" class="sr"/>
+<path id="tp-v" class="sm" d="M0 0"/>
+<circle id="tp-c1" r="6" fill="var(--b)"/><circle id="tp-c2" r="6" fill="var(--g)"/><circle id="tp-c3" r="6" fill="var(--r)"/>
+<g class="txs"><text x="40" y="234" text-anchor="end">0</text><text x="40" y="129" text-anchor="end">0,5</text><text x="40" y="24" text-anchor="end">1</text>
+<text x="50" y="248" text-anchor="middle">0</text><text x="124" y="248" text-anchor="middle">10</text><text x="198" y="248" text-anchor="middle">20</text><text x="272" y="248" text-anchor="middle">30</text><text x="346" y="248" text-anchor="middle">40</text><text x="420" y="248" text-anchor="middle">50</text>
+<text x="420" y="264" text-anchor="end">prokluz δ [%]</text><text x="124" y="16" text-anchor="middle">optimum</text></g>
+<g class="tx"><text x="236" y="168" fill="var(--b)">μ = F<tspan font-size="10" dy="3">h</tspan><tspan dy="-3">/G: využitá adheze</tspan></text><text x="236" y="188" fill="var(--g)">κ = F<tspan font-size="10" dy="3">t</tspan><tspan dy="-3">/G: tahový součinitel</tspan></text><text x="236" y="208" fill="var(--r)">η: účinnost kola</text></g>
+</svg>
+<label for="tp-d"><b>Prokluz δ:</b> <span id="tp-dv">10 %</span></label>
+<input type="range" id="tp-d" min="1" max="45" step="1" value="10">
+<p class="out" id="tp-out" aria-live="polite"></p>
+<figcaption>Model pro strniště: μ = 0,7·(1 − e<sup>−15δ</sup>), f = 0,08. Tahová účinnost kola η = (κ/μ)·(1 − δ) je nejvyšší kolem 8–12 %.</figcaption>
+</figure>
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>φ, μ, κ, λ a vzorce</li><li>definice prokluzu a jeho příčiny</li><li>křivka tah–prokluz a optimum</li><li>měření a řízení prokluzu</li><li>pohon více náprav: přínos, kinematický předstih, cirkulace výkonu, diferenciál</li><li>rozložení zatížení mezi nápravy</li></ol>
+<p class="trap"><b>Chyták:</b> Prokluz není chyba, bez něj by kolo žádný tah nepřeneslo. Škodí až velký prokluz. A kinematický předstih je záměrný: přední kola se točí o pár procent rychleji, aby táhla.</p></div>
+</div></div>
+</div></section>
+
+<section class="band alt" id="t11"><div class="wrap">
+<div class="th"><span class="no">11</span><div><h2>Práce soupravy na svahu, stabilita a těžiště</h2><p class="dot">Podélná a příčná stabilita, svahová dostupnost, metody zjišťování těžiště · dotace 2/2</p></div></div>
+<p class="core">Na svahu se tíha rozloží do složky kolmé ke svahu a složky po svahu. Stroj se převrátí, když výslednice sil v těžišti vyjde mimo opěrnou plochu (spojnici dotyků kol), a sjede, když složka po svahu převýší adhezi. Svahová dostupnost je nejmenší z mezních úhlů (převrácení, smyk, stoupání, řiditelnost, mazání motoru) s bezpečnostní rezervou.</p>
+<div class="cols"><div>
+<h3>Práce soupravy na svahu</h3>
+<ul>
+<li><b>Po spádnici do svahu:</b> hnací síla musí překonat F<sub>t</sub> + G·(f·cos α + sin α). Odlehčuje se přední náprava (sklon i tah), hrozí převrácení dozadu a ztráta řízení. <b>Ze svahu</b> pomáhá tíha, ale přetěžuje se přední náprava a brzdy.</li>
+<li><b>Po vrstevnici:</b> horní kola se odlehčují, dolní přitěžují, souprava ujíždí ze svahu (boční síla G·sin β), nářadí táhne dolů. Mez dává příčná stabilita a boční smyk.</li>
+<li>Na svahu klesá adhezní tíha (G·cos α), mění se rozložení zatížení, zhoršuje se mazání a sání oleje motoru a převodovky, a hrozí, že kola na horní straně ztratí tah.</li>
+<li><b>Bezpečnost:</b> rozšířený rozchod nebo dvojmontáž, nízké těžiště (horské traktory, kola s kapalinou), nesené nářadí nízko, pomalá jízda, nezatáčet do svahu, kabina s ROPS a pás. U převrácení je nejbezpečnější zůstat v kabině připoutaný.</li>
+</ul>
+<h3>Podélná stabilita</h3>
+<ul>
+<li><b>Statická</b> (stroj stojí, bez tahu): převrácení dozadu nastane, když svislice z těžiště projde dotykem zadních kol: <b>tg α = a/h</b> (a vzdálenost těžiště před zadní nápravou, h výška). Dopředu tg α = (L − a)/h.</li>
+<li><b>S tahem do svahu</b>: Z<sub>p</sub> = (G·cos α·a − G·sin α·h − F<sub>t</sub>·h<sub>t</sub>)/L. Mez je Z<sub>p</sub> = 0. Prakticky se požaduje, aby přední náprava měla aspoň 20 % zatížení kvůli řiditelnosti, a k tomu se ztratí stabilita mnohem dřív než bez tahu.</li>
+<li><b>Dynamická:</b> zaseknutí nářadí, rozjezd s trhnutím, prudké zpomalení. Moment setrvačných sil a reakce hnacího momentu kola zvedají předek. Proto se tah připojuje nízko a předek se dovažuje.</li>
+<li>Kontrola na adhezi: do svahu vyjede 4K4 nejvýš na tg α = φ − f (bez tahu), 4K2 jen se zatížením zadní nápravy.</li>
+</ul>
+<h3>Příčná stabilita</h3>
+<ul>
+<li>Na příčném svahu se stroj převrátí, když výslednice z těžiště projde dotykem dolních kol: <b>tg β = B/(2h)</b> (B rozchod, při symetrickém těžišti).</li>
+<li><b>Boční smyk</b> nastane dřív, když tg β > φ (boční adheze). Na trávě a mokru je to často mez dřív než převrácení.</li>
+<li>U traktoru s kyvnou přední nápravou je opěrná plocha <b>trojúhelník</b> (dvě zadní kola a čep kyvné nápravy), ne obdélník, a příčná stabilita je proto nižší, než by dal vzorec pro zadní rozchod. Po dorazu kyvné nápravy se opěrná plocha změní.</li>
+<li>Dynamické vlivy (nerovnost, zatáčka do svahu, odstředivá síla, kapalina v nádrži postřikovače) mez dál snižují.</li>
+</ul>
+<h3>Svahová dostupnost</h3>
+<ul>
+<li>Je to největší sklon, na kterém stroj <b>bezpečně a funkčně</b> pracuje. Je dána nejmenší z mezí: převrácení podélné a příčné, smyk, stoupavost (adheze a výkon), řiditelnost a brzdění, funkce motoru (mazání, sání paliva) a nářadí.</li>
+<li>Statické meze se dělí bezpečnostním součinitelem kvůli dynamice. Orientačně: univerzální kolový traktor pracuje bezpečně do asi 10–15° příčného sklonu, speciální horské traktory a nosiče s nízkým těžištěm a širokým rozchodem do 25–35°, pro strmější svahy jsou dálkově řízené svahové sekačky.</li>
+</ul>
+<h3>Metody zjišťování těžiště</h3>
+<ol>
+<li><b>Vážením náprav</b> (vodorovná poloha): a = Z<sub>p</sub>·L/G od zadní nápravy. Stejně příčně z vážení levých a pravých kol.</li>
+<li><b>Zvednutím nápravy</b> (výška): jednu nápravu zvedneš o H, sklon sin α = H/L, a změříš novou reakci druhé nápravy. Platí h = r + L·ΔZ/(G·tg α), kde ΔZ je změna reakce a r poloměr kola (osy náprav ve stejné výšce). Pneumatiky se blokují, aby se nestlačovaly.</li>
+<li><b>Naklápěcí plošina:</b> stroj se naklání do strany, dokud se horní kola neodlehčí. Z úhlu převrácení tg β = B/(2h) vyjde h a zároveň přímo mez příčné stability.</li>
+<li><b>Zavěšení (kyvadlová metoda):</b> těleso se postupně zavěsí ve dvou bodech, svislice se protnou v těžišti. Pro menší části a nářadí.</li>
+<li><b>Výpočtem</b> ze součástí: x<sub>T</sub> = Σm<sub>i</sub>·x<sub>i</sub>/Σm<sub>i</sub>, dnes v CAD už při konstrukci.</li>
+</ol>
+</div>
+<div class="side">
+<figure class="box">
+<h3>Příčná stabilita</h3>
+<svg viewBox="0 0 400 280" role="img" aria-label="Traktor zezadu na příčném svahu: svislice z těžiště prochází mezi dotyky kol; mez převrácení je, když prochází dotykem dolního kola, tedy tangens beta rovná se B lomeno dvě h">
+<path class="fsoil" d="M0 280L400 160L400 280Z"/>
+<path class="sk" d="M0 280L400 160"/>
+<path class="sm dash" d="M40 268H140"/>
+<path class="sm" d="M90 268A50 50 0 0 0 87.9 253.6"/>
+<g transform="rotate(-16.7 200 220)">
+<rect x="108" y="148" width="36" height="72" rx="6" class="fi" opacity=".75"/>
+<rect x="256" y="148" width="36" height="72" rx="6" class="fi" opacity=".75"/>
+<rect x="144" y="100" width="112" height="90" rx="8" class="fp" stroke="currentColor" stroke-width="2"/>
+<circle cx="200" cy="150" r="7" class="fi"/>
+<path class="sm dash" d="M200 150V220"/>
+<path class="sm" d="M126 234H274M126 228V240M274 228V240M310 150V220M304 150H316M304 220H316"/>
+<text x="200" y="252" class="txs" text-anchor="middle">B</text><text x="320" y="190" class="txs">h</text>
+</g>
+<path class="sb" d="M179.9 152.9V250" marker-end="url(#ah)" style="color:var(--b)"/>
+<g class="tx"><text x="186" y="214">G</text><text x="98" y="264">β</text></g>
+<text x="20" y="28" class="tx">mez: tg β = B / (2h)</text>
+<text x="20" y="48" class="txs">smyk dřív, když tg β &gt; φ</text>
+</svg>
+<figcaption>Svislice z těžiště musí zůstat mezi dotyky kol. Pro B = 1,9 m a h = 1,05 m je statická mez 42°, ale při φ = 0,55 stroj sjede už při 29°.</figcaption>
+</figure>
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>rozklad tíhy na svahu</li><li>práce po spádnici a po vrstevnici</li><li>podélná stabilita statická, s tahem, dynamická</li><li>příčná stabilita, smyk, trojúhelníková opěrná plocha</li><li>svahová dostupnost: všechny meze</li><li>metody zjišťování těžiště</li></ol>
+<p class="trap"><b>Chyták:</b> Z vážení vodorovného stroje zjistíš jen podélnou (a příčnou) polohu těžiště, nikdy výšku. Na výšku musíš stroj naklonit, tedy zvednout nápravu nebo použít naklápěcí plošinu.</p></div>
+</div></div>
+</div></section>
+
+<section class="band" id="t12"><div class="wrap">
+<div class="th"><span class="no">12</span><div><h2>Výkonová bilance a účinnosti</h2><p class="dot">Mechanická, prokluzová, valivá a tahová účinnost; ztrátové, užitečné a tahový výkon · dotace 2/2</p></div></div>
+<p class="core">Výkonová bilance rozepíše efektivní výkon motoru na ztráty a užitečné výkony. Při tahu se výkon ztrácí v převodech (mechanická účinnost), prokluzem kol (prokluzová) a valením (valivá). Co zbude, je tahový výkon na háku. Tahová účinnost je jejich součin η<sub>T</sub> = η<sub>m</sub>·η<sub>δ</sub>·η<sub>f</sub>, na poli obvykle 0,55–0,70.</p>
+<div class="cols"><div>
+<h3>Rovnice výkonové bilance</h3>
+<p><b>P<sub>e</sub> = P<sub>m</sub> + P<sub>δ</sub> + P<sub>f</sub> + P<sub>s</sub> + P<sub>a</sub> + P<sub>v</sub> + P<sub>t</sub> + P<sub>PTO</sub> + P<sub>H</sub></b></p>
+<table class="stack"><thead><tr><th>Výkon</th><th>Vzorec</th><th>Co to je</th></tr></thead><tbody>
+<tr><td>P<sub>m</sub></td><td>P<sub>e</sub>·(1 − η<sub>m</sub>)</td><td>ztráty v převodech (tření ozubení, ložiska, brodění oleje, čerpadla)</td></tr>
+<tr><td>P<sub>δ</sub></td><td>F<sub>h</sub>·(v<sub>t</sub> − v)</td><td>ztráta prokluzem</td></tr>
+<tr><td>P<sub>f</sub></td><td>F<sub>f</sub>·v</td><td>ztráta valením (deformace pneumatiky a půdy, tvorba koleje)</td></tr>
+<tr><td>P<sub>s</sub></td><td>G·sin α·v</td><td>na stoupání (zvedání stroje; ze svahu se vrací)</td></tr>
+<tr><td>P<sub>a</sub></td><td>δ·m·a·v</td><td>na zrychlení</td></tr>
+<tr><td>P<sub>v</sub></td><td>F<sub>v</sub>·v</td><td>odpor vzduchu, u traktoru zanedbatelný</td></tr>
+<tr><td>P<sub>t</sub></td><td>F<sub>t</sub>·v</td><td><b>tahový výkon</b> na háku</td></tr>
+<tr><td>P<sub>PTO</sub>, P<sub>H</sub></td><td>M·ω, Q·p</td><td>výkon na vývodovém hřídeli a pro hydrauliku</td></tr>
+</tbody></table>
+<p>Ztrátové výkony jsou P<sub>m</sub>, P<sub>δ</sub> a P<sub>f</sub> (a odpor vzduchu). <b>Užitečné výkony</b> jsou tahový, na PTO, hydraulický a u dopravy výkon na přepravu nákladu včetně stoupání.</p>
+<h3>Účinnosti</h3>
+<ul>
+<li><b>Mechanická</b> η<sub>m</sub> = P<sub>k</sub>/P<sub>e</sub>: výkon na kolech děleno výkonem motoru. Mechanická převodovka 0,88–0,92, powershift a CVT o něco méně (0,82–0,88) kvůli hydraulice a lamelám.</li>
+<li><b>Prokluzová</b> η<sub>δ</sub> = v/v<sub>t</sub> = 1 − δ.</li>
+<li><b>Valivá</b> η<sub>f</sub> = F<sub>t</sub>/F<sub>h</sub> = F<sub>t</sub>/(F<sub>t</sub> + F<sub>f</sub>): jaká část hnací síly zbude na hák.</li>
+<li><b>Tahová</b> η<sub>T</sub> = P<sub>t</sub>/P<sub>e</sub> = η<sub>m</sub>·η<sub>δ</sub>·η<sub>f</sub>. Na betonu až 0,75–0,85, na strništi 0,6–0,7, na kypřené půdě 0,5–0,6. Pásy na poli vyšší.</li>
+<li><b>Celková hospodárnost</b> soupravy: měrná spotřeba na jednotku tahové práce m<sub>pt</sub> = M<sub>p</sub>/P<sub>t</sub> [g/kWh] nebo spotřeba na hektar.</li>
+</ul>
+<h3>Jak tahovou účinnost zvýšit</h3>
+<ul>
+<li>Pracovat při optimálním prokluzu (správný balast, ne příliš těžký ani lehký traktor).</li>
+<li>Nižší valivý odpor: radiální pneumatiky, nízký tlak na poli, vyšší na silnici, pásy na kypřené půdě, jezdit po ulehlém.</li>
+<li>Zatížit motor v oblasti nízké měrné spotřeby (vyšší stupeň a nižší otáčky, management motoru a převodovky).</li>
+<li>4K4 a správné rozložení zatížení náprav, kinematický předstih.</li>
+</ul>
+</div>
+<div class="side">
+<div class="box"><h3>Kam jde 101 kW motoru při orbě</h3>
+<p class="small mut">Příklad 8: F<sub>t</sub> = 35 kN, F<sub>f</sub> = 6 kN, v<sub>t</sub> = 8 km/h, v = 7 km/h, η<sub>m</sub> = 0,9.</p>
+<div class="bars">
+<div><div class="lbl">Tahový výkon P<sub>t</sub> = 35·7/3,6 = 68,1 kW (67 %)</div><div class="trk"><i class="u" style="width:67.3%"></i></div></div>
+<div><div class="lbl">Ztráta valením P<sub>f</sub> = 6·7/3,6 = 11,7 kW (12 %)</div><div class="trk"><i class="o" style="width:11.5%"></i></div></div>
+<div><div class="lbl">Ztráta prokluzem P<sub>δ</sub> = 41·1/3,6 = 11,4 kW (11 %)</div><div class="trk"><i class="z" style="width:11.2%"></i></div></div>
+<div><div class="lbl">Ztráty v převodech P<sub>m</sub> = 10,1 kW (10 %)</div><div class="trk"><i class="gz" style="width:10%"></i></div></div>
+</div>
+<p class="small">η<sub>T</sub> = 0,9 · 0,875 · 0,854 = 0,67. Na hák jdou zhruba dvě třetiny výkonu motoru.</p></div>
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>rovnice výkonové bilance</li><li>ztrátové výkony a vzorce</li><li>užitečné výkony</li><li>účinnosti mechanická, prokluzová, valivá a tahová</li><li>typické hodnoty podle povrchu</li><li>jak tahovou účinnost zvýšit</li></ol>
+<p class="trap"><b>Chyták:</b> Prokluzovou ztrátu počítej s hnací silou F<sub>h</sub>, ne s tahem F<sub>t</sub>: P<sub>δ</sub> = F<sub>h</sub>·(v<sub>t</sub> − v). Prokluzuje celé kolo, které tlačí F<sub>t</sub> i F<sub>f</sub>.</p></div>
+</div></div>
+</div></section>
+
+<section class="band alt" id="t13"><div class="wrap">
+<div class="th"><span class="no">13</span><div><h2>Tahové charakteristiky a sestavování traktorových souprav</h2><p class="dot">Průběhy veličin, změny podle povrchu a zatížení, volba stupně a nářadí · dotace 2/2</p></div></div>
+<p class="core">Tahová charakteristika ukazuje, jak se tahový výkon, rychlost, prokluz a spotřeba mění s tahovou silou na jednotlivých převodových stupních a na určitém povrchu. Z ní se volí převodový stupeň a šířka nářadí tak, aby traktor pracoval blízko maxima tahového výkonu, s přijatelným prokluzem a s motorem zatíženým na 80–90 %.</p>
+<div class="cols"><div>
+<h3>Co tahová charakteristika obsahuje</h3>
+<ul>
+<li>Na vodorovné ose je tahová síla F<sub>t</sub>. Na svislých osách pro každý převodový stupeň: <b>tahový výkon P<sub>t</sub></b>, <b>skutečná rychlost v</b>, <b>otáčky motoru</b>, <b>hodinová spotřeba M<sub>p</sub></b>, <b>měrná tahová spotřeba m<sub>pt</sub></b> a společná křivka <b>prokluzu δ</b> (ta na stupni nezávisí, jen na tahu a povrchu). Často i tahová účinnost.</li>
+<li><b>Měří se tahovou zkouškou:</b> traktor táhne brzdicí (dynamometrický) vůz přes siloměr. Na každém stupni se postupně zvyšuje odpor a zaznamenává se síla, rychlost (pátým kolem nebo radarem), otáčky kol a motoru a spotřeba. Standardní zkouška OECD je na betonu, pro praxi se měří i na strništi a orbě.</li>
+<li><b>Teoretická charakteristika</b> se počítá z vnější charakteristiky motoru, převodů a křivky tah–prokluz.</li>
+</ul>
+<h3>Jak se čte</h3>
+<ul>
+<li>Na každém stupni tahový výkon nejprve roste (regulátorová větev, motor drží otáčky), maximum má asi u jmenovitého výkonu motoru a pak klesá (motor se přetěžuje a otáčky padají, nebo roste prokluz).</li>
+<li>Na <b>nízkých stupních</b> omezuje tah <b>adheze</b>: dřív, než se motor zatíží, prokluz vyletí nad 15–20 %. Na <b>vysokých stupních</b> omezuje tah <b>výkon motoru</b>.</li>
+<li><b>Obálka</b> maxim všech stupňů je potenciální tahová charakteristika. K ní se blíží plynulá převodovka, protože může jet na libovolném „stupni“.</li>
+<li>Nejvyšší tahový výkon dávají stupně, kde se omezení motorem a adhezí potkávají, tedy kde je prokluz v optimu.</li>
+</ul>
+<h3>Změny v tahových charakteristikách</h3>
+<ul>
+<li><b>Povrch:</b> beton → strniště → orba. Klesá φ, roste f. Křivka prokluzu je strmější, maxima P<sub>t</sub> jsou nižší a posunou se k menším silám. Na orbě mají nízké stupně o hodně menší tahový výkon.</li>
+<li><b>Přitížení (balast):</b> větší adhezní tíha posune prokluz a maxima P<sub>t</sub> nízkých stupňů k vyšším tahům, ale zvýší valivý odpor. Pro rychlou lehkou práci se balast sundává.</li>
+<li><b>Pohon 4K4, dvojmontáž, pásy, nižší tlak v pneumatikách:</b> plošší křivka prokluzu, vyšší tah a P<sub>t</sub>.</li>
+<li><b>Motor:</b> vyšší výkon zvedne maxima vysokých stupňů. Větší převýšení momentu rozšíří oblast, kde stupeň vydrží přetížení bez řazení.</li>
+<li><b>Převodovka:</b> víc stupňů (hustší odstupňování) znamená, že vždy je nějaký stupeň blízko obálky.</li>
+</ul>
+<h3>Sestavování souprav (agregace)</h3>
+<ol>
+<li>Určit odpor nářadí: pluh R = k·B·h (k měrný odpor půdy, asi 30–90 kPa podle půdy; B šířka záběru, h hloubka), ostatní nářadí R = k<sub>B</sub>·B (kN na metr záběru).</li>
+<li>Agrotechnické požadavky: rozsah pracovní rychlosti (orba asi 6–10 km/h, setí 8–15 km/h), hloubka.</li>
+<li>Z tahové charakteristiky na daném povrchu vybrat stupeň s maximem P<sub>t</sub> v této rychlosti a k němu optimální tah F<sub>t,opt</sub>.</li>
+<li>Šířka záběru B = F<sub>t,opt</sub>/(k·h), zaokrouhlit na počet orebních těles.</li>
+<li>Kontrola: prokluz ≤ asi 15 %, motor zatížen na 80–90 % (rezerva na kolísání odporu), zatížení přední nápravy ≥ 20 % při přepravě, nosnost závěsu.</li>
+<li>Výkonnost W = 0,1·B·v·τ [ha/h] (B v m, v v km/h, τ součinitel využití času asi 0,6–0,85) a spotřeba na hektar.</li>
+</ol>
+<p>Hrubé pravidlo: tah traktoru je nejvýš asi 0,4–0,5 tíhy (κ<sub>opt</sub> na poli). Na pluh s odporem 25 kN je potřeba traktor kolem 6,4 t.</p>
+</div>
+<div class="side">
+<figure class="box">
+<h3>Tahová charakteristika na strništi</h3>
+<svg viewBox="0 0 452 285" role="img" aria-label="Tahová charakteristika: tahový výkon v závislosti na tahové síle pro pět převodových stupňů; nízké stupně omezuje prokluz při tahu kolem 40 kN, vysoké výkon motoru kolem 80 kW; křivka prokluzu stoupá s tahem">
+<path class="sk" d="M50 230H425M50 230V14M425 230V14"/>
+<path class="sm dash" d="M50 177.5H420M50 125H420M50 72.5H420"/>
+<path fill="none" stroke="var(--b)" stroke-width="2.2" d="M63.4,224.9 78.1,219.5 92.7,214.1 107.4,208.7 122.0,203.4 136.7,198.2 151.4,193.1 166.0,188.0 180.7,183.0 195.3,178.1 210.0,173.2 224.6,168.5 239.3,163.9 253.9,159.4 268.6,155.0 283.2,150.8 297.9,146.8 312.5,143.1 327.2,139.6 341.8,136.6 356.5,134.3 371.1,133.1 385.8,134.7"/>
+<path fill="none" stroke="var(--b)" stroke-width="2.2" d="M51.3,229.4 63.0,223.9 74.6,218.4 86.2,213.0 97.9,207.6 109.5,202.3 121.1,197.1 132.7,191.9 144.4,186.8 156.0,181.7 167.6,176.6 179.3,171.7 190.9,166.8 202.5,162.0 214.1,157.3 225.8,152.6 237.4,148.0 249.0,143.6 260.7,139.2 272.3,135.0 283.9,130.9 295.5,127.0 307.2,123.2 318.8,119.7 330.4,116.5 342.1,113.7 353.7,111.3 365.3,109.8 376.9,109.6"/>
+<path fill="none" stroke="var(--b)" stroke-width="2.2" d="M51.2,229.3 60.5,223.8 69.7,218.3 79.0,212.9 88.3,207.6 97.6,202.2 106.8,197.0 116.1,191.7 125.4,186.5 134.7,181.4 143.9,176.3 153.2,171.3 162.5,166.3 171.8,161.4 181.0,156.5 190.3,151.7 199.6,146.9 208.8,142.2 218.1,137.6 227.4,133.1 236.7,128.6 245.9,124.2 255.2,119.9 264.5,115.7 273.8,111.6 283.0,107.6 292.3,103.7 301.6,100.0 310.9,96.5 320.1,93.1 329.4,90.0 338.7,87.2 347.9,84.7 357.2,82.7 366.5,81.5 375.8,81.4 383.1,84.0"/>
+<path fill="none" stroke="var(--b)" stroke-width="2.2" d="M56.1,225.4 70.8,214.5 85.4,203.8 100.1,193.2 114.7,182.8 129.4,172.6 144.0,162.5 158.7,152.6 173.3,142.9 188.0,133.4 202.6,124.0 217.3,114.9 231.9,106.1 246.6,97.5 261.2,89.2 275.9,81.2 290.5,73.6 303.6,68.6 314.6,66.5 324.7,65.3 334.1,64.9 342.7,65.3 350.5,66.5 357.6,68.4 363.8,70.9 369.3,74.0 374.0,77.6 377.9,81.5 381.0,85.7 383.3,90.0 384.9,94.3 385.8,100.2"/>
+<path fill="none" stroke="var(--b)" stroke-width="2.2" d="M51.3,228.7 63.0,217.8 74.6,207.1 86.2,196.5 97.9,186.0 109.5,175.6 121.1,165.4 132.7,155.4 144.4,145.5 156.0,135.7 167.6,126.1 179.3,116.7 190.9,107.5 202.5,98.4 214.1,89.5 225.8,80.9 237.4,72.4 246.4,68.8 254.8,66.0 262.5,64.0 269.7,62.7 276.2,62.1 282.1,62.2 287.3,62.8 292.0,64.0 296.0,65.7 299.4,67.9 302.2,70.5 304.4,73.5 305.9,76.9 306.9,80.6 307.2,84.6"/>
+<path fill="none" stroke="var(--r)" stroke-width="2.2" stroke-dasharray="6 4" d="M50.0,225.8 66.4,224.1 82.9,222.3 99.3,220.4 115.8,218.5 132.2,216.4 148.7,214.2 165.1,211.8 181.6,209.3 198.0,206.5 214.4,203.5 230.9,200.3 247.3,196.7 263.8,192.7 280.2,188.2 296.7,183.1 313.1,177.0 321.3,173.5 329.6,169.7 337.8,165.3 346.0,160.4 354.2,154.6 362.4,147.7 370.7,139.1 378.9,127.6 387.1,110.4 395.3,75.1"/>
+<g class="tx" font-weight="700" style="paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round"><text x="352" y="128">I</text><text x="344" y="104">II</text><text x="336" y="78">III</text><text x="328" y="56">IV</text><text x="270" y="54">V</text></g>
+<g class="txs"><text x="44" y="234" text-anchor="end">0</text><text x="44" y="181.5" text-anchor="end">25</text><text x="44" y="129" text-anchor="end">50</text><text x="44" y="76.5" text-anchor="end">75</text><text x="44" y="24" text-anchor="end">100</text>
+<text x="431" y="181.5">10</text><text x="431" y="129">20</text><text x="431" y="76.5">30</text><text x="431" y="24">40</text>
+<text x="50" y="248" text-anchor="middle">0</text><text x="132.2" y="248" text-anchor="middle">10</text><text x="214.4" y="248" text-anchor="middle">20</text><text x="296.7" y="248" text-anchor="middle">30</text><text x="378.9" y="248" text-anchor="middle">40</text>
+<text x="418" y="266" text-anchor="end">tahová síla F<tspan font-size="9" dy="2">t</tspan><tspan dy="-2"> [kN]</tspan></text>
+<text x="8" y="12">P<tspan font-size="9" dy="2">t</tspan><tspan dy="-2"> [kW]</tspan></text><text x="384" y="12">δ [%]</text></g>
+<text x="160" y="226" class="tx" fill="var(--r)">prokluz δ</text>
+</svg>
+<figcaption>Spočítaný traktor 7 t, 110 kW, 4K4, φ = 0,7, f = 0,08, pět stupňů. Stupně I–III omezuje adheze (maximum P<sub>t</sub> mají až při prokluzu 17–19 %), IV a V výkon motoru (asi 80 kW na háku, kolem 70 % výkonu motoru).</figcaption>
+</figure>
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>definice, co je na osách</li><li>tahová zkouška a teoretický výpočet</li><li>průběhy na stupních, omezení adhezí a motorem, obálka</li><li>změny: povrch, balast, pneumatiky, 4K4, motor</li><li>postup sestavení soupravy, odpor pluhu</li><li>kontrola a výkonnost</li></ol>
+<p class="trap"><b>Chyták:</b> Nejvyšší tah dává nejnižší stupeň, ale nejvyšší tahový výkon ne. Na nízkém stupni je rychlost malá a tah omezuje prokluz, takže P<sub>t</sub> = F<sub>t</sub>·v vyjde menší.</p></div>
+</div></div>
+</div></section>
+
+<section class="band" id="t14"><div class="wrap">
+<div class="th"><span class="no">14</span><div><h2>Karoserie a ergonomie</h2><p class="dot">a) pracoviště obsluhy z hlediska ergonomie; b) hlučnost a vibrace · dotace 2/2</p></div></div>
+<p class="core">Ergonomie přizpůsobuje stroj člověku: kabina chrání před převrácením, padajícími předměty, prachem, chemikáliemi, hlukem, vibracemi a klimatem a ovládání je v dosahu, logické a s malými silami. Hluk a vibrace se hodnotí váženými hladinami přepočtenými na osmihodinovou směnu a mají zákonné limity.</p>
+<div class="cols"><div>
+<h3>a) Pracoviště obsluhy</h3>
+<ul>
+<li><b>Ochranné konstrukce:</b> ROPS (proti převrácení, rám nebo kabina, zkoušky OECD), FOPS (proti padajícím předmětům: lesní, stavební stroje, nakladače), OPS (proti vnikajícím předmětům). Bezpečnostní pás je součást ochrany.</li>
+<li><b>Rozměry a antropometrie:</b> pracoviště musí vyhovět obsluze od 5. do 95. percentilu. Nastavitelné sedadlo (výška, podélně, sklon opěradla, bederní opěrka), nastavitelný volant (sklon a výška) a loketní opěrka s ovladači.</li>
+<li><b>Ovladače:</b> v dosahu a v zóně pohodlného pohybu ruky, seskupené podle funkce a pořadí použití, se smyslem pohybu podle reakce stroje (páka dopředu = jízda dopředu), barevně a tvarově odlišené, s rozumnou silou na ovládání. Dnes multifunkční joystick, programovatelná tlačítka a souvrati v paměti.</li>
+<li><b>Informační systém:</b> přístroje a displej v zorném poli, ISOBUS terminál, výstražné signály vizuálně i zvukově, monitoring nářadí kamerami.</li>
+<li><b>Výhled:</b> úzká kapota, prosklená kabina, střešní okno pro čelní nakladač, zrcátka a kamery. Kabina s velkými skly ale zahřívá, a proto je nutná klimatizace.</li>
+<li><b>Mikroklima:</b> topení, klimatizace, větrání s přetlakem a filtry. <b>Kategorie kabin</b> (EN 15695): 1 bez ochrany, 2 proti prachu, 3 proti prachu a aerosolům, 4 i proti parám (postřik pesticidy, uhlíkový filtr).</li>
+<li><b>Vstup a výstup:</b> schody, madla, dveře na obou stranách nebo nouzový východ. Osvětlení pro noční práci.</li>
+<li><b>Zátěž obsluhy:</b> autopilot, automatizace souvratí a plynulá převodovka snižují únavu. Ergonomie je součást bezpečnosti, protože unavená obsluha chybuje.</li>
+</ul>
+<h3>b) Hlučnost</h3>
+<ul>
+<li><b>Hladina akustického tlaku</b> L = 20·log(p/p<sub>0</sub>) [dB], p<sub>0</sub> = 20 µPa (práh slyšení). Ucho nejlépe slyší 1–4 kHz, proto se měří přes <b>filtr A</b> → dB(A).</li>
+<li><b>Ekvivalentní hladina</b> L<sub>Aeq</sub> zprůměruje proměnlivý hluk energeticky. Normovaná na osmihodinovou směnu je <b>L<sub>AEX,8h</sub></b>.</li>
+<li><b>Sčítání:</b> L = 10·log Σ 10<sup>L<sub>i</sub>/10</sup>. Dva stejné zdroje dají +3 dB, deset stejných +10 dB. Zdroj o 10 dB slabší celkový hluk prakticky nezvýší.</li>
+<li><b>Limit</b> v ČR (NV 272/2011): přípustný expoziční limit <b>85 dB(A)</b> za osmihodinovou směnu. Nad 80 dB musí zaměstnavatel poskytnout chrániče sluchu, nad 85 dB je nutné je nosit. Směrnice 2003/10/ES má akční hodnoty 80 a 85 dB a limitní hodnotu 87 dB(A), do které se započítává útlum chráničů.</li>
+<li><b>Zdroje:</b> motor (spalování, mechanika), sání a výfuk, ventilátor chlazení, převodovka, hydraulika, pneumatiky a pásy, nářadí.</li>
+<li><b>Snižování:</b> u zdroje (zapouzdření motoru, tlumiče, pomaloběžný ventilátor, Common Rail s předvstřikem), na cestě (kabina na pružných silentblocích, izolace, těsnění, vrstvená skla, oddělení od rámu) a u člověka (chrániče sluchu, zkrácení expozice). Moderní kabiny mají 70–75 dB(A), staré traktory bez kabiny přes 90.</li>
+</ul>
+<h3>b) Vibrace</h3>
+<ul>
+<li><b>Celkové vibrace</b> (přes sedadlo a podlahu, 0,5–80 Hz) a <b>vibrace ruka–paže</b> (volant, páky, 8–1 000 Hz). Hodnotí se vážené efektivní zrychlení a<sub>w</sub> v m/s² ve třech osách.</li>
+<li>Lidské tělo má rezonanci ve svislém směru asi 4–8 Hz (vnitřnosti, páteř), ve vodorovném 1–2 Hz. Traktor bez odpružení jezdí přesně v tomto pásmu, zvlášť s neseným nářadím a na tvrdých pneumatikách.</li>
+<li><b>Denní expozice</b> A(8) = a<sub>w</sub>·√(T/8 h).</li>
+<li><b>Limity:</b> v ČR je podle NV 272/2011 přípustný expoziční limit A(8) pro celkové vibrace <b>0,5 m/s²</b> a pro ruka–paže <b>2,5 m/s²</b>. Směrnice 2002/44/ES má tyto hodnoty jako akční a limitní hodnoty až 1,15 a 5 m/s². České nařízení je tedy přísnější.</li>
+<li><b>Následky:</b> poškození páteře (bederní), únava, nevolnost, u ruka–paže poruchy cév a nervů (bílé prsty).</li>
+<li><b>Snižování:</b> odpružené sedadlo (mechanicky, vzduchem, aktivně; přizpůsobené hmotnosti řidiče), odpružená kabina, odpružená přední náprava, tlumení kmitání neseného nářadí hydraulikou (při přepravě), správný tlak v pneumatikách a rychlost.</li>
+</ul>
+</div>
+<div class="side">
+<div class="box"><h3>Limity do kapsy</h3>
+<table class="stack"><thead><tr><th>Co</th><th>ČR, NV 272/2011</th><th>Směrnice EU</th></tr></thead><tbody>
+<tr><td>hluk L<sub>AEX,8h</sub></td><td>limit 85 dB(A), chrániče nad 80</td><td>akční 80 a 85, limitní 87 dB(A)</td></tr>
+<tr><td>celkové vibrace A(8)</td><td>limit 0,5 m/s²</td><td>akční 0,5, limitní 1,15 m/s²</td></tr>
+<tr><td>vibrace ruka–paže A(8)</td><td>limit 2,5 m/s²</td><td>akční 2,5, limitní 5 m/s²</td></tr>
+</tbody></table>
+<p class="small mut">U zkoušky řekni, podle čeho číslo uvádíš. České nařízení používá u vibrací jako limit to, co je ve směrnici akční hodnota.</p></div>
+<div class="box"><h3>Sčítání hluku</h3>
+<p class="small">Motor 85 dB, převodovka 83 dB, ventilátor 80 dB: L = 10·log(10<sup>8,5</sup> + 10<sup>8,3</sup> + 10<sup>8,0</sup>) = <b>87,9 dB</b>. Nejhlasitější zdroj rozhoduje. Ztišit ventilátor nepomůže, ztišit motor ano.</p></div>
+<div class="box"><h3>Osnova odpovědi</h3><ol class="os"><li>cíl ergonomie</li><li>ochranné konstrukce ROPS, FOPS, OPS</li><li>sedadlo, ovladače, informace, výhled</li><li>mikroklima a kategorie kabin</li><li>hluk: dB(A), sčítání, limity, snižování</li><li>vibrace: druhy, rezonance, A(8), limity, snižování</li></ol>
+<p class="trap"><b>Chyták:</b> Decibely se nesčítají aritmeticky. 80 dB + 80 dB je 83 dB, ne 160. A vibrace se počítají na osm hodin odmocninou času: polovina směny sníží A(8) jen asi o 29 %, ne na polovinu.</p></div>
+</div></div>
+</div></section>
+
+<section class="band alt" id="priklady"><div class="wrap">
+<h2>Řešené příklady</h2>
+<p class="intro">Nejdřív zkus spočítat sám, pak rozbal řešení. Příklady jsou sestavené podle typických zkouškových úloh. Až budeš mít zadání z cvičení, sjeď si je stejným postupem.</p>
+<div class="exgrid">
+
+<article class="ex"><h3>1. Parametry motoru <span>okruh 3</span></h3>
+<p>Šestiválec: vrtání D = 105 mm, zdvih Z = 127 mm, kompresní objem V<sub>k</sub> = 70 cm³. Při jmenovitých otáčkách 2 200 min⁻¹ dává moment 700 N·m. Spočítej zdvihový objem, výkon, střední efektivní tlak, střední pístovou rychlost, litrový výkon a kompresní poměr.</p>
+<details><summary>Řešení</summary><ol>
+<li>V<sub>z</sub> = π·0,105²/4 · 0,127 = 1,0997·10⁻³ m³ = 1 099,7 cm³; V = 6 · 1,0997 = <b>6,60 dm³</b>.</li>
+<li>P = M·n/9 550 = 700 · 2 200/9 550 = <b>161,3 kW</b>.</li>
+<li>p<sub>e</sub> = 120·P/(V·n) = 120 · 161,3/(6,598 · 2 200) = <b>1,33 MPa</b> (přeplňovaný motor).</li>
+<li>c<sub>s</sub> = Z·n/30 = 0,127 · 2 200/30 = <b>9,31 m/s</b>.</li>
+<li>P<sub>L</sub> = 161,3/6,598 = <b>24,4 kW/dm³</b>.</li>
+<li>ε = (1 099,7 + 70)/70 = <b>16,7</b>; Z/D = 1,21, tedy dlouhozdvihový motor.</li>
+</ol></details></article>
+
+<article class="ex"><h3>2. Spotřeba a účinnost <span>okruh 3, 7</span></h3>
+<p>Motor z příkladu 1 má při jmenovitém výkonu měrnou spotřebu 215 g/kWh. Nafta: H<sub>u</sub> = 42,5 MJ/kg, ρ = 835 kg/m³. Jaká je hodinová spotřeba a efektivní účinnost?</p>
+<details><summary>Řešení</summary><ol>
+<li>M<sub>p</sub> = m<sub>pe</sub>·P/1 000 = 215 · 161,3/1 000 = <b>34,7 kg/h</b>.</li>
+<li>V litrech: 34,7/0,835 = <b>41,5 l/h</b>.</li>
+<li>η<sub>e</sub> = 3 600/(m<sub>pe</sub>·H<sub>u</sub>) = 3 600/(215 · 42,5) = <b>0,394</b>.</li>
+<li>Kontrola: příkon v palivu 34,7 kg/h · 42,5 MJ/kg/3 600 = 409,5 kW; 161,3/409,5 = 0,394.</li>
+</ol></details></article>
+
+<article class="ex"><h3>3. Převýšení momentu <span>okruh 5</span></h3>
+<p>Jmenovitý moment 700 N·m při 2 200 min⁻¹, maximální 950 N·m při 1 500 min⁻¹. Urči převýšení momentu, pružnost otáček, součinitel přizpůsobivosti a výkon při maximálním momentu.</p>
+<details><summary>Řešení</summary><ol>
+<li>μ<sub>M</sub> = (950 − 700)/700 = <b>35,7 %</b>.</li>
+<li>e<sub>n</sub> = 2 200/1 500 = <b>1,47</b>.</li>
+<li>e = (950/700) · (2 200/1 500) = 1,357 · 1,467 = <b>1,99</b>.</li>
+<li>P při M<sub>max</sub> = 950 · 1 500/9 550 = <b>149,2 kW</b>. Motor tedy při poklesu otáček o 32 % ztratí jen 7,5 % výkonu.</li>
+</ol></details></article>
+
+<article class="ex"><h3>4. Hnací síla a adheze <span>okruh 6, 10</span></h3>
+<p>Motor dává 700 N·m při 2 200 min⁻¹. Celkový převod je 90, dynamický poloměr kol 0,85 m, η<sub>m</sub> = 0,9. Traktor 4K4 váží 7 t, φ = 0,6. Jakou hnací sílu dá motor, jakou teoretickou rychlost a přenesou to kola?</p>
+<details><summary>Řešení</summary><ol>
+<li>F<sub>h</sub> = M·i<sub>c</sub>·η<sub>m</sub>/r<sub>d</sub> = 700 · 90 · 0,9/0,85 = <b>66,7 kN</b>.</li>
+<li>Otáčky kol 2 200/90 = 24,4 min⁻¹. Bez prokluzu bereme r<sub>v</sub> ≈ r<sub>d</sub>: v<sub>t</sub> = 2π·0,85·24,4/60 = 2,18 m/s = <b>7,8 km/h</b>.</li>
+<li>Adhezní mez: φ·G = 0,6 · 68,67 = <b>41,2 kN</b>. Kola tolik nepřenesou a začnou prokluzovat.</li>
+<li>Na mez adheze stačí převod i<sub>c</sub> = 41 200 · 0,85/(700 · 0,9) ≈ 56. Na tomto stupni motor využiješ rychleji (asi 12,7 km/h teoreticky), nebo traktor dovážíš.</li>
+</ol></details></article>
+
+<article class="ex"><h3>5. Jízdní odpory nákladního auta <span>okruh 6</span></h3>
+<p>Souprava 40 t jede 80 km/h do stoupání 3 %. f = 0,007, c<sub>x</sub> = 0,6, čelní plocha 9 m², ρ = 1,2 kg/m³, η<sub>m</sub> = 0,9. Spočítej odpory a potřebný výkon motoru.</p>
+<details><summary>Řešení</summary><ol>
+<li>G = 40 000 · 9,81 = 392,4 kN; α = arctg 0,03 = 1,72°.</li>
+<li>F<sub>f</sub> = f·G·cos α = 0,007 · 392,4 · 0,9996 = <b>2,75 kN</b>.</li>
+<li>F<sub>s</sub> = G·sin α = 392,4 · 0,0300 = <b>11,77 kN</b>.</li>
+<li>v = 22,2 m/s; F<sub>v</sub> = ½ · 1,2 · 0,6 · 9 · 22,2² = <b>1,60 kN</b>.</li>
+<li>F = 16,1 kN; výkon na kolech 16,1 · 22,2 = <b>358 kW</b>, motor 358/0,9 = <b>398 kW</b>.</li>
+<li>Stoupání dělá 73 % odporu. Na rovině by stačilo asi 97 kW na kolech, tedy 107 kW motoru.</li>
+</ol></details></article>
+
+<article class="ex"><h3>6. Reakce na nápravách při tahu <span>okruh 9</span></h3>
+<p>Traktor 7 t, rozvor 2,8 m, těžiště 1,1 m před zadní nápravou. Hák ve výšce 0,55 m. Spočítej zatížení náprav bez tahu a při tahu 30 kN.</p>
+<details><summary>Řešení</summary><ol>
+<li>G = 68,67 kN.</li>
+<li>Bez tahu: Z<sub>p</sub> = G·a/L = 68,67 · 1,1/2,8 = <b>26,98 kN (39 %)</b>, Z<sub>z</sub> = 41,69 kN.</li>
+<li>S tahem: Z<sub>p</sub> = (75,54 − 30 · 0,55)/2,8 = <b>21,08 kN (31 %)</b>, Z<sub>z</sub> = <b>47,59 kN</b>.</li>
+<li>Tah přesunul na zadní nápravu 30 · 0,55/2,8 = 5,9 kN.</li>
+</ol></details></article>
+
+<article class="ex"><h3>7. Nesené nářadí a přední závaží <span>okruh 9</span></h3>
+<p>Traktor z příkladu 6 veze zvednuté nářadí G<sub>n</sub> = 20 kN, těžiště 1,6 m za zadní nápravou. Je řiditelný (aspoň 20 % na přední nápravě)? Kolik závaží dát 1,0 m před přední nápravu?</p>
+<details><summary>Řešení</summary><ol>
+<li>Z<sub>p</sub> = (G·a − G<sub>n</sub>·c)/L = (75,54 − 32)/2,8 = <b>15,55 kN</b>.</li>
+<li>Celkem 88,67 kN; 15,55/88,67 = <b>17,5 %</b>, tedy méně než 20 %.</li>
+<li>Závaží je 3,8 m před zadní nápravou: Z<sub>p</sub>' = 15,55 + G<sub>b</sub>·3,8/2,8 ≥ 0,2·(88,67 + G<sub>b</sub>).</li>
+<li>1,157·G<sub>b</sub> ≥ 2,18 → G<sub>b</sub> = <b>1,89 kN ≈ 193 kg</b>. Prakticky dáš 200 kg a víc.</li>
+<li>Pozor: pravidlo 20 % se v literatuře formuluje různě (z celé soupravy nebo z traktoru). Napiš, ze které hmotnosti počítáš.</li>
+</ol></details></article>
+
+<article class="ex"><h3>8. Výkonová bilance při orbě <span>okruh 12</span></h3>
+<p>Tah 35 kN, valivý odpor 6 kN, teoretická rychlost 8 km/h, skutečná 7 km/h, η<sub>m</sub> = 0,9. Spočítej prokluz, účinnosti, tahový výkon, výkon motoru a ztráty.</p>
+<details><summary>Řešení</summary><ol>
+<li>δ = 1 − 7/8 = <b>12,5 %</b>; η<sub>δ</sub> = 0,875.</li>
+<li>F<sub>h</sub> = 35 + 6 = 41 kN; η<sub>f</sub> = 35/41 = <b>0,854</b>.</li>
+<li>η<sub>T</sub> = 0,9 · 0,875 · 0,854 = <b>0,672</b>.</li>
+<li>P<sub>t</sub> = 35 · 7/3,6 = <b>68,1 kW</b>; P<sub>e</sub> = 68,1/0,672 = <b>101,2 kW</b>.</li>
+<li>Ztráty: převody 10,1 kW, prokluz 41 · 1/3,6 = 11,4 kW, valení 6 · 7/3,6 = 11,7 kW. Součet se vrátí na 101,2 kW.</li>
+</ol></details></article>
+
+<article class="ex"><h3>9. Sestavení soupravy s pluhem <span>okruh 13</span></h3>
+<p>Pětiradličný pluh, záběr tělesa 0,4 m, hloubka 0,25 m, měrný odpor půdy 50 kPa, rychlost 7 km/h. Jaký tah a tahový výkon pluh potřebuje, jaký výkon motoru (η<sub>T</sub> = 0,65, motor zatížený na 85 %) a jak těžký traktor (κ = 0,4)?</p>
+<details><summary>Řešení</summary><ol>
+<li>R = k·B·h = 50 · 2,0 · 0,25 = <b>25 kN</b>.</li>
+<li>P<sub>t</sub> = 25 · 7/3,6 = <b>48,6 kW</b>.</li>
+<li>P<sub>e</sub> = 48,6/0,65 = 74,8 kW; při zatížení 85 % jmenovitý výkon 74,8/0,85 = <b>88 kW</b>.</li>
+<li>Tíha: G = R/κ = 25/0,4 = 62,5 kN, tedy <b>asi 6,4 t</b> včetně závaží.</li>
+<li>Výkonnost W = 0,1·B·v·τ = 0,1 · 2 · 7 · 0,75 = <b>1,05 ha/h</b>.</li>
+</ol></details></article>
+
+<article class="ex"><h3>10. 4K2 proti 4K4 <span>okruh 10</span></h3>
+<p>Traktor 70 kN má na zadní nápravě 65 % tíhy. φ = 0,55, f = 0,1. Jaký největší tah dá s pohonem zadní nápravy a jaký s pohonem obou?</p>
+<details><summary>Řešení</summary><ol>
+<li>4K2: G<sub>h</sub> = 0,65 · 70 = 45,5 kN; F<sub>h</sub> = 0,55 · 45,5 = 25,0 kN; F<sub>t</sub> = 25,0 − 0,1 · 70 = <b>18,0 kN</b>.</li>
+<li>4K4: F<sub>h</sub> = 0,55 · 70 = 38,5 kN; F<sub>t</sub> = 38,5 − 7 = <b>31,5 kN</b>.</li>
+<li>Zjednodušení: přenos zatížení tahem by u 4K2 zadní nápravu ještě přitížil, takže skutečný rozdíl je o něco menší. Princip ale platí: u 4K4 je adhezní celá tíha.</li>
+</ol></details></article>
+
+<article class="ex"><h3>11. Kontaktní tlak <span>okruh 9</span></h3>
+<p>Kolo nese 25 kN na styčné ploše 0,60 × 0,45 m. Pásový traktor 12,2 t (120 kN) má dva pásy 0,6 m široké s délkou dotyku 2,5 m. Porovnej měrné tlaky.</p>
+<details><summary>Řešení</summary><ol>
+<li>Kolo: q = 25/(0,60 · 0,45) = <b>92,6 kPa</b>.</li>
+<li>Pásy: q = 120/(2 · 0,6 · 2,5) = <b>40 kPa</b>.</li>
+<li>Pásy mají průměrný tlak méně než poloviční. Pod pojezdovými koly jsou ale špičky, takže skutečné maximum je vyšší.</li>
+</ol></details></article>
+
+<article class="ex"><h3>12. Výška těžiště zvednutím nápravy <span>okruh 11</span></h3>
+<p>Traktor z příkladu 6 (Z<sub>p</sub> = 26,98 kN) se přední nápravou zvedne o 0,6 m. Váha pod přední nápravou pak ukáže 25,90 kN. Poloměr kol (osy náprav) 0,85 m. Jak vysoko je těžiště?</p>
+<details><summary>Řešení</summary><ol>
+<li>sin α = 0,6/2,8 → α = 12,37°, tg α = 0,219.</li>
+<li>ΔZ = 26,98 − 25,90 = 1,08 kN.</li>
+<li>h = r + L·ΔZ/(G·tg α) = 0,85 + 2,8 · 1,08/(68,67 · 0,219) = 0,85 + 0,20 = <b>1,05 m</b>.</li>
+<li>Malé ΔZ se špatně měří, proto se náprava zvedá co nejvýš a váží přesně.</li>
+</ol></details></article>
+
+<article class="ex"><h3>13. Meze na svahu <span>okruh 11</span></h3>
+<p>Traktor: rozchod 1,9 m, těžiště 1,05 m vysoko a 1,1 m před zadní nápravou, rozvor 2,8 m. φ = 0,55, f = 0,08. Urči statické meze.</p>
+<details><summary>Řešení</summary><ol>
+<li>Příčné převrácení: tg β = 1,9/(2 · 1,05) = 0,905 → <b>42,1°</b>.</li>
+<li>Boční smyk: tg β = 0,55 → <b>28,8°</b>, nastane dřív.</li>
+<li>Podélně dozadu: tg α = 1,1/1,05 → <b>46,3°</b>; dopředu tg α = 1,7/1,05 → <b>58,3°</b>.</li>
+<li>Stoupavost 4K4 bez tahu: tg α = φ − f = 0,47 → <b>25,2°</b>.</li>
+<li>Rozhoduje nejmenší, tedy stoupavost a smyk. Po bezpečnostní rezervě na dynamiku zbude reálná svahová dostupnost kolem 15°.</li>
+</ol></details></article>
+
+<article class="ex"><h3>14. Sčítání hluku <span>okruh 14</span></h3>
+<p>Motor 85 dB, převodovka 83 dB, ventilátor 80 dB. Jaká je celková hladina? Co dají dva stejné zdroje po 80 dB?</p>
+<details><summary>Řešení</summary><ol>
+<li>L = 10·log(10<sup>8,5</sup> + 10<sup>8,3</sup> + 10<sup>8,0</sup>) = 10·log(3,16·10⁸ + 2,00·10⁸ + 1,00·10⁸) = <b>87,9 dB</b>.</li>
+<li>Dva zdroje po 80 dB: 80 + 10·log 2 = <b>83,0 dB</b>.</li>
+</ol></details></article>
+
+<article class="ex"><h3>15. Denní expozice vibracím <span>okruh 14</span></h3>
+<p>Řidič sedí 6 hodin na sedadle s váženým zrychlením a<sub>w</sub> = 0,7 m/s². Překročí hodnotu 0,5 m/s²? Jak dlouho by mohl jezdit, aby ji nepřekročil?</p>
+<details><summary>Řešení</summary><ol>
+<li>A(8) = 0,7 · √(6/8) = <b>0,61 m/s²</b>. V ČR je to překročení přípustného expozičního limitu 0,5 m/s² (NV 272/2011). Podle směrnice EU jde o překročení akční hodnoty, limitní je 1,15.</li>
+<li>T = 8·(0,5/0,7)² = <b>4,1 h</b>. Lepší řešení je kvalitnější odpružené sedadlo nebo odpružená náprava.</li>
+</ol></details></article>
+
+</div>
+</div></section>
+
+<section class="band" id="kalk"><div class="wrap">
+<h2>Kalkulačka na příklady</h2>
+<p class="intro">Ukázkové hodnoty jsou z řešených příkladů, přepiš je svými. Výsledek se přepočítá hned při psaní. Hodí se na kontrolu ručního výpočtu.</p>
+<div class="cgrid">
+<div class="calc"><h3>Motor</h3>
+<label for="e-D">Vrtání D [mm]<input id="e-D" type="number" step="any" inputmode="decimal" value="105"></label>
+<label for="e-Z">Zdvih Z [mm]<input id="e-Z" type="number" step="any" inputmode="decimal" value="127"></label>
+<label for="e-i">Počet válců i<input id="e-i" type="number" step="any" inputmode="decimal" value="6"></label>
+<label for="e-n">Otáčky n [min⁻¹]<input id="e-n" type="number" step="any" inputmode="decimal" value="2200"></label>
+<label for="e-M">Moment M [N·m]<input id="e-M" type="number" step="any" inputmode="decimal" value="700"></label>
+<label for="e-m">Měrná spotřeba [g/kWh]<input id="e-m" type="number" step="any" inputmode="decimal" value="215"></label>
+<div class="res"><div><span>Objem V</span><b id="e-V">–</b></div><div><span>Výkon P</span><b id="e-P">–</b></div><div><span>Střední efektivní tlak</span><b id="e-pe">–</b></div><div><span>Pístová rychlost</span><b id="e-cs">–</b></div><div><span>Spotřeba nafty</span><b id="e-Mp">–</b></div><div><span>Účinnost η<sub>e</sub></span><b id="e-eta">–</b></div></div>
+</div>
+<div class="calc"><h3>Výkonová bilance</h3>
+<label for="b-Ft">Tah F<sub>t</sub> [kN]<input id="b-Ft" type="number" step="any" inputmode="decimal" value="35"></label>
+<label for="b-Ff">Valivý odpor F<sub>f</sub> [kN]<input id="b-Ff" type="number" step="any" inputmode="decimal" value="6"></label>
+<label for="b-vt">Teoretická rychlost v<sub>t</sub> [km/h]<input id="b-vt" type="number" step="any" inputmode="decimal" value="8"></label>
+<label for="b-v">Skutečná rychlost v [km/h]<input id="b-v" type="number" step="any" inputmode="decimal" value="7"></label>
+<label for="b-em">Mechanická účinnost η<sub>m</sub><input id="b-em" type="number" step="any" inputmode="decimal" value="0.9"></label>
+<div class="res"><div><span>Prokluz δ</span><b id="b-d">–</b></div><div><span>η<sub>δ</sub> · η<sub>f</sub> · η<sub>T</sub></span><b id="b-eta">–</b></div><div><span>Tahový výkon P<sub>t</sub></span><b id="b-Pt">–</b></div><div><span>Výkon motoru P<sub>e</sub></span><b id="b-Pe">–</b></div><div><span>Ztráty převody / prokluz / valení</span><b id="b-z">–</b></div></div>
+</div>
+<div class="calc"><h3>Jízdní odpory</h3>
+<label for="j-m">Hmotnost m [t]<input id="j-m" type="number" step="any" inputmode="decimal" value="40"></label>
+<label for="j-v">Rychlost v [km/h]<input id="j-v" type="number" step="any" inputmode="decimal" value="80"></label>
+<label for="j-f">Valivý odpor f<input id="j-f" type="number" step="any" inputmode="decimal" value="0.007"></label>
+<label for="j-s">Stoupání [%]<input id="j-s" type="number" step="any" inputmode="decimal" value="3"></label>
+<label for="j-cx">Součinitel c<sub>x</sub><input id="j-cx" type="number" step="any" inputmode="decimal" value="0.6"></label>
+<label for="j-S">Čelní plocha S [m²]<input id="j-S" type="number" step="any" inputmode="decimal" value="9"></label>
+<label for="j-e">Mechanická účinnost η<sub>m</sub><input id="j-e" type="number" step="any" inputmode="decimal" value="0.9"></label>
+<div class="res"><div><span>F<sub>f</sub> / F<sub>s</sub> / F<sub>v</sub></span><b id="j-F3">–</b></div><div><span>Celkový odpor</span><b id="j-F">–</b></div><div><span>Výkon na kolech</span><b id="j-P">–</b></div><div><span>Výkon motoru</span><b id="j-Pe">–</b></div></div>
+</div>
+<div class="calc"><h3>Nápravy traktoru</h3>
+<label for="n-m">Hmotnost traktoru [t]<input id="n-m" type="number" step="any" inputmode="decimal" value="7"></label>
+<label for="n-L">Rozvor L [m]<input id="n-L" type="number" step="any" inputmode="decimal" value="2.8"></label>
+<label for="n-a">Těžiště před zadní nápravou a [m]<input id="n-a" type="number" step="any" inputmode="decimal" value="1.1"></label>
+<label for="n-Ft">Tah F<sub>t</sub> [kN]<input id="n-Ft" type="number" step="any" inputmode="decimal" value="0"></label>
+<label for="n-ht">Výška háku h<sub>t</sub> [m]<input id="n-ht" type="number" step="any" inputmode="decimal" value="0.55"></label>
+<label for="n-Gn">Nesené nářadí G<sub>n</sub> [kN]<input id="n-Gn" type="number" step="any" inputmode="decimal" value="20"></label>
+<label for="n-c">Nářadí za zadní nápravou c [m]<input id="n-c" type="number" step="any" inputmode="decimal" value="1.6"></label>
+<div class="res"><div><span>Přední náprava Z<sub>p</sub></span><b id="n-Zp">–</b></div><div><span>Zadní náprava Z<sub>z</sub></span><b id="n-Zz">–</b></div><div><span>Závaží 1 m před přední nápravu</span><b id="n-Gb">–</b></div></div>
+</div>
+<div class="calc"><h3>Hluk a vibrace</h3>
+<label for="h-1">Zdroj 1 [dB]<input id="h-1" type="number" step="any" inputmode="decimal" value="85"></label>
+<label for="h-2">Zdroj 2 [dB]<input id="h-2" type="number" step="any" inputmode="decimal" value="83"></label>
+<label for="h-3">Zdroj 3 [dB] (prázdné = nic)<input id="h-3" type="number" step="any" inputmode="decimal" value="80"></label>
+<label for="h-aw">Vibrace a<sub>w</sub> [m/s²]<input id="h-aw" type="number" step="any" inputmode="decimal" value="0.7"></label>
+<label for="h-T">Doba expozice T [h]<input id="h-T" type="number" step="any" inputmode="decimal" value="6"></label>
+<div class="res"><div><span>Celková hladina hluku</span><b id="h-L">–</b></div><div><span>Denní expozice A(8)</span><b id="h-A">–</b></div><div><span>Proti limitům</span><b id="h-st">–</b></div></div>
+</div>
+</div>
+</div></section>
+
+<section class="band test" id="test"><div class="wrap">
+<h2>Samotest</h2>
+<p class="intro">Přečti otázku a odpověz nahlas, jako u zkoušky. Pak si odpověď ukaž a označ, jestli ji umíš. Označení si pamatuje tento prohlížeč.</p>
+<div class="tools">
+<select id="k-ok" aria-label="Okruh">
+<option value="0">Všechny okruhy</option>
+<option value="1">1 Koncepce</option><option value="2">2 Rozdělení motorů</option><option value="3">3 Parametry motorů</option><option value="4">4 Příslušenství</option><option value="5">5 Charakteristiky</option><option value="6">6 Přenos hnací síly</option><option value="7">7 Paliva</option><option value="8">8 Emise</option><option value="9">9 Silové řešení</option><option value="10">10 Adheze a prokluz</option><option value="11">11 Svah a těžiště</option><option value="12">12 Výkonová bilance</option><option value="13">13 Tahové charakteristiky</option><option value="14">14 Ergonomie</option>
+</select>
+<label class="chk"><input type="checkbox" id="k-jen"> Jen ty, které ještě neumím</label>
+<button type="button" class="btn" id="k-mix">Zamíchat</button>
+<button type="button" class="btn" id="k-reset">Začít znovu</button>
+<div class="prog"><span id="k-stav">Umím 0</span><div class="pbar"><i id="k-bar"></i></div></div>
+</div>
+<div class="kgrid" id="kg"></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p>Stránka je sestavená z běžné učebnicové látky o traktorech, automobilech a spalovacích motorech, zatím bez podkladů z vašich přednášek. Hodnoty jsou orientační. Kde se přednášky nebo cvičení liší, platí přednášky.</p>
+</div></footer>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const nf=(x,d=1)=>Number.isFinite(x)?x.toLocaleString('cs-CZ',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+const R2D=180/Math.PI;
+
+/* traktor na svahu v záhlaví */
+const SV={G:68.67,L:2.8,a:1.1,h:1.05,ht:0.55,phi:0.6,f:0.08};
+let pohon=4;
+const svB=[...document.querySelectorAll('.seg button')];
+function rot(x,y,deg){const r=deg/R2D,c=Math.cos(r),s=Math.sin(r),dx=x-230,dy=y-270;return[230+dx*c+dy*s,270-dx*s+dy*c]}
+function sv(){
+const Ft=+$('sv-f').value,al=+$('sv-a').value,r=al/R2D,{G,L,a,h,ht,phi,f}=SV;
+const Gn=G*Math.cos(r),Gt=G*Math.sin(r);
+const Zp=(Gn*a-Gt*h-Ft*ht)/L,Zz=Gn-Zp;
+const need=Ft+f*Gn+Gt,avail=phi*(pohon===4?Gn:Math.max(Zz,0));
+$('sv-fv').textContent=Ft+' kN';$('sv-av').textContent=al+'° ('+nf(100*Math.tan(r),0)+' %)';
+$('sv-al').textContent='sklon '+al+'°';
+const tf=`rotate(${-al} 230 270)`;
+$('sv-ground').setAttribute('transform',tf);$('sv-trac').setAttribute('transform',tf);
+const lz=Math.min(90,Math.max(0,Zz)*1.1),lp=Math.min(90,Math.max(0,Zp)*1.1),lf=Ft*1.4;
+$('sv-zz').setAttribute('d',`M230 ${272+lz}V272`);$('sv-zp').setAttribute('d',`M426 ${272+lp}V272`);
+$('sv-zp').style.visibility=Zp>0.3?'visible':'hidden';
+$('sv-ft').setAttribute('d',`M188 231.5H${188-lf}`);$('sv-ft').style.visibility=Ft>0?'visible':'hidden';$('sv-ftl').style.visibility=Ft>0?'visible':'hidden';
+$('sv-ftl').setAttribute('x',String(Math.min(170,188-lf+4)));
+const [gx,gy]=rot(307,196.5,al);
+$('sv-g').setAttribute('d',`M${gx.toFixed(1)} ${gy.toFixed(1)}V${(gy+75).toFixed(1)}`);
+$('sv-gl').setAttribute('x',(gx+9).toFixed(1));$('sv-gl').setAttribute('y',(gy+66).toFixed(1));
+const pp=100*Zp/Gn;
+$('sv-np').textContent=nf(Zp,1)+' kN';$('sv-nz').textContent=nf(Zz,1)+' kN';
+$('sv-nr').textContent=need>avail?'chybí '+nf(need-avail,1)+' kN':nf(100*(1-need/avail),0)+' %';
+const msg=[];
+if(Zp<=0)msg.push(['Převrácení dozadu',`Přední náprava je úplně odlehčená. Moment tíhy kolem zadních kol už nevyrovná sklon a tah. Sniž tah, zapřáhni níž nebo dej závaží dopředu.`]);
+else if(pp<20)msg.push(['Slabé řízení',`Na přední nápravě zbývá jen ${nf(pp,0)} % zatížení. Pod 20 % se traktor špatně řídí a hrozí zvednutí předku. Přidej přední závaží.`]);
+if(need>avail)msg.push(['Kola prokluzují',`Potřebná hnací síla ${nf(need,1)} kN je větší než adheze ${nf(avail,1)} kN${pohon===2?' zadní nápravy':''}. Traktor tolik neutáhne${pohon===2?'; pohon 4K4 by pomohl':''}.`+(pp<35?' Prokluz tu traktor chrání před převrácením. Nebezpečné je, když se kola zapřou, třeba o překážku nebo když se nářadí zasekne.':'')]);
+if(!msg.length)msg.push(['V pořádku',`Přední náprava nese ${nf(pp,0)} % a kola přenesou hnací sílu ${nf(need,1)} kN z ${nf(avail,1)} kN. Tah a sklon přesouvají zatížení dozadu.`]);
+const bad=msg[0][0]!=='V pořádku';
+$('sv-out').innerHTML=msg.map(([t,x])=>`<b class="${bad?'bad':''}">${t}</b> ${x}`).join(' ');
+}
+svB.forEach(b=>b.addEventListener('click',()=>{pohon=+b.dataset.p;svB.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));sv()}));
+$('sv-f').addEventListener('input',sv);$('sv-a').addEventListener('input',sv);sv();
+
+/* tah–prokluz */
+const mu=d=>0.7*(1-Math.exp(-15*d)),kap=d=>mu(d)-0.08,eta=d=>kap(d)>0?kap(d)/mu(d)*(1-d):0;
+const X=d=>50+d*740,Y=v=>230-v*210;
+function line(fn,from){let s='';for(let d=from;d<=0.5001;d+=0.0025){s+=(s?'L':'M')+X(d).toFixed(1)+' '+Y(Math.max(0,fn(d))).toFixed(1)}return s}
+$('tp-mu').setAttribute('d',line(mu,0));$('tp-k').setAttribute('d',line(kap,0.0085));$('tp-e').setAttribute('d',line(eta,0.0085));
+function tp(){
+const p=+$('tp-d').value,d=p/100,x=X(d);
+$('tp-dv').textContent=p+' %';
+$('tp-v').setAttribute('d',`M${x} 230V20`);
+[[1,mu],[2,kap],[3,eta]].forEach(([i,fn])=>{$('tp-c'+i).setAttribute('cx',x);$('tp-c'+i).setAttribute('cy',Y(Math.max(0,fn(d))))});
+const z=p<8?'Pod optimem: tah je malý proti valivému odporu a účinnost kola nízká.':p<=12?'V optimu: nejvyšší tahová účinnost kola.':p<=20?'Nad optimem: tah ještě trochu roste, ale ztráty prokluzem rostou rychleji. Dovaž traktor.':'Příliš velký prokluz: kolo hrabe, ničí strukturu půdy a pálí palivo.';
+$('tp-out').textContent=`Při prokluzu ${p} %: μ = ${nf(mu(d),2)}, κ = ${nf(kap(d),2)}, účinnost kola ${nf(eta(d),2)}. Traktor 7 t utáhne ${nf(kap(d)*68.67,1)} kN. ${z}`;
+}
+$('tp-d').addEventListener('input',tp);tp();
+
+/* kalkulačky */
+const num=id=>parseFloat($(id).value);
+function calc(){
+const D=num('e-D')/1000,Z=num('e-Z')/1000,i=num('e-i'),n=num('e-n'),M=num('e-M'),mpe=num('e-m');
+const V=Math.PI*D*D/4*Z*i*1000,P=M*n/9550;
+$('e-V').textContent=nf(V,2)+' dm³';$('e-P').textContent=nf(P,1)+' kW';$('e-pe').textContent=nf(120*P/(V*n),2)+' MPa';
+$('e-cs').textContent=nf(Z*n/30,2)+' m/s';$('e-Mp').textContent=nf(mpe*P/1000,1)+' kg/h · '+nf(mpe*P/1000/0.835,1)+' l/h';$('e-eta').textContent=nf(3600/(mpe*42.5),3);
+const Ft=num('b-Ft'),Ff=num('b-Ff'),vt=num('b-vt'),v=num('b-v'),em=num('b-em');
+const d=1-v/vt,ed=1-d,ef=Ft/(Ft+Ff),eT=em*ed*ef,Pt=Ft*v/3.6,Pe=Pt/eT;
+$('b-d').textContent=nf(100*d,1)+' %';$('b-eta').textContent=nf(ed,3)+' · '+nf(ef,3)+' · '+nf(eT,3);
+$('b-Pt').textContent=nf(Pt,1)+' kW';$('b-Pe').textContent=nf(Pe,1)+' kW';
+$('b-z').textContent=nf(Pe*(1-em),1)+' / '+nf((Ft+Ff)*(vt-v)/3.6,1)+' / '+nf(Ff*v/3.6,1)+' kW';
+const m=num('j-m'),jv=num('j-v')/3.6,jf=num('j-f'),s=num('j-s')/100,cx=num('j-cx'),S=num('j-S'),je=num('j-e');
+const G=m*9.81,al=Math.atan(s),F1=jf*G*Math.cos(al),F2=G*Math.sin(al),F3=0.6*cx*S*jv*jv/1000,F=F1+F2+F3;
+$('j-F3').textContent=nf(F1,2)+' / '+nf(F2,2)+' / '+nf(F3,2)+' kN';$('j-F').textContent=nf(F,2)+' kN';$('j-P').textContent=nf(F*jv,1)+' kW';$('j-Pe').textContent=nf(F*jv/je,1)+' kW';
+const Gt=num('n-m')*9.81,L=num('n-L'),a=num('n-a'),nFt=num('n-Ft')||0,ht=num('n-ht'),Gn=num('n-Gn')||0,c=num('n-c');
+const Zp=(Gt*a-nFt*ht-Gn*c)/L,Zz=Gt+Gn-Zp,Gc=Gt+Gn,Gb=Math.max(0,(0.2*Gc*L-Gt*a+nFt*ht+Gn*c)/(L+1-0.2*L));
+$('n-Zp').textContent=nf(Zp,2)+' kN · '+nf(100*Zp/Gc,1)+' %';$('n-Zz').textContent=nf(Zz,2)+' kN';
+$('n-Gb').textContent=Gb>0?nf(Gb,2)+' kN ≈ '+nf(Gb/9.81*1000,0)+' kg':'netřeba';
+const Ls=['h-1','h-2','h-3'].map(id=>parseFloat($(id).value)).filter(Number.isFinite);
+const Lt=Ls.length?10*Math.log10(Ls.reduce((t,x)=>t+10**(x/10),0)):NaN;
+const A8=num('h-aw')*Math.sqrt(num('h-T')/8);
+$('h-L').textContent=nf(Lt,1)+' dB';$('h-A').textContent=nf(A8,2)+' m/s²';
+$('h-st').textContent=(Lt>85?'hluk nad 85':Lt>80?'hluk nad 80':'hluk OK')+' · '+(A8>1.15?'vibrace nad 1,15 (EU)':A8>0.5?'vibrace nad limitem ČR':'vibrace OK');
+}
+document.querySelectorAll('.calc input').forEach(i=>i.addEventListener('input',calc));calc();
+
+/* samotest */
+const K=[
+[1,'Jakými cestami předává traktor energii nářadí?','Tahem na háku, vývodovým hřídelem (540 a 1 000 min⁻¹, ekonomické 540E a 1000E), hydraulikou (tříbodový závěs, vnější okruhy, Load-Sensing) a elektricky (ISOBUS řízení, u nových strojů elektrický pohon nářadí).'],
+[1,'Jaké jsou nosné konstrukce traktoru?','Rámová (samostatný rám, tuhá, velké a kloubové stroje), bezrámová neboli bloková (skříně motoru, spojky, převodovky a nápravy sešroubované do nosného bloku, lehká a levná) a polorámová (vpředu polorám nesoucí přední nápravu a závaží, vzadu nosný blok; dnes nejčastější).'],
+[1,'Co znamená 4K2, 4K4, 6×4?','4K2: čtyři kola, dvě hnaná. 4K4: všechna čtyři hnaná. U automobilů 6×4: šest kol, z toho čtyři hnaná.'],
+[1,'Proč mají tahové traktory bez nářadí víc hmotnosti vpředu?','Tah na háku přesouvá zatížení na zadní nápravu. Aby byly nápravy zatížené podle své adheze při práci, musí být stojící traktor vpředu těžší.'],
+[1,'Jaké jsou koncepce nákladních automobilů?','Kapotová kabina (motor před kabinou, terénní a stavební) a kabina nad motorem (kratší vůz, víc místa na náklad, Evropa). Žebřinový rám s nástavbou, tahač návěsu s točnicí, pohon 4×2 až 8×4 a 6×6.'],
+[2,'Podle čeho se dělí pístové spalovací motory?','Zapálení (zážehové, vznětové), oběh (čtyřdobé, dvoudobé), tvorba směsi (vnější, vnitřní), spalovací prostor (nedělený s přímým vstřikem, dělený), plnění (atmosférické, přeplňované), chlazení (kapalina, vzduch), uspořádání válců (řadové, V, boxer), otáčky, palivo, použití.'],
+[2,'Nakresli a popiš Ottův, Dieselův a Sabathého oběh.','Všechny: adiabatická komprese, přívod tepla, adiabatická expanze, odvod tepla při V = konst. Otto přivádí teplo při stálém objemu, Diesel při stálém tlaku, Sabathé nejdřív při stálém objemu a pak při stálém tlaku (nejlépe odpovídá rychloběžnému dieselu).'],
+[2,'Čím se liší regulace výkonu zážehového a vznětového motoru?','Zážehový: kvantitativní, škrticí klapka mění množství homogenní směsi s λ ≈ 1. Vznětový: kvalitativní, mění se jen dávka paliva, vzduchu je pořád plno (λ 1,3–2 při plném zatížení, víc naprázdno).'],
+[2,'Proč je vznětový motor účinnější, když má Dieselův oběh při stejném ε nižší účinnost než Ottův?','Protože pracuje s mnohem vyšším kompresním poměrem (14–22 proti 8–13), s přebytkem vzduchu a bez ztrát škrcením. Tepelná účinnost η = 1 − 1/ε^(κ−1) roste s ε.'],
+[2,'Proč traktory používají přímý vstřik do neděleného spalovacího prostoru?','Má o 10–15 % nižší spotřebu než dělený komůrkový prostor a lépe startuje za studena. Dříve byl hlučnější, to dnes řeší vícenásobný vstřik Common Rail.'],
+[3,'Napiš vzorce pro zdvihový objem, kompresní poměr a střední pístovou rychlost.','V_z = πD²/4 · Z, V = i·V_z. ε = (V_z + V_k)/V_k. c_s = Z·n/30 (Z v m, n v min⁻¹, výsledek v m/s).'],
+[3,'Co je střední efektivní tlak a jak souvisí s výkonem?','Myšlený stálý tlak, který by během jednoho zdvihu vykonal stejnou práci jako skutečný oběh na hřídeli. Čtyřdobý motor: P [kW] = p_e [MPa]·V [dm³]·n [min⁻¹]/120. Atmosférický diesel 0,7–0,9 MPa, přeplňovaný 1,5–2,5 MPa.'],
+[3,'Jaký je rozdíl mezi indikovaným a efektivním výkonem?','Indikovaný je práce plynů na píst (z indikátorového diagramu), efektivní je na klikovém hřídeli. Rozdíl jsou mechanické ztráty: η_m = P_e/P_i ≈ 0,75–0,90.'],
+[3,'Jak spočítáš efektivní účinnost z měrné spotřeby?','η_e = 3 600/(m_pe·H_u), m_pe v g/kWh, H_u v MJ/kg. Při 215 g/kWh a 42,5 MJ/kg vyjde 0,39.'],
+[3,'Jaké hodnoty má moderní traktorový diesel?','Měrná spotřeba 195–230 g/kWh, efektivní účinnost 0,38–0,45, litrový výkon asi 25–35 kW/dm³, pístová rychlost 9–11 m/s, Z/D asi 1,1–1,25, jmenovité otáčky 1 900–2 300 min⁻¹.'],
+[4,'Jak funguje Common Rail?','Vysokotlaké čerpadlo plní společný zásobník na 1 600–2 500 bar nezávisle na otáčkách. Elektromagnetické nebo piezo vstřikovače otevírá řídicí jednotka. Umí víc vstřiků za cyklus (předvstřik, hlavní, dodatečný): tišší chod, nižší emise.'],
+[4,'K čemu je turbodmychadlo a mezichladič?','Turbínu pohání výfukový plyn, kompresor na stejném hřídeli stlačí nasávaný vzduch. Víc vzduchu znamená víc paliva a výkonu ze stejného objemu a nižší měrnou spotřebu. Mezichladič stlačený vzduch ochladí: je hustší a spalování chladnější (méně NO_x).'],
+[4,'Proč potřebuje vznětový motor regulátor otáček a jaké druhy znáš?','Bez regulátoru by se při odlehčení přetočil a nedržel volnoběh. Dvourežimový (jen volnoběh a maximum; auta) a všerežimový (drží jakékoli nastavené otáčky; traktory). Mechanický odstředivý má statismus 6–12 %, elektronický umí izochronní regulaci.'],
+[4,'Co patří do chladicí a mazací soustavy?','Chlazení: čerpadlo, termostat (85–95 °C), chladič, ventilátor, expanzní nádoba s přetlakovým uzávěrem; traktor má chladicí blok i pro mezichladič, olej a klimatizaci. Mazání: zubové čerpadlo, pojistný ventil, plnoprůtokový čistič s obtokem, chladič oleje, mokrá nebo suchá skříň.'],
+[4,'Jak se usnadňuje studený start vznětového motoru?','Žhavicí svíčky, ohřev nasávaného vzduchu (mřížka nebo plamenný ohřívač), předehřev chladicí kapaliny ze sítě, zimní nafta, silný akumulátor.'],
+[5,'Co ukazuje vnější otáčková charakteristika?','Výkon, moment, měrnou a hodinovou spotřebu v závislosti na otáčkách při plné dávce paliva. Nad jmenovitými otáčkami je regulátorová větev, kde moment i výkon klesají k nule při nejvyšších otáčkách naprázdno.'],
+[5,'Proč je maximální moment při nižších otáčkách než maximální výkon?','Výkon je součin momentu a otáček. Když moment za svým maximem začne klesat, otáčky ještě rostou rychleji, a výkon proto chvíli roste dál.'],
+[5,'Co je převýšení momentu a proč je pro traktor důležité?','μ = (M_max − M_jm)/M_jm, u traktorů 25–45 %. Když stoupne odpor, otáčky klesnou a moment roste, takže motor „zabere“ a nemusí se hned řadit.'],
+[5,'Co je úplná (mušlová) charakteristika?','V poli moment–otáčky jsou čáry stejné měrné spotřeby a hyperboly stálého výkonu. Spojnice nejnižších spotřeb je ideální provozní čára, po které vede motor management s plynulou převodovkou.'],
+[5,'Jak se měří výkon traktorového motoru?','Na motorové brzdě (hydraulické, vířivé, elektrické) nebo přes vývodový hřídel dynamometrem. Výkon na PTO je asi o 8–12 % nižší než výkon motoru. Měří se moment, otáčky, spotřeba, teploty a výsledky se přepočítají na normální podmínky.'],
+[6,'Proč má traktor tolik převodových stupňů?','Motor pracuje jen v úzkém pásmu otáček, ale traktor potřebuje rychlosti od 0,5 do 40–60 km/h a nejvíc stupňů v pracovním pásmu 4–12 km/h. Proto skupinové převodovky, řazení pod zatížením nebo plynulé převodovky.'],
+[6,'Jak funguje diferenciál a proč je uzávěrka?','Dovolí kolům různé otáčky v zatáčce, ale moment dělí rovným dílem. Když jedno kolo prokluzuje, klesne hnací síla i druhého. Uzávěrka diferenciál zablokuje a obě kola se točí stejně.'],
+[6,'Jaké poloměry kola rozlišujeme?','Statický (osa–zem při stání), dynamický (za jízdy, pro výpočet hnací síly F = M/r_d) a valivý neboli kinematický r_v = v/ω (pro rychlost; s prokluzem hnacího kola klesá).'],
+[6,'Proč vzniká valivý odpor?','Svislá reakce půdy je posunutá před osu kola o rameno e (deformace pneumatiky a půdy, tvorba koleje). F_f = Z·e/r_d, tedy f = e/r_d.'],
+[6,'Napiš silovou bilanci vozidla.','F_h = F_f + F_s + F_v + F_a + F_t: valivý odpor f·G·cos α, stoupání G·sin α, vzduch ½ρc_x S v², zrychlení δ·m·a a tah na háku. Hnací síla F_h = M·i_c·η_m/r_d, nejvýš φ·G_h.'],
+[6,'Co říká Coulombův zákon v terramechanice?','Smykové napětí půdy τ = c + σ·tg φ₀. Největší tah F = S·c + Z·tg φ₀. Na soudržné půdě pomáhá velká styčná plocha, na sypké jen svislé zatížení.'],
+[7,'Co je cetanové a oktanové číslo?','Cetanové: vznětlivost nafty (≥ 51 podle EN 590), vyšší znamená kratší průtah vznětu a měkčí chod. Oktanové: odolnost benzinu proti klepání (95, 98). Jdou proti sobě.'],
+[7,'Jaké jsou hlavní vlastnosti nafty podle EN 590?','Cetanové číslo ≥ 51, hustota 820–845 kg/m³, viskozita 2,0–4,5 mm²/s, síra ≤ 10 mg/kg, bod vzplanutí nad 55 °C, filtrovatelnost CFPP podle třídy (letní, zimní, arktická), až 7 % FAME, H_u ≈ 42,5 MJ/kg.'],
+[7,'Čím se liší FAME a HVO?','FAME (MEŘO): ester, nižší výhřevnost, horší v mrazu, váže vodu, stárne, napadá pryže. HVO: hydrogenovaný olej, chemicky parafín, cetanové číslo přes 70, stabilní, jde použít i 100 %, jen nižší hustota.'],
+[7,'Co je součinitel přebytku vzduchu λ?','Skutečné množství vzduchu děleno stechiometrickým (asi 14,5 kg vzduchu na kg nafty). Zážehový s katalyzátorem λ = 1, vznětový při plném zatížení 1,3–2, naprázdno i víc než 5.'],
+[7,'Která plynná paliva se používají v zemědělství?','LPG (propan-butan), CNG a LNG (zemní plyn) a biometan z bioplynu. Pro zážehové plynové motory nebo dvoupalivový provoz s naftou. Výhledově vodík.'],
+[8,'Jak vzniká NO_x a jak saze?','NO_x: dusík ze vzduchu oxiduje při vysoké teplotě a přebytku kyslíku. Saze: bohatá místa nehomogenní směsi. Co sníží teplotu (méně NO_x), zvýší saze, a naopak.'],
+[8,'Jak funguje EGR?','Část ochlazených výfukových plynů se vrací do sání. Zředí náplň, sníží obsah kyslíku a teplotu spalování, a tím NO_x. Zvyšuje ale saze a zatěžuje chlazení.'],
+[8,'Jak funguje DPF a co je regenerace?','Keramická voština se střídavě zaslepenými kanálky: spaliny projdou stěnou, částice zůstanou (přes 95 %). Saze se musí spálit: pasivně pomocí NO_2 při 250–400 °C, aktivně dodatečným vstřikem nebo hořákem nad 550–600 °C.'],
+[8,'Jak funguje SCR?','Do spalin se vstřikuje AdBlue (32,5% močovina), vznikne čpavek a ten v katalyzátoru redukuje NO_x na dusík a vodu (přes 90 %). Za ním katalyzátor čpavkového skluzu.'],
+[8,'Jaké jsou limity Stage V pro motory 56–130 kW?','CO 5,0, HC 0,19, NO_x 0,40, PM 0,015 g/kWh a počet částic 1×10¹² na kWh. Pro 130–560 kW je CO 3,5, ostatní stejné.'],
+[9,'Napiš zatížení přední nápravy traktoru s tahem a neseným nářadím.','Z_p = (G·a − F_t·h_t − G_n·c)/L, kde a je těžiště a c nářadí od zadní nápravy. Z_z = G + G_n − Z_p. Tah i nářadí přední nápravu odlehčují.'],
+[9,'Proč musí přední náprava nést aspoň 20 %?','Kvůli řiditelnosti a brzdění. Při přepravě zvednutého neseného nářadí se přední náprava odlehčí, proto se dává přední závaží.'],
+[9,'Jak nesené nářadí při práci zvyšuje tah traktoru?','Hydraulika (silová nebo smíšená regulace) přenese část tíhy nářadí a svislé složky odporu půdy na zadní nápravu. Roste adhezní tíha bez závaží.'],
+[9,'Co je kontaktní a mezní měrný tlak?','Kontaktní q = Z/S, zatížení na styčnou plochu (kolo kolem 100 kPa, pásy kolem 40 kPa). Mezní je největší tlak, který půda unese bez nadměrného zhutnění; klesá s vlhkostí (orientačně 80–100 kPa vlhká, 150–200 kPa suchá).'],
+[9,'Co zhutňuje ornici a co podorničí?','Ornici hlavně kontaktní tlak, podorničí hlavně celkové zatížení kola nebo nápravy. Nízký tlak v pneumatice tedy přetíženou nápravu nespasí.'],
+[9,'Proč stačí tahači návěsu pohon 4×2?','Točnice před zadní nápravou přenáší velkou část tíhy návěsu na hnací nápravu tahače, a ta má dost adhezní tíhy.'],
+[10,'Definuj φ, μ, κ a prokluz.','φ: největší hnací síla děleno svislým zatížením (vlastnost povrchu). μ = F_h/G_h: využitá adheze. κ = F_t/G: tahový součinitel (u 4K4 κ = μ − f). δ = 1 − v/v_t: prokluz.'],
+[10,'Proč hnací kolo vždy prokluzuje?','Pneumatika se v dotyku pružně deformuje a půda se pod dezénem posune dozadu, než se vybudí smykové napětí. Bez prokluzu by kolo nepřeneslo žádný tah.'],
+[10,'Jaký je optimální prokluz a proč?','Beton 4–8 %, strniště 8–12 %, kypřená půda 11–15 %. Při malém prokluzu je tah malý proti valivému odporu, při velkém převládnou ztráty prokluzem. Mezi tím má tahová účinnost maximum.'],
+[10,'Co je kinematický předstih?','Přední kola 4K4 traktoru mají obvodovou rychlost asi o 1–5 % vyšší než zadní. Vždy táhnou a nebrzdí ani v zatáčce.'],
+[10,'Co je cirkulace výkonu a jak se jí brání?','U pevně spojených náprav se rozdíl rychlostí vyrovná prokluzem: na tvrdé silnici přední kola táhnou, zadní brzdí a mezi nápravami obíhá parazitní výkon. Brání se vypínáním pohonu přední nápravy na silnici nebo mezinápravovým diferenciálem.'],
+[11,'Napiš statické meze stability.','Podélně dozadu tg α = a/h, dopředu tg α = (L − a)/h. Příčně tg β = B/(2h). Smyk tg α = φ. Stoupavost 4K4 tg α = φ − f.'],
+[11,'Proč je skutečná příčná stabilita traktoru nižší než B/(2h)?','Kyvná přední náprava dělá z opěrné plochy trojúhelník (dvě zadní kola a čep), ne obdélník. Navíc dynamika, nerovnosti, zatáčení do svahu a kapalina v nádržích.'],
+[11,'Co je svahová dostupnost?','Největší sklon, na kterém stroj bezpečně a funkčně pracuje: nejmenší z mezí převrácení, smyku, stoupavosti, řiditelnosti, brzdění a funkce motoru, s bezpečnostní rezervou.'],
+[11,'Jak se zjistí poloha těžiště?','Vážením náprav (vodorovná poloha a = Z_p·L/G), zvednutím jedné nápravy (výška h = r + L·ΔZ/(G·tg α)), naklápěcí plošinou (tg β = B/2h), zavěšením (kyvadlová metoda) a výpočtem ze součástí.'],
+[11,'Jak se tah do svahu projeví na zatížení přední nápravy?','Z_p = (G·cos α·a − G·sin α·h − F_t·h_t)/L. Sklon i tah přední nápravu odlehčují; při Z_p = 0 se traktor převrátí dozadu.'],
+[12,'Napiš rovnici výkonové bilance traktoru.','P_e = P_m + P_δ + P_f + P_s + P_a + P_v + P_t + P_PTO + P_H. Ztráty v převodech, prokluzem, valením, výkon na stoupání a zrychlení, odpor vzduchu, tahový výkon, vývodový hřídel a hydraulika.'],
+[12,'Definuj prokluzovou, valivou a tahovou účinnost.','η_δ = v/v_t = 1 − δ. η_f = F_t/(F_t + F_f). η_T = P_t/P_e = η_m·η_δ·η_f.'],
+[12,'Jak se počítá ztráta prokluzem?','P_δ = F_h·(v_t − v), s hnací silou, ne s tahem. Prokluzuje celé kolo, které překonává tah i valivý odpor.'],
+[12,'Jaké jsou typické tahové účinnosti?','Beton 0,75–0,85, strniště 0,6–0,7, kypřená půda 0,5–0,6. Pásy na poli výš.'],
+[13,'Co je tahová charakteristika?','Závislost tahového výkonu, rychlosti, otáček, prokluzu, hodinové a měrné spotřeby na tahové síle pro jednotlivé převodové stupně na daném povrchu. Měří se tahovou zkouškou s brzdicím vozem.'],
+[13,'Co omezuje tah na nízkých a na vysokých stupních?','Na nízkých adheze (prokluz vyletí dřív, než se motor zatíží), na vysokých výkon motoru.'],
+[13,'Jak se mění tahová charakteristika s povrchem a přitížením?','Horší povrch: strmější křivka prokluzu, nižší maxima tahového výkonu posunutá k menším tahům. Přitížení: maxima nízkých stupňů se posunou k vyšším tahům, ale roste valivý odpor.'],
+[13,'Jak sestavíš soupravu s pluhem?','Odpor R = k·B·h; agrotechnická rychlost; z tahové charakteristiky stupeň s maximem P_t a optimální tah; šířka B = F_t,opt/(k·h); kontrola prokluzu (≤ 15 %), zatížení motoru 80–90 % a náprav; výkonnost W = 0,1·B·v·τ.'],
+[14,'Co jsou ROPS, FOPS a OPS?','ROPS: ochranná konstrukce proti převrácení. FOPS: proti padajícím předmětům. OPS: proti vnikajícím předmětům. K ROPS patří bezpečnostní pás.'],
+[14,'Jaké jsou kategorie kabin podle EN 15695?','1 bez ochrany proti nebezpečným látkám, 2 proti prachu, 3 proti prachu a aerosolům, 4 i proti parám (postřik pesticidy, uhlíkový filtr).'],
+[14,'Jaké jsou limity hluku a vibrací?','ČR (NV 272/2011): hluk L_AEX,8h limit 85 dB(A), chrániče nad 80 dB; vibrace A(8) celkové 0,5 m/s², ruka–paže 2,5 m/s². Směrnice EU: hluk akční 80 a 85, limitní 87 dB(A); vibrace akční 0,5 a 2,5, limitní 1,15 a 5 m/s².'],
+[14,'Kolik je 80 dB + 80 dB?','83 dB. Hladiny se sčítají energeticky: L = 10·log Σ10^(L_i/10). Dva stejné zdroje dají +3 dB.'],
+[14,'Proč jsou celkové vibrace traktoru nebezpečné a jak se snižují?','Tělo má rezonanci ve svislém směru 4–8 Hz a neodpružený traktor jezdí přesně v tomto pásmu. Snižuje se odpruženým sedadlem, kabinou a přední nápravou, tlumením kmitů neseného nářadí a správným tlakem v pneumatikách.'],
+[14,'Jaké jsou zásady rozmístění ovladačů?','V dosahu a v zóně pohodlného pohybu ruky, seskupené podle funkce a pořadí, se smyslem pohybu podle reakce stroje, odlišené barvou a tvarem, s malými silami. Pracoviště pro 5. až 95. percentil obsluhy.']
+];
+const KEY='mep-umim';let known=new Set();
+try{known=new Set(JSON.parse(localStorage.getItem(KEY)||'[]').filter(i=>Number.isInteger(i)&&i>=0&&i<K.length))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...known]))}catch(e){}};
+const order=K.map((_,i)=>i).sort((a,b)=>K[a][0]-K[b][0]||a-b),open=new Set();
+function draw(){
+const f=+$('k-ok').value,only=$('k-jen').checked;
+const list=order.filter(i=>(!f||K[i][0]===f)&&(!only||!known.has(i)));
+$('kg').innerHTML=list.length?list.map(i=>`<article class="k${known.has(i)?' ok':''}${open.has(i)?' open':''}" data-i="${i}"><span class="tag">Okruh ${K[i][0]}${known.has(i)?' · umím':''}</span><p class="q">${K[i][1]}</p><p class="a">${K[i][2]}</p><div class="row"><button type="button" class="btn" data-a="show">${open.has(i)?'Skrýt':'Ukázat'} odpověď</button><button type="button" class="btn${known.has(i)?' pri':''}" data-a="ok">Umím</button><button type="button" class="btn" data-a="no">Ještě ne</button></div></article>`).join(''):'<p>Tady už všechno umíš. Vyber jiný okruh, nebo vypni filtr.</p>';
+$('k-stav').textContent=`Umím ${known.size} z ${K.length}`;
+$('k-bar').style.width=(100*known.size/K.length)+'%';
+}
+$('kg').addEventListener('click',e=>{
+const b=e.target.closest('button');if(!b)return;
+const i=+b.closest('.k').dataset.i,a=b.dataset.a;
+if(a==='show'){open.has(i)?open.delete(i):open.add(i)}
+else if(a==='ok'){known.add(i);open.delete(i)}
+else{known.delete(i);open.delete(i)}
+save();draw();
+});
+$('k-mix').addEventListener('click',()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}draw()});
+$('k-reset').addEventListener('click',()=>{known.clear();open.clear();save();draw()});
+$('k-ok').addEventListener('change',draw);$('k-jen').addEventListener('change',draw);
+draw();
+}
+</script>
+</body>
+</html>
