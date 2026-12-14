@@ -12,7 +12,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#111316);--pan:light-dark(#f4f2ef,#1a1c20);--card:light-dark(#ffffff,#0c0e11);--ink:light-dark(#141414,#ececea);--mut:light-dark(#575757,#a7abb0);--ln:light-dark(#dcd8d2,#30343a);--y:#ff8c1a;--r:light-dark(#c8201a,#ff6b5e);--b:light-dark(#1653c4,#6ea6ff);--g:light-dark(#2f7d32,#7cc47f);--soil:light-dark(#d8c3a5,#5a4a36)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:128px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
 h1{font-size:clamp(38px,5.4vw,52px)}
@@ -61,7 +61,7 @@ button,select,input{font:inherit;color:inherit}
 .nav .scroll{display:flex;gap:4px;padding:6px max(5vw,16px)}
 .nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 11px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
 .nav a:hover{background:var(--pan)}
-@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+@media(min-width:900px){.nav{position:sticky;top:56px;z-index:5}}
 
 /* topics */
 .th{display:flex;gap:16px;align-items:center;margin-bottom:16px}
@@ -161,9 +161,14 @@ footer{font-size:14px;color:var(--mut)}
 @media(max-width:560px){.mini{grid-template-columns:minmax(0,1fr)}.nums b{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.pbar i{transition:none}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+.sites{position:sticky;top:0;z-index:7;display:flex;gap:6px;padding:6px max(5vw,16px);background:#141414}
+.sites a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:#fff;text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap}
+.sites a:hover{background:#2c2c2c}
+.sites a[aria-current=page]{background:#ff8c1a;color:#141414}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div class="sites" role="navigation" aria-label="Předměty"><a href="https://kadlecpetr.github.io/hps-zkouska/">Hydraulické a pneumatické systémy</a><a href="https://kadlecpetr.github.io/hps-zkouska/mep/" aria-current="page">Mobilní energetické prostředky</a></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="currentColor"/></marker><marker id="akr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#b3140e"/></marker><marker id="akb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#1653c4"/></marker><marker id="akk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#141414"/></marker></defs></svg>
 
 <header class="hero band">
@@ -230,7 +235,7 @@ footer{font-size:14px;color:var(--mut)}
 
 <nav class="nav" aria-label="Okruhy"><div class="scroll">
 <a href="#vzorce">Vzorce</a><a href="#hodnoty">Hodnoty</a>
-<a href="#t1">1 Koncepce</a><a href="#t2">2 Rozdělení motorů</a><a href="#t3">3 Parametry motorů</a><a href="#t4">4 Příslušenství</a><a href="#t5">5 Charakteristiky</a><a href="#t6">6 Přenos hnací síly</a><a href="#t7">7 Paliva</a><a href="#t8">8 Emise</a><a href="#t9">9 Silové řešení</a><a href="#t10">10 Adheze a prokluz</a><a href="#t11">11 Svah a těžiště</a><a href="#t12">12 Výkonová bilance</a><a href="#t13">13 Tahové charakteristiky</a><a href="#t14">14 Ergonomie</a><a href="#priklady">Příklady</a><a href="#kalk">Kalkulačka</a><a href="#test">Samotest</a><a href="https://kadlecpetr.github.io/hps-zkouska/">Hydraulika (HPS) →</a>
+<a href="#t1">1 Koncepce</a><a href="#t2">2 Rozdělení motorů</a><a href="#t3">3 Parametry motorů</a><a href="#t4">4 Příslušenství</a><a href="#t5">5 Charakteristiky</a><a href="#t6">6 Přenos hnací síly</a><a href="#t7">7 Paliva</a><a href="#t8">8 Emise</a><a href="#t9">9 Silové řešení</a><a href="#t10">10 Adheze a prokluz</a><a href="#t11">11 Svah a těžiště</a><a href="#t12">12 Výkonová bilance</a><a href="#t13">13 Tahové charakteristiky</a><a href="#t14">14 Ergonomie</a><a href="#priklady">Příklady</a><a href="#kalk">Kalkulačka</a><a href="#test">Samotest</a>
 </div></nav>
 
 <main>
